@@ -12,7 +12,7 @@
 2. **서버 통신을 넣지 마세요.** 이 앱은 계정도 서버도 없는 로컬 앱입니다. `fetch`, `XMLHttpRequest`, 외부 API 호출을 추가하면 개인정보처리방침(`www/privacy.html`)과 스토어 데이터 보안 신고가 전부 어긋납니다. (예외: 사용자가 누른 길찾기·두루누비 버튼이 **외부 앱/브라우저로 이동**하는 링크는 서버 통신이 아닙니다. 위치도 받아서 기기 안에서만 계산하고 어디로도 보내지 않습니다.)
 3. **모든 영구 저장은 `localStorage` + `STORE_NS`(`walking_passport_v1:`) 접두사**로만 합니다. `index.html` 의 `storeGet/storeSet/storeDel/storeKeys` 를 거치세요. `localStorage` 를 직접 부르는 코드를 새로 만들지 마세요.
 4. **AdMob 코드는 네이티브에서만 동작해야 합니다.** `www/admob.js` 는 `window.Capacitor.isNativePlatform()` 가드 안에서만 배너를 띄우고, 웹·브라우저에서는 아무 것도 하지 않고 조용히 끝나야 합니다. 모든 호출은 try/catch로 감싸 앱 화면을 절대 막지 않습니다.
-5. **테스트 광고를 실제 광고로 착각해 바꾸지 마세요.** `www/admob.js` 의 `USE_TEST_ADS = true` 와 Google 테스트 ID는 개발 중 정답입니다. 실제 ID는 사용자가 AdMob 콘솔에서 발급받은 뒤 본인이 넣습니다.
+5. **AdMob ID는 플랫폼별로 다릅니다 — Android는 실제 ID 적용 완료(2026-12-18), iOS는 아직 테스트.** `www/admob.js` 의 `USE_TEST_ADS` 는 `{ ios: true, android: false }` 입니다. `android: false` 와 `REAL_BANNER.android`(`ca-app-pub-3077895235387863/8182362756`), `AndroidManifest.xml` 의 앱 ID(`ca-app-pub-3077895235387863~4052738028`)는 사용자가 발급받은 실제 값이니 테스트 값으로 되돌리지 마세요. 반대로 iOS 는 실제 ID 미발급이라 `USE_TEST_ADS.ios = true` + Google 테스트 ID(`Info.plist` `ca-app-pub-3940256099942544~1458002511`, `TEST_BANNER.ios`)가 정답입니다 — 임의로 `false` 로 바꾸지 마세요. Android 는 실제 광고이므로 본인 폰에서 배너를 누르면 계정 정지 위험이 있습니다(테스트 기기 등록 또는 테스트 빌드에서만 `USE_TEST_ADS.android = true` 후 원복).
 6. **출처·면책 문구를 지우지 마세요.** `render()` 안의 `#foot`(두루누비·외씨버선길·제주올레·숲나들e·강릉바우길 + "공식 앱이 아님") 은 스토어 심사와 법적 고지에 필요합니다.
 
 ---
@@ -38,9 +38,10 @@ www/map.js       ← 노선도 SVG 엔진. 상태를 직접 읽지 않고 콜백
 www/regions.js   ← 시·군 경계 path 데이터 (const REGIONS_DATA)
 www/walks.js     ← 코스 노선/인증센터 좌표 (const WALK) + 인증센터 실제 위·경도 WALK.geo[길ID][번호]=[위도,경도]
 www/programs.js  ← 두루누비 「같이 걷기 프로그램」 데이터 (const PROGRAMS, 2026.12 기준 20개)
-www/admob.js     ← AdMob 배너. 실제 ID 교체 지점은 파일 상단 한 곳
+www/admob.js     ← AdMob 배너. 플랫폼별 USE_TEST_ADS·REAL_BANNER 교체 지점은 파일 상단 한 곳 (Android 실제 ID 적용, iOS 테스트)
+www/app-ads.txt  ← AdMob app-ads.txt (`google.com, pub-3077895235387863, DIRECT, f08c47fec0942fa0`) → gh-pages 루트로 공개
 www/privacy.html ← 개인정보처리방침 (GitHub Pages로도 공개 · 위치 정보 2항, 외부 지도 10항)
-android/ ios/    ← Capacitor 생성 네이티브 프로젝트 (AdMob 테스트 앱 ID, 위치 권한 문구 들어 있음)
+android/ ios/    ← Capacitor 생성 네이티브 프로젝트 (Android는 AdMob 실제 앱 ID, iOS는 테스트 앱 ID, 위치 권한 문구 들어 있음)
 gh-pages 브랜치 ← www/ 내용을 루트로 올려 GitHub Pages(웹 버전 · privacy.html)에 공개 (.github/ 워크플로는 쓰지 않음)
 capacitor.config.json / package.json / codemagic.yaml
 ```
@@ -117,7 +118,7 @@ python -m http.server 8080 --directory www   # 브라우저로 빠르게 확인
 ## 6. 남은 일 (우선순위)
 
 1. 앱 아이콘·스플래시 이미지 (`@capacitor/assets`)
-2. AdMob 계정 + 실제 광고 단위 ID (`www/admob.js`) + 실제 앱 ID (`AndroidManifest.xml`, `Info.plist`) — 사용자만 가능
+2. iOS AdMob 실제 앱 ID·광고 단위 ID (`Info.plist`, `www/admob.js` 의 `REAL_BANNER.ios`·`USE_TEST_ADS.ios`) — 사용자만 가능 (Android는 2026-12-18 실제 ID 적용 완료: `~4052738028` / `/8182362756`)
 3. Android 서명 키 생성 → Play Console 내부 테스트
 4. Codemagic에서 iOS TestFlight 업로드 (Apple Developer Program 필요)
 5. 스토어 스크린샷·설명문·데이터 보안/App Privacy 양식

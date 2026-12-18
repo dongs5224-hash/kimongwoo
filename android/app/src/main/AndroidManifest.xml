@@ -35,12 +35,12 @@
         </provider>
 
         <!-- ===== AdMob (Google Mobile Ads SDK) =====
-             지금 값은 Google 공식 '테스트용 샘 뽐 앱 ID'입니다. Google Mobile Ads SDK는 이 값이
-             없으면 앱이 시작과 함께 종료되므로 샘 뽐 ID라도 꼭 필요합니다.
-             스토어에 올리기 전에 본인 AdMob 앱 ID(ca-app-pub-...~...) 로 바꾸세요. -->
+             Android 실제 AdMob 앱 ID 적용 완료 (2026-12-18, 게시자 pub-3077895235387863).
+             광고 단위 ID(/...)는 www/admob.js 의 REAL_BANNER.android 와 짝을 이룹니다.
+             Google Mobile Ads SDK는 이 값이 없으면 앱이 시작과 함께 종료됩니다. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/>
+            android:value="ca-app-pub-3077895235387863~4052738028"/>
     </application>
 
     <!-- Permissions -->

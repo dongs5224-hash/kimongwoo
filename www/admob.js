@@ -13,13 +13,21 @@
   /* ---------------- [광고 ID 설정] ---------------- */
   // 1) AdMob 콘솔(https://admob.google.com)에서 앱을 만들고 '배너' 광고 단위를 만든다.
   // 2) 아래 REAL_BANNER 의 iOS / Android 값을 발급받은 광고 단위 ID로 바꾼다.
-  // 3) USE_TEST_ADS 를 false 로 바꾼다.
-  //    (테스트 중에는 반드시 true 로 두세요. 내 광고를 계속 누르면 계정이 정지될 수 있습니다.)
-  var USE_TEST_ADS = true;
+  // 3) 해당 플랫폼의 USE_TEST_ADS 를 false 로 바꾼다.
+  //    (실제 ID가 없는 플랫폼은 반드시 true 로 두세요. 내 광고를 계속 누르면 계정이 정지될 수 있습니다.)
+  //
+  // 현재 상태 (2026-12-18):
+  //   · android — 실제 AdMob ID 적용 완료 → USE_TEST_ADS.android = false (실제 광고)
+  //   · ios     — 아직 실제 ID 미발급 → USE_TEST_ADS.ios = true (Google 테스트 광고 유지)
+  //               실제 iOS 앱 ID·배너 ID를 발급받으면 REAL_BANNER.ios 와 USE_TEST_ADS.ios 를 함께 바꾼다.
+  var USE_TEST_ADS = {
+    ios:     true,
+    android: false
+  };
 
   var REAL_BANNER = {
-    ios:     'ca-app-pub-0000000000000000/0000000000',  // ← iOS 배너 광고 단위 ID
-    android: 'ca-app-pub-0000000000000000/0000000000'   // ← Android 배너 광고 단위 ID
+    ios:     'ca-app-pub-0000000000000000/0000000000',  // ← iOS 배너 광고 단위 ID (아직 미발급)
+    android: 'ca-app-pub-3077895235387863/8182362756'   // ← Android 배너 광고 단위 ID (실제 발급분)
   };
 
   // Google 공식 테스트 배너 ID (앵커드 적응형) — 개발 중에는 절대 바꾸지 마세요.
@@ -43,8 +51,12 @@
     } catch (e) { return 'web'; }
   }
 
+  function useTestAds() {
+    return platform() === 'ios' ? !!USE_TEST_ADS.ios : !!USE_TEST_ADS.android;
+  }
+
   function bannerId() {
-    if (USE_TEST_ADS) return platform() === 'ios' ? TEST_BANNER.ios : TEST_BANNER.android;
+    if (useTestAds()) return platform() === 'ios' ? TEST_BANNER.ios : TEST_BANNER.android;
     return platform() === 'ios' ? REAL_BANNER.ios : REAL_BANNER.android;
   }
 
@@ -94,7 +106,7 @@
       } catch (e) { /* 동의 플러그인 미지원/오류 → 광고는 그대로 시도 */ }
 
       // 2) SDK 초기화
-      await AdMob.initialize({ initializeForTesting: !!USE_TEST_ADS });
+      await AdMob.initialize({ initializeForTesting: useTestAds() });
 
       // 3) 배너 크기 변화 → 하단 여백 반영
       try {
@@ -116,7 +128,7 @@
         adSize: 'ADAPTIVE_BANNER',
         position: 'BOTTOM_CENTER',
         margin: 0,
-        isTesting: !!USE_TEST_ADS
+        isTesting: useTestAds()
       });
     } catch (e) {
       // 광고 실패는 앱 동작에 영향이 없어야 한다

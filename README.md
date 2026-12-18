@@ -24,12 +24,15 @@
 - 상태 저장을 `localStorage`의 `walking_passport_v1:` 접두사 키로 통일 (스탬프·일정·메모·진행 표시)
 - 홈 화면 하단에 **여권 관리** 카드: 백업 내보내기(JSON) / 가져오기 / 전체 초기화 / 개인정보처리방침
 - 모바일 안전 영역(노치·홈 인디케이터) 처리, AdMob 배너 높이만큼 탭바를 자동으로 띄우는 `--adpad` 처리
-- `www/admob.js`: 네이티브에서만 동작하고 웹에서는 조용히 넘어가는 배너 코드 (지금은 Google 테스트 광고)
+- `www/admob.js`: 네이티브에서만 동작하고 웹에서는 조용히 넘어가는 배너 코드 — **Android 는 실제 AdMob 광고 적용 완료(2026-12-18), iOS 는 아직 Google 테스트 광고**
+- `www/app-ads.txt`: AdMob 게시자 인증 파일 (`google.com, pub-3077895235387863, DIRECT, f08c47fec0942fa0`) → https://dongs5224-hash.github.io/kimongwoo/app-ads.txt
 - `www/privacy.html`: 스토어 심사용 개인정보처리방침 (위치 정보·외부 지도 연결 항목 포함)
 - `www/programs.js`: 두루누비 「같이 걷기 프로그램」 20개 데이터 (참가비용·참가혜택·운영 구간·운영일·공식 상세 URL, 2026.12 기준)
 - `capacitor.config.json`, `package.json`, `.gitignore`, `codemagic.yaml`(iOS 클라우드 빌드 템플릿)
 - **`android/` 와 `ios/` 네이티브 프로젝트까지 생성 완료** (Capacitor 9.2.0 템플릿, iOS 배포 타겟 16.0, AdMob 플러그인 연결 확인)
-- AdMob **테스트용 앱 ID**를 AndroidManifest / Info.plist 에 넣어 둠 (샌드박스에서 `npm install` + `npx cap sync` 성공)
+- **AdMob Android 실제 ID 적용 완료 (2026-12-18)** — 앱 ID `ca-app-pub-3077895235387863~4052738028`(`android/app/src/main/AndroidManifest.xml`), 배너 단위 `ca-app-pub-3077895235387863/8182362756`(`www/admob.js` 의 `REAL_BANNER.android`), 게시자 `pub-3077895235387863`
+- iOS 는 아직 Google **테스트 앱 ID·테스트 배너** 그대로 (`Info.plist` `ca-app-pub-3940256099942544~1458002511`, `www/admob.js` `USE_TEST_ADS.ios = true`)
+- `www/admob.js` 의 테스트 여부는 플랫폼별 `USE_TEST_ADS = { ios: true, android: false }` — Android 만 실제 광고, iOS 는 테스트 광고
 - GitHub Pages 공개: 저장소 `dongs5224-hash/kimongwoo` 의 `gh-pages` 브랜치(`www/` 내용) → https://dongs5224-hash.github.io/kimongwoo/ (`.github/` 워크플로는 쓰지 않습니다)
 
 **v1.1 신규 기능 (2026-12-18)**
@@ -43,7 +46,7 @@
 
 **아직 안 된 것 (사람이 해야 하는 일)**
 
-- AdMob 계정 만들고 실제 광고 단위 ID·앱 ID로 교체
+- iOS AdMob 실제 앱 ID·광고 단위 ID 발급·교체 (Android 는 2026-12-18 완료)
 - 스토어 스크린샷 촬영·업로드 (등록 문구 초안은 `store-assets/store-listing.md`, 아이콘·스플래시는 `store-assets/`)
 - Apple Developer Program / Google Play 개발자 계정 등록과 서명 키 생성 (아래 7장)
 
@@ -59,7 +62,8 @@ walking-passport-capacitor/
 │  ├─ regions.js            ← 시·군 경계 SVG 패스 164개
 │  ├─ walks.js              ← 코스별 노선 좌표·인증센터 좌표(+ 실제 위·경도 WALK.geo)
 │  ├─ programs.js           ← 두루누비 「같이 걷기 프로그램」 데이터(비용·혜택·상세 URL)
-│  ├─ admob.js              ← AdMob 배너 (네이티브 전용)
+│  ├─ admob.js              ← AdMob 배너 (네이티브 전용 · Android 실제 광고 / iOS 테스트 광고)
+│  ├─ app-ads.txt           ← AdMob app-ads.txt (게시자 인증 · gh-pages 루트로 공개)
 │  └─ privacy.html          ← 개인정보처리방침
 ├─ android/                 ← Android Studio에서 바로 열 수 있는 네이티브 프로젝트
 ├─ ios/                     ← Xcode 프로젝트 (SPM 기반, Xcode 27 이상)
@@ -116,7 +120,7 @@ python -m http.server 8080 --directory www
 1. Android Studio에서 폴더 열기: `npx cap open android`
 2. 상단에서 기기(또는 에뮬레이터) 선택 → ▶ Run
 3. 앱 ID가 `com.dongu.walkingpassport` 인지 확인 (`android/app/build.gradle`)
-4. **AdMob 앱 ID 넣기** (5장 참고) — `android/app/src/main/AndroidManifest.xml` 의 `com.google.android.gms.ads.APPLICATION_ID` (지금은 테스트용 샘플 ID)
+4. **AdMob 앱 ID 확인** — `android/app/src/main/AndroidManifest.xml` 의 `com.google.android.gms.ads.APPLICATION_ID` 에 실제 Android 앱 ID(`ca-app-pub-3077895235387863~4052738028`)가 이미 들어 있음 (4-5 참고)
 5. 서명 키 만들기 → `Build > Generate Signed Bundle / APK > Android App Bundle(.aab)`
    - 키스토어 파일(`.jks`)과 비밀번호는 반드시 따로 보관하세요. 잃으면 업데이트를 못 합니다.
 6. Google Play Console(https://play.google.com/console) → 앱 만들기 → 내부 테스트 → `.aab` 업로드
@@ -150,15 +154,29 @@ Xcode에서 Team(개발자 계정) 지정 → 시뮬레이터 실행. 배포는 
 
 ### 4-5. AdMob 실제 광고로 바꾸기
 
+> **2026-12-18 현재 상태**
+>
+> | 항목 | Android (적용 완료) | iOS (아직 테스트) |
+> |---|---|---|
+> | 앱 ID (`~`) | `ca-app-pub-3077895235387863~4052738028` (`AndroidManifest.xml`) | `ca-app-pub-3940256099942544~1458002511` (Google 테스트, `Info.plist`) |
+> | 배너 단위 ID (`/`) | `ca-app-pub-3077895235387863/8182362756` (`www/admob.js`) | Google 테스트 배너 (`USE_TEST_ADS.ios = true`) |
+> | 테스트 여부 | `USE_TEST_ADS.android = false` (실제 광고) | `USE_TEST_ADS.ios = true` |
+>
+> 게시자 ID: `pub-3077895235387863` · app-ads.txt: https://dongs5224-hash.github.io/kimongwoo/app-ads.txt
+
 1. https://admob.google.com 에서 **앱 추가** — Android는 Play 스토어에 앱을 먼저 올린 뒤 "스토어에 있음"으로 연결, iOS도 마찬가지. (스토어 등록 전에는 "스토어에 없음"으로 만들 수 있습니다)
 2. 앱마다 **배너 광고 단위**를 만듭니다 → 광고 단위 ID 2개(iOS용, Android용) 발급
 3. `www/admob.js` 위쪽만 고치면 됩니다:
 
 ```js
-var USE_TEST_ADS = false;                  // ← false 로
+// 플랫폼별 테스트 여부 — 실제 ID가 있는 플랫폼만 false
+var USE_TEST_ADS = {
+  ios:     true,                                        // ← iOS는 실제 ID 발급 후 false (지금은 테스트 광고)
+  android: false                                        // ← Android는 실제 광고
+};
 var REAL_BANNER = {
-  ios:     'ca-app-pub-1234567890123456/1111111111',   // ← 실제 iOS 배너 ID
-  android: 'ca-app-pub-1234567890123456/2222222222'    // ← 실제 Android 배너 ID
+  ios:     'ca-app-pub-0000000000000000/0000000000',   // ← iOS 실제 배너 ID (아직 미발급)
+  android: 'ca-app-pub-3077895235387863/8182362756'    // ← Android 실제 배너 ID (적용됨)
 };
 ```
 
@@ -183,7 +201,8 @@ var REAL_BANNER = {
    > Android `ca-app-pub-3940256099942544~3347511713`, iOS `ca-app-pub-3940256099942544~1458002511`.
 
 5. 고친 뒤 `npx cap sync` → 다시 빌드.
-6. **내 광고를 직접 누르지 마세요.** 테스트 중에는 `USE_TEST_ADS = true` 를 유지하세요.
+6. **내 광고를 직접 누르지 마세요 — Android 는 이제 실제 광고입니다.** 본인 폰에서 앱을 켜고 배너를 누르면 AdMob 정책 위반으로 계정이 정지될 수 있습니다. 본인 폰으로 Android 빌드를 시험할 때는 ① AdMob 콘솔 → 앱 → 광고 단위 → **테스트 기기 등록**(기기 ID는 빌드 logcat 의 `Use RequestConfiguration.Builder().setTestDeviceIds(...)` 줄에서 확인)으로 테스트 기기에 넣거나, ② 테스트 빌드에서만 잠깐 `www/admob.js` 의 `USE_TEST_ADS.android` 를 `true` 로 바꿔 쓰고 **출시 전 반드시 `false` 로 되돌리세요**(그 상태로 gh-pages·배포 금지). iOS 는 아직 Google 테스트 광고라 그대로 두면 안전합니다.
+7. **app-ads.txt** — `www/app-ads.txt` 에 `google.com, pub-3077895235387863, DIRECT, f08c47fec0942fa0` 한 줄이 들어 있고, `gh-pages` 에 올리면 https://dongs5224-hash.github.io/kimongwoo/app-ads.txt 로 공개됩니다. AdMob 콘솔의 app-ads.txt 확인은 스토어 등록정보의 **개발자 웹사이트 도메인 루트**에서 파일을 읽으므로, 저장소 하위 경로(`/kimongwoo/`)만으로는 「확인됨」이 안 될 수 있습니다. 그 경우 커스텀 도메인 루트나 루트 사이트에 같은 한 줄을 두면 됩니다.
 
 ### 4-6. 개인정보처리방침 URL
 
@@ -206,7 +225,7 @@ git subtree split --prefix=www -b gh-pages # www/ 내용만 새 gh-pages 브랜�
 git push -f origin gh-pages                # 몇 분 뒤 Pages에 반영
 ```
 
-> 방침을 고치면 같은 방법으로 `gh-pages` 를 다시 만들어야 개인정보처리방침 주소에도 반영됩니다.
+> 방침·`app-ads.txt` 를 고치면 같은 방법으로 `gh-pages` 를 다시 만들어야 개인정보처리방침·app-ads.txt 주소에도 반영됩니다.
 > 처음 이 저장소에 올릴 때는 GitHub에서 저장소(Public)를 만들고 `git remote add origin https://github.com/dongs5224-hash/kimongwoo.git` → `git push -u origin main` → **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)** 로 한 번 지정했습니다.
 
 > 방침 안의 연락처 이메일은 `dongs5224@gmail.com` 으로 넣어 두었습니다. 바꾸려면 `www/privacy.html` 의 `mailto:` 두 곳만 고치면 됩니다.
