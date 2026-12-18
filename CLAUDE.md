@@ -1,6 +1,6 @@
 # CLAUDE.md — 이어서 작업하는 사람/AI를 위한 안내
 
-이 저장소는 「대한민국 걷기 여권」을 **App Store / Google Play 정식 출시용 Capacitor 앱**으로 만드는 프로젝트입니다.
+이 저장소는 「둘레길 길벗」(이전 이름 「대한민국 걷기 여권」)을 **App Store / Google Play 정식 출시용 Capacitor 앱**으로 만드는 프로젝트입니다.
 작업 전에 이 문서를 끝까지 읽고, 규칙을 지켜 주세요.
 
 ---
@@ -41,7 +41,7 @@ www/programs.js  ← 두루누비 「같이 걷기 프로그램」 데이터 (co
 www/admob.js     ← AdMob 배너. 실제 ID 교체 지점은 파일 상단 한 곳
 www/privacy.html ← 개인정보처리방침 (GitHub Pages로도 공개 · 위치 정보 2항, 외부 지도 10항)
 android/ ios/    ← Capacitor 생성 네이티브 프로젝트 (AdMob 테스트 앱 ID, 위치 권한 문구 들어 있음)
-.github/workflows/pages.yml ← www/ 를 GitHub Pages에 배포
+gh-pages 브랜치 ← www/ 내용을 루트로 올려 GitHub Pages(웹 버전 · privacy.html)에 공개 (.github/ 워크플로는 쓰지 않음)
 capacitor.config.json / package.json / codemagic.yaml
 ```
 

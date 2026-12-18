@@ -1,6 +1,6 @@
-# store-assets — 앱 아이콘 · 스플래시 · 스토어 제출용 이미지
+# store-assets — 「둘레길 길벗」 앱 아이콘 · 스플래시 · 스토어 제출용 이미지
 
-원본 아이콘: `downloads/icon-v7-korea-stamp-duo.png` (1024×1024, 사용자가 최종 선택한 «한반도 + 걷는 두 사람 + 여권 스탬프 링» 아이콘)
+원본 아이콘: `downloads/icon-v7-korea-stamp-duo.png` (1024×1024, 사용자가 최종 선택한 «한반도 + 걷는 두 사람 + 여권 스탬프 링» 아이콘 — 앱 이름 「둘레길 길벗」)
 배경/모서리 색: **`#1B646A`** (원본 가장자리 8px 띠 픽셀 평균 27.2, 100.1, 106.1 → 27, 100, 106)
 
 | 파일 | 규격 | 쓰는 곳 |
@@ -9,6 +9,7 @@
 | `playstore-icon-512.png` | 512×512 RGB PNG (알파 없음) | Google Play Console 등록용 아이콘 (`downloads/playstore-icon-512.png`에도 복사) |
 | `splash-2732x2732.png` | 2732×2732 RGB PNG · `#1B646A` 단색 위 중앙에 스탬프 링(지름 35%) | iOS `Splash.imageset`, Android `drawable*/splash.png` 원본 |
 | `generate_store_assets.py` | — | 위 파일과 Android/iOS/웹 에셋을 한 번에 다시 만드는 스크립트 |
+| `store-listing.md` | — | Google Play Console 등록용 앱 이름·짧은 설명·자세한 설명 문구 초안 |
 
 ## 다시 만들기
 

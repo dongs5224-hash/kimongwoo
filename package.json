@@ -2,7 +2,7 @@
   "name": "walking-passport-capacitor",
   "version": "1.0.0",
   "private": true,
-  "description": "대한민국 걷기 여권 — 376개 코스 스탬프북 (iOS · Android Capacitor 앱)",
+  "description": "둘레길 길벗 — 376개 코스 스탬프북 (iOS · Android Capacitor 앱)",
   "license": "UNLICENSED",
   "scripts": {
     "add:android": "cap add android",

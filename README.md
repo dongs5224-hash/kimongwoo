@@ -1,11 +1,11 @@
-# 대한민국 걷기 여권 — Capacitor 앱
+# 둘레길 길벗 — Capacitor 앱
 
-피클(Pickle) 미니앱으로 만든 「대한민국 걷기 여권」을 **iOS App Store / Google Play Store 정식 출시**가 가능한 독립 앱으로 옮긴 프로젝트입니다.
+피클(Pickle) 미니앱으로 만든 「둘레길 길벗」(이전 이름 「대한민국 걷기 여권」)을 **iOS App Store / Google Play Store 정식 출시**가 가능한 독립 앱으로 옮긴 프로젝트입니다.
 웹 화면(`www/`)을 그대로 쓰고, Capacitor가 iOS·Android 껍데기를 씌웁니다. 광고는 Google AdMob 배너 하나.
 
 | 항목 | 값 |
 |---|---|
-| 앱 이름 | 대한민국 걷기 여권 |
+| 앱 이름 | 둘레길 길벗 (스토어 등록명: `둘레길 길벗 - 한국 둘레길 여권 · 같이 걷기`) |
 | 앱 ID (bundle / applicationId) | `com.dongu.walkingpassport` |
 | 웹 자산 폴더 | `www/` |
 | Capacitor | 9.2.0 |
@@ -30,7 +30,7 @@
 - `capacitor.config.json`, `package.json`, `.gitignore`, `codemagic.yaml`(iOS 클라우드 빌드 템플릿)
 - **`android/` 와 `ios/` 네이티브 프로젝트까지 생성 완료** (Capacitor 9.2.0 템플릿, iOS 배포 타겟 16.0, AdMob 플러그인 연결 확인)
 - AdMob **테스트용 앱 ID**를 AndroidManifest / Info.plist 에 넣어 둠 (샌드박스에서 `npm install` + `npx cap sync` 성공)
-- GitHub Pages 워크플로(`.github/workflows/pages.yml`): `www/` 를 웹 버전으로 공개
+- GitHub Pages 공개: 저장소 `dongs5224-hash/kimongwoo` 의 `gh-pages` 브랜치(`www/` 내용) → https://dongs5224-hash.github.io/kimongwoo/ (`.github/` 워크플로는 쓰지 않습니다)
 
 **v1.1 신규 기능 (2026-12-18)**
 
@@ -44,7 +44,7 @@
 **아직 안 된 것 (사람이 해야 하는 일)**
 
 - AdMob 계정 만들고 실제 광고 단위 ID·앱 ID로 교체
-- 앱 아이콘·스플래시 이미지, 스토어 스크린샷·문구
+- 스토어 스크린샷 촬영·업로드 (등록 문구 초안은 `store-assets/store-listing.md`, 아이콘·스플래시는 `store-assets/`)
 - Apple Developer Program / Google Play 개발자 계정 등록과 서명 키 생성 (아래 7장)
 
 ---
@@ -63,7 +63,6 @@ walking-passport-capacitor/
 │  └─ privacy.html          ← 개인정보처리방침
 ├─ android/                 ← Android Studio에서 바로 열 수 있는 네이티브 프로젝트
 ├─ ios/                     ← Xcode 프로젝트 (SPM 기반, Xcode 27 이상)
-├─ .github/workflows/pages.yml  ← www/ 를 GitHub Pages에 공개
 ├─ capacitor.config.json
 ├─ package.json
 ├─ codemagic.yaml           ← iOS 클라우드 빌드(선택)
@@ -190,23 +189,25 @@ var REAL_BANNER = {
 
 파일은 `www/privacy.html` 에 이미 있습니다. 스토어는 **인터넷에 열리는 URL**을 요구하므로 GitHub Pages를 씁니다.
 
-- 저장소(목표): `https://github.com/dongs5224-hash/walking-passport-app`
-- 공개 주소: `https://dongs5224-hash.github.io/walking-passport-app/privacy.html`
+- 저장소: `https://github.com/dongs5224-hash/kimongwoo` (Public)
+- 개인정보처리방침 주소: `https://dongs5224-hash.github.io/kimongwoo/privacy.html`
 - 앱 안에서는 홈 → 여권 관리 → **개인정보처리방침** 버튼으로 열립니다.
-- 같은 주소의 웹 버전(`https://dongs5224-hash.github.io/walking-passport-app/`)에서 앱을 바로 체험할 수도 있습니다. (광고 없이 동작)
+- 같은 주소의 웹 버전(`https://dongs5224-hash.github.io/kimongwoo/`)에서 앱을 바로 체험할 수도 있습니다. (광고 없이 동작)
 
-**처음 한 번만 하면 되는 일**
+**배포 방법 (이미 설정되어 있음)**
 
-1. GitHub에서 새 저장소를 만듭니다: 이름 `walking-passport-app`, **Public** (Pages 무료 사용 조건)
-2. 이 폴더에서:
-   ```powershell
-   git remote add origin https://github.com/dongs5224-hash/walking-passport-app.git
-   git push -u origin main
-   ```
-3. 저장소 **Settings → Pages → Source: GitHub Actions** 로 한 번 지정
-4. 몇 분 뒤 `.github/workflows/pages.yml` 이 `www/` 를 자동 배포합니다 (이후엔 `main` 에 푸시할 때마다 자동)
+GitHub Pages는 `gh-pages` 브랜치의 루트를 그대로 공개합니다. `.github/` 워크플로는 저장소 권한 제한 때문에 쓰지 않습니다.
+`www/` 를 고친 뒤 `main` 에 커밋하고 나면:
 
-> 이 폴더에는 이미 커밋이 하나 만들어져 있습니다(`git log` 로 확인). 원격만 연결하면 바로 올라갑니다.
+```powershell
+git push origin main
+git branch -D gh-pages                    # 있으면 지우고
+git subtree split --prefix=www -b gh-pages # www/ 내용만 새 gh-pages 브랜치로
+git push -f origin gh-pages                # 몇 분 뒤 Pages에 반영
+```
+
+> 방침을 고치면 같은 방법으로 `gh-pages` 를 다시 만들어야 개인정보처리방침 주소에도 반영됩니다.
+> 처음 이 저장소에 올릴 때는 GitHub에서 저장소(Public)를 만들고 `git remote add origin https://github.com/dongs5224-hash/kimongwoo.git` → `git push -u origin main` → **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)** 로 한 번 지정했습니다.
 
 > 방침 안의 연락처 이메일은 `dongs5224@gmail.com` 으로 넣어 두었습니다. 바꾸려면 `www/privacy.html` 의 `mailto:` 두 곳만 고치면 됩니다.
 > AdMob을 켠 뒤에는 방침 4항(광고)이 그대로 유효한지 한 번 읽어 보세요.
