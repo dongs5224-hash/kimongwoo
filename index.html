@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ecdd">
+<title>대한민국 걷기 여권</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{
+    --paper:#f4ecdc;
+    --paper2:#fbf6ea;
+    --paper3:#ece1cc;
+    --ink:#241f18;
+    --ink2:#6d6153;
+    --ink3:#93866f;
+    --line:#dccdb2;
+    --line2:#e8dcc6;
+    --seal:#b0362c;
+    --seal2:#8d2820;
+    --gold:#a37c26;
+    --navy:#22374c;
+    --prog:#c9781a; --progink:#8a4d06; --halo:#fffaf0;
+    --shadow:0 2px 10px rgba(70,50,20,.08);
+    --t-h:#2b7fbd; --t-n:#17897f; --t-s:#c0842a; --t-d:#6b8244;
+    --t-o:#a84a6b; --t-j:#dd7a34; --t-r:#4a7a3c; --t-b:#6a5a9e;
+    --tap:52px;
+    --land-a:#faf4e4; --land-b:#f5edda; --land-c:#efe5cd;
+    --sea-bg:#dbe6e3; --sea-text:#4d7a80; --coast:#c9b69a; --grid:#b3c6c1;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#14110d;
+      --paper2:#1e1a15;
+      --paper3:#272119;
+      --ink:#f3ece0;
+      --ink2:#b3a794;
+      --ink3:#8b7f6c;
+      --line:#392f24;
+      --line2:#2d251c;
+      --seal:#e26355;
+      --seal2:#f08172;
+      --gold:#d9ae54;
+      --navy:#cddced;
+      --prog:#f0a63a; --progink:#f6c273; --halo:#14110d;
+      --shadow:0 2px 12px rgba(0,0,0,.45);
+      --t-h:#5aa9e0; --t-n:#3cc0b3; --t-s:#e0a94f; --t-d:#9cb56a;
+      --t-o:#e07c9c; --t-j:#f0a05a; --t-r:#7cae62; --t-b:#a394db;
+      --land-a:#26221a; --land-b:#2d2720; --land-c:#342d24;
+      --sea-bg:#0b1418; --sea-text:#7aa7b0; --coast:#4a4032; --grid:#1d2c31;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:light dark}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5;
+    word-break:keep-all;overflow-wrap:break-word}
+  body{background-image:radial-gradient(circle at 12% 8%,rgba(180,150,90,.10),transparent 42%),
+        radial-gradient(circle at 88% 92%,rgba(150,110,60,.10),transparent 46%);background-attachment:fixed}
+  h1,h2,h3{margin:0;font-family:Jua,Pretendard,sans-serif;font-weight:400;letter-spacing:-.01em}
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom) + var(--adpad,0px))}
+  @media (min-width:780px){ .wrap{max-width:820px} }
+
+  /* ===== passport cover ===== */
+  .pp{position:relative;border-radius:20px;padding:18px 18px 14px;overflow:hidden;
+    background:linear-gradient(155deg,#2c4055 0%,#1d2c3c 55%,#16222e 100%);
+    color:#f4e9d2;box-shadow:0 6px 20px rgba(35,25,10,.25);border:1px solid rgba(220,190,120,.35)}
+  html[data-dark] .pp{background:linear-gradient(155deg,#2a3a4a,#1a2430 60%,#151d26)}
+  .pp:before{content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;
+    background-image:repeating-linear-gradient(45deg,rgba(226,200,140,.5) 0 1px,transparent 1px 9px),
+                     repeating-linear-gradient(-45deg,rgba(226,200,140,.5) 0 1px,transparent 1px 9px)}
+  .pp-top{position:relative;display:flex;align-items:center;gap:12px}
+  .pp-emblem{width:46px;height:46px;flex:0 0 46px}
+  .pp-kicker{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.22em;
+    color:#cbb27d;text-transform:uppercase}
+  .pp-title{font-family:Jua,sans-serif;font-size:25px;line-height:1.15;margin-top:2px}
+  .pp-no{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10px;text-align:right;
+    color:#cbb27d;letter-spacing:.06em;line-height:1.6}
+  .pp-sub{position:relative;margin-top:12px;font-size:15px;color:#ded0b2}
+  .pp-mrz{position:relative;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(203,178,125,.45);
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;color:#cbb27d;
+    white-space:nowrap;overflow:hidden}
+
+  /* ===== stat row ===== */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stat{background:var(--paper2);border:1px solid var(--line);border-radius:14px;
+    padding:10px 8px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-family:Jua,sans-serif;font-size:23px;line-height:1.2;font-weight:400;white-space:nowrap}
+  .stat span{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;letter-spacing:-.01em}
+  .stat b i{font-style:normal;font-size:15px;color:var(--ink2);margin-left:1px}
+
+  /* ===== card ===== */
+  .card{background:var(--paper2);border:1px solid var(--line);border-radius:18px;
+    padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+  .card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .card-h h2{font-size:19px}
+  .card-h small{font-size:12.5px;color:var(--ink3)}
+
+  /* ===== 노선도 ===== */
+  .mapbox{position:relative;border-radius:16px;overflow:hidden;background:var(--sea-bg);
+    border:1px solid var(--line);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+  .mapbox.minibox{height:318px}
+  @media (min-width:700px){ .mapbox.minibox{height:420px} }
+  .mapbox .wmap{display:block;width:100%;height:100%}
+
+  .wmap .ly-sea{fill:var(--sea-bg)}
+  .wmap .ly-grid line{stroke:var(--grid);stroke-width:.5;stroke-dasharray:1px 2.6px;opacity:.5}
+  .wmap .ly-seaname text{font-family:Jua,Pretendard,sans-serif;font-size:8.5px;fill:var(--sea-text);
+    letter-spacing:.3em;opacity:.55}
+  .wmap .ly-seaname text.en{font-family:"JetBrains Mono",monospace;font-size:4.6px;letter-spacing:.16em;opacity:.42}
+  .wmap .ly-coast path{fill:var(--coast);stroke:var(--coast);stroke-width:2.6;stroke-linejoin:round;opacity:.5}
+  .wmap .ly-regions path{stroke:var(--line2);stroke-width:.4;stroke-linejoin:round}
+  html[data-dark] .wmap .ly-regions path{stroke:#3d3428}
+  .wmap .isl{fill:var(--land-b);stroke:var(--coast);stroke-width:.8}
+  .wmap .isl-lbl{font-family:Pretendard,sans-serif;font-size:5.4px;font-weight:700;fill:var(--ink3);text-anchor:middle}
+
+  /* 노선 3단계: 완료 / 진행 중 / 아직 안 걸음 (JS가 상태별 굵기·투명도·색을 직접 준다) */
+  .wmap .rt{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.42;
+    transition:opacity .3s ease,stroke-width .25s ease}
+  .wmap .rt.done{stroke:var(--seal)}
+  .wmap .rt.prog{stroke:var(--prog);animation:rtdash 1.1s linear infinite}
+  @keyframes rtdash{to{stroke-dashoffset:-17.6}}
+  .wmap .halo{fill:none;stroke:var(--halo);stroke-linecap:round;stroke-linejoin:round;opacity:0;
+    transition:opacity .3s ease}
+  .wmap .rt-hit{fill:none;stroke:transparent;stroke-width:16;stroke-linecap:round;cursor:pointer}
+  /* 다음 구간 맥박 표식 */
+  .wmap .pmk{pointer-events:none}
+  .wmap .pmk .pmk-core{fill:var(--prog);stroke:var(--halo);stroke-width:1.6}
+  .wmap .pmk .pmk-pulse{fill:var(--prog);opacity:.45}
+  .wmap .pmk .pmk-halo{fill:none;stroke:var(--prog);stroke-width:1.1;opacity:.45}
+  .wmap .pmk .pmk-txt{font-family:Jua,Pretendard,sans-serif;font-size:9.5px;fill:var(--prog);text-anchor:middle;
+    paint-order:stroke;stroke:var(--halo);stroke-width:3;stroke-linejoin:round;letter-spacing:-.02em}
+  /* 현재 도달 지점(마지막으로 찍은 인증센터) */
+  .wmap .cmk{pointer-events:none}
+  .wmap .cmk .cmk-ring{fill:none;stroke:var(--seal);stroke-width:1.7}
+  .wmap .cmk .cmk-wave{fill:none;stroke:var(--seal);stroke-width:1.7;opacity:.5}
+  .wmap .cmk .cmk-txt{font-family:Jua,Pretendard,sans-serif;font-size:9px;fill:var(--seal);text-anchor:middle;
+    paint-order:stroke;stroke:var(--halo);stroke-width:3;stroke-linejoin:round;letter-spacing:-.02em}
+  @media (prefers-reduced-motion: reduce){
+    .wmap .rt.prog{animation:none}
+  }
+
+  .wmap .mk .mk-ring{fill:var(--paper2);stroke:var(--mc);stroke-width:1.1}
+  .wmap .mk .mk-dot{fill:var(--mc)}
+  .wmap .mk .mk-tick{fill:none;stroke:var(--paper2);stroke-width:0;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+  .wmap .mk .mk-hit{fill:transparent;stroke:none}
+  .wmap .mk.done .mk-dot{fill:#fff6ef}
+  .wmap .mk.done .mk-ring{fill:var(--seal);stroke:#fff6ef;stroke-width:1.4}
+  .wmap .mk.done .mk-tick{opacity:1;stroke-width:1.5;stroke:#fff6ef}
+  .wmap[data-mode="mine"] .mk.done .mk-tick{stroke-width:1.9}
+  .wmap .mk.hide{display:none}
+  .wmap.mini .mk{pointer-events:none}
+  .wmap .mlbl{font-family:Pretendard,-apple-system,sans-serif;font-size:9px;font-weight:800;fill:var(--ink);
+    paint-order:stroke;stroke:var(--paper2);stroke-width:2.9;stroke-linejoin:round;letter-spacing:-.03em;pointer-events:none}
+  .wmap .mlbl.all{font-size:8px;fill:var(--ink2);stroke-width:2.6}
+
+  .maplegend{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:10px;justify-content:center}
+  .ml{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink2);border:0;background:none;padding:3px 0}
+  .ml i{width:12px;height:4px;border-radius:2px;display:inline-block}
+  .maphint{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px;font-size:12.5px;color:var(--ink3)}
+
+  /* ===== 진행 배지 바 & 보기 모드 ===== */
+  .hudbar{display:flex;flex-direction:column;gap:7px;margin:2px 0 9px}
+  .hudrow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px;min-width:0}
+  .hudrow::-webkit-scrollbar{display:none}
+  .hudrow2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hbadge{flex:0 0 auto;display:flex;align-items:center;gap:5px;border-radius:99px;padding:7px 11px;
+    font-size:13px;font-weight:800;border:1.5px solid var(--line);background:var(--paper);color:var(--ink2);
+    min-height:34px;white-space:nowrap;line-height:1.15;letter-spacing:-.02em;font-family:inherit}
+  .hbadge b{color:var(--ink);font-size:14px}
+  .hbadge.done{background:rgba(176,54,44,.09);border-color:rgba(176,54,44,.38);color:var(--seal2)}
+  .hbadge.done b{color:var(--seal)}
+  .hbadge.prog{background:rgba(201,120,26,.13);border-color:rgba(201,120,26,.45);color:var(--progink);cursor:pointer}
+  .hbadge.prog b{color:var(--progink)}
+  .hbadge.prog:active{background:rgba(201,120,26,.24)}
+  .hbadge.dim{font-weight:700;color:var(--ink3);border-style:dashed}
+  .vseg{display:flex;border:1.5px solid var(--line);border-radius:99px;background:var(--paper);padding:2px;gap:2px;flex:0 0 auto}
+  .vseg button{border:0;background:none;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:800;
+    color:var(--ink2);min-height:30px;letter-spacing:-.02em;font-family:inherit}
+  .vseg button[aria-pressed="true"]{background:var(--navy);color:var(--paper2)}
+  html[data-dark] .vseg button[aria-pressed="true"]{color:#14110d}
+  .hkey{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px;color:var(--ink3);font-weight:700}
+  .hkey span{display:flex;align-items:center;gap:4px}
+  .hkey i{display:inline-block;width:15px;height:4px;border-radius:2px;flex:0 0 15px}
+  .hkey i.done{background:var(--seal);height:5px;box-shadow:0 0 0 1px rgba(255,250,240,.55)}
+  .hkey i.prog{height:5px;background:repeating-linear-gradient(90deg,var(--prog) 0 4px,transparent 4px 7px)}
+  .hkey i.todo{height:3px;opacity:.7;background:repeating-linear-gradient(90deg,var(--ink3) 0 2px,transparent 2px 4px)}
+  .pbadge{font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:-.01em;
+    background:rgba(201,120,26,.15);color:var(--progink);border:1px solid rgba(201,120,26,.34)}
+  .btn.gold{color:var(--progink);border-color:rgba(201,120,26,.42);background:rgba(201,120,26,.07)}
+  .btn.gold.on{background:var(--prog);border-color:var(--prog);color:#fff9ee}
+  html[data-dark] .btn.gold.on{color:#1d1408}
+  .mplrow.prog{border-color:rgba(201,120,26,.45);background:linear-gradient(0deg,rgba(201,120,26,.08),rgba(201,120,26,.08)),var(--paper2)}
+  .mplrow .badge.pg{background:var(--prog);color:#fff9ee;border:0} 
+
+  /* 전체 화면 지도 */
+  .mapfull{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;background:var(--paper);
+    max-width:900px;margin:0 auto;padding:calc(6px + env(safe-area-inset-top)) 8px calc(60px + env(safe-area-inset-bottom) + var(--adpad,0px))}
+  .mapfull .maphost{position:relative;flex:0 0 auto;height:min(54vh,520px);border-radius:18px;overflow:hidden;
+    border:1px solid var(--line);background:var(--sea-bg);box-shadow:var(--shadow)}
+  .mplist{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:4px;padding:0 2px}
+  .mplhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 2px 2px;
+    font-size:12.5px;color:var(--ink3);font-weight:700}
+  .mplhead b{font-family:Jua,sans-serif;font-weight:400;font-size:16px;color:var(--ink)}
+  .mplrow{display:flex;align-items:center;gap:10px;width:100%;background:var(--paper2);border:1px solid var(--line);
+    border-radius:14px;padding:9px 12px;margin-top:7px;text-align:left;box-shadow:0 1px 3px rgba(70,50,20,.06)}
+  .mplrow:active{background:var(--paper3)}
+  .mplrow .badge{flex:0 0 34px;width:34px;height:34px;border-radius:10px;border:1.5px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;font-family:Jua,sans-serif;font-size:13.5px;
+    color:var(--ink3);background:var(--paper3)}
+  .mplrow.done .badge{background:var(--seal);color:#fff3ec;border:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);
+    transform:rotate(-4deg)}
+  .mplrow .nm2{flex:1 1 auto;min-width:0}
+  .mplrow .nm2 b{display:block;font-size:14.5px;font-weight:800;line-height:1.32;letter-spacing:-.01em}
+  .mplrow .nm2 small{display:block;font-size:12px;color:var(--ink2);margin-top:1px;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .mplrow .dotc{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+  .mplrow .pg2{flex:0 0 auto;font-size:12px;color:var(--ink3);font-weight:800}
+  @media (min-width:780px){ .mapfull .maphost{height:min(62vh,600px)} }
+  .mapfull .maphost .wmap{width:100%;height:100%;display:block;touch-action:none}
+  .mchips{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;
+    padding:8px 8px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;pointer-events:none;
+    background:linear-gradient(180deg,rgba(244,236,220,.97) 0%,rgba(244,236,220,.88) 58%,rgba(244,236,220,0) 100%)}
+  html[data-dark] .mchips{background:linear-gradient(180deg,rgba(20,17,13,.97) 0%,rgba(20,17,13,.88) 58%,rgba(20,17,13,0) 100%)}
+  .mchips::-webkit-scrollbar{display:none}
+  .mchips .mchip{pointer-events:auto;flex:0 0 auto;display:flex;align-items:center;gap:5px;border:1.5px solid var(--line);
+    background:var(--paper2);border-radius:99px;padding:7px 12px;font-size:13.5px;font-weight:800;color:var(--ink2);
+    min-height:36px;box-shadow:0 1px 4px rgba(70,50,20,.1);white-space:nowrap}
+  .mchips .mchip i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
+  .mchips .mchip.on{background:var(--navy);border-color:var(--navy);color:var(--paper2)}
+  html[data-dark] .mchips .mchip.on{color:#14110d}
+  .mchips .mchip.on i{box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
+  .mzoom{position:absolute;right:8px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:6px}
+  .mzoom button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(251,246,234,.96);
+    color:var(--ink);font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;
+    box-shadow:0 2px 8px rgba(70,50,20,.16)}
+  html[data-dark] .mzoom button{background:rgba(30,26,21,.96)}
+  .mzoom button:active{background:var(--paper3)}
+  .mzoom svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .mcompass{position:absolute;left:10px;bottom:12px;z-index:3;width:34px;height:34px;border-radius:50%;
+    background:rgba(251,246,234,.92);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-family:Jua,sans-serif;font-size:12px;color:var(--ink2);box-shadow:0 2px 6px rgba(70,50,20,.12)}
+  html[data-dark] .mcompass{background:rgba(30,26,21,.92)}
+  .minfobar{display:flex;align-items:center;gap:7px;margin:8px 2px 0;min-height:40px;font-size:12.5px;color:var(--ink2);
+    line-height:1.35}
+  .minfobar b{color:var(--ink);font-size:14.5px;font-weight:800}
+  .minfobar .spacer{flex:1 1 auto;min-width:0}
+  .minfobar button{flex:0 0 auto;height:38px;padding:0 13px;border-radius:11px;border:1.5px solid var(--line);
+    background:var(--paper2);font-weight:800;font-size:13px;color:var(--ink)}
+
+  /* 인증센터 */
+  .ctrrow{display:flex;align-items:stretch;gap:6px;margin-top:12px}
+  .ctr{flex:1 1 0;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+  .ctr span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--ink3)}
+  .ctr b{display:block;font-size:13.5px;line-height:1.35;color:var(--ink);font-weight:800;margin-top:1px}
+  .ctrarrow{flex:0 0 14px;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+  .mapbtn{margin-top:10px;height:48px;width:100%;font-size:15px}
+  .ctrlist{margin-top:6px}
+  .ctrow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line2);
+    padding:11px 2px;text-align:left}
+  .ctrow:last-child{border-bottom:0}
+  .ctrow .tag{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--ink3);border:1px solid var(--line);
+    border-radius:6px;padding:2px 6px;background:var(--paper)}
+  .ctrow .nm2{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:800;line-height:1.3}
+  .ctrow .nm2 small{display:block;font-size:12px;color:var(--ink2);font-weight:600}
+  .ctrow .go{flex:0 0 auto;color:var(--ink3)}
+
+  /* ===== trail rows ===== */
+  .trow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;
+    border-bottom:1px solid var(--line2);padding:11px 2px;text-align:left}
+  .trow:last-child{border-bottom:0}
+  .trow .dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px;margin-top:5px;align-self:flex-start}
+  .trow .tn{font-weight:700;font-size:17px;display:flex;align-items:baseline;gap:7px}
+  .trow .tn em{font-style:normal;font-size:13px;color:var(--ink3);font-weight:600}
+  .trow .td{display:block;font-size:13px;color:var(--ink2);margin-top:1px}
+  .trow .bar{display:block}
+  .bar{display:block;height:8px;border-radius:99px;background:var(--paper3);overflow:hidden;margin-top:7px}
+  .bar>i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
+  .trow .pg{font-family:Jua,sans-serif;font-size:19px;color:var(--ink2);flex:0 0 auto;min-width:44px;text-align:right}
+
+  /* ===== controls ===== */
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--paper2);border-radius:99px;
+    padding:9px 14px;font-size:15px;font-weight:700;color:var(--ink2);min-height:42px;display:flex;align-items:center;gap:6px}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--paper2)}
+  html[data-dark] .chip[aria-pressed="true"]{color:#14110d}
+  .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .searchrow{display:flex;gap:8px;margin-top:10px}
+  .searchrow input[type=search]{flex:1 1 auto;min-width:0;height:var(--tap);border-radius:14px;
+    border:1.5px solid var(--line);background:var(--paper2);padding:0 14px;font-size:16px;color:var(--ink);
+    font-family:inherit;appearance:none}
+  .searchrow input[type=search]::placeholder{color:var(--ink3)}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;align-items:center}
+  select.sel{height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper2);
+    color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;padding:0 10px;min-width:0;max-width:100%}
+  .tgl{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--paper2);
+    border-radius:12px;height:44px;padding:0 12px;font-size:15px;font-weight:700;color:var(--ink2)}
+  .tgl[aria-pressed="true"]{background:var(--seal);border-color:var(--seal);color:#fff5ef}
+  .count{font-size:13.5px;color:var(--ink3);margin:10px 2px 0}
+
+  /* ===== course card ===== */
+  .cc{display:flex;gap:11px;background:var(--paper2);border:1px solid var(--line);border-radius:16px;
+    padding:12px;margin-top:9px;box-shadow:var(--shadow);position:relative}
+  .cc.done{border-color:rgba(176,54,44,.35);background:
+    linear-gradient(0deg,rgba(176,54,44,.045),rgba(176,54,44,.045)),var(--paper2)}
+  .cc .idx{flex:0 0 46px;width:46px;height:46px;border-radius:12px;border:1.5px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;font-family:Jua,sans-serif;font-size:17px;
+    color:var(--ink3);background:var(--paper3)}
+  .cc.done .idx{border:0;background:var(--seal);color:#fff3ec;transform:rotate(-4deg);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+  .cc .body{flex:1 1 auto;min-width:0}
+  .cc .nm{font-weight:800;font-size:16.5px;line-height:1.32;letter-spacing:-.01em}
+  .cc .meta{display:flex;flex-wrap:wrap;gap:5px 7px;margin-top:5px;align-items:center;font-size:13px;color:var(--ink2)}
+  .cc .meta b{font-weight:800;color:var(--ink)}
+  .lv{font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:-.01em}
+  .lv.쉬움{background:rgba(60,150,90,.16);color:#2c7a4b}
+  .lv.보통{background:rgba(190,140,40,.18);color:#8a6114}
+  .lv.어려움{background:rgba(180,60,45,.16);color:#a13a2c}
+  html[data-dark] .lv.쉬움{color:#79d29c;background:rgba(60,190,120,.18)}
+  html[data-dark] .lv.보통{color:#f0c46a;background:rgba(200,150,50,.2)}
+  html[data-dark] .lv.어려움{color:#f08a78;background:rgba(200,70,50,.22)}
+  .cc .seg{font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.45;
+    display:flex;gap:4px;align-items:flex-start}
+  .cc .seg svg{flex:0 0 12px;margin-top:3px;opacity:.6}
+  .cc .acts{display:flex;gap:7px;margin-top:9px}
+  .btn{flex:1 1 0;min-width:0;height:46px;border-radius:12px;border:1.5px solid var(--line);
+    background:var(--paper);color:var(--ink);font-size:15px;font-weight:800;display:flex;align-items:center;
+    justify-content:center;gap:5px;padding:0 6px;letter-spacing:-.02em;text-decoration:none}
+  .btn.primary{background:var(--seal);border-color:var(--seal);color:#fff3ec}
+  .btn.ghost.on{background:var(--navy);border-color:var(--navy);color:var(--paper2)}
+  html[data-dark] .btn.ghost.on{color:#14110d}
+  .btn:disabled{opacity:.45}
+  .morebtn{width:100%;height:54px;margin-top:12px;border-radius:14px;border:1.5px dashed var(--line);
+    background:transparent;font-weight:800;color:var(--ink2);font-size:16px}
+
+  /* ===== plan ===== */
+  .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .sum div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+  .sum b{display:block;font-family:Jua,sans-serif;font-size:21px;font-weight:400;white-space:nowrap}
+  .sum span{font-size:12px;color:var(--ink2)}
+  .day{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper2);overflow:hidden}
+  .day-h{display:flex;align-items:center;gap:9px;padding:11px 12px;background:var(--paper3);
+    border-bottom:1px solid var(--line2);flex-wrap:wrap}
+  .day-h h3{font-size:17px}
+  .day-h input[type=date]{border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);
+    border-radius:10px;height:40px;padding:0 9px;font-family:inherit;font-size:14.5px;font-weight:600}
+  .day-h .km{margin-left:auto;font-size:13px;font-weight:800;color:var(--ink2)}
+  .pi{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-bottom:1px solid var(--line2)}
+  .pi:last-child{border-bottom:0}
+  .pi .t{flex:1 1 auto;min-width:0}
+  .pi input[type=checkbox]{flex:0 0 26px;width:26px;height:26px;margin:5px 0 0;accent-color:#b0362c}
+  .pi .t b{font-size:15.5px;display:block;line-height:1.3}
+  .pi .t small{font-size:12.5px;color:var(--ink2)}
+  .pi select{height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);
+    color:var(--ink);font-family:inherit;font-size:14px;font-weight:700;padding:0 6px}
+  .pi .x{width:40px;height:40px;flex:0 0 40px;border-radius:10px;border:1.5px solid var(--line);
+    background:var(--paper);font-size:18px;color:var(--ink2);display:flex;align-items:center;justify-content:center}
+  .daynote{width:100%;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);
+    border-radius:12px;padding:10px 12px;font-family:inherit;font-size:15px;margin-top:10px;min-height:48px;resize:vertical}
+  .empty{text-align:center;color:var(--ink3);font-size:14.5px;padding:22px 10px;line-height:1.7}
+
+  /* ===== stamp book ===== */
+  .bookhead{display:flex;align-items:center;gap:9px;margin:18px 2px 8px}
+  .bookhead h2{font-size:18px}
+  .bookhead .cnt{font-size:13px;color:var(--ink3);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  @media (min-width:560px){ .grid{grid-template-columns:repeat(9,1fr)} }
+  .cell{position:relative;aspect-ratio:1;border-radius:10px;border:1.5px dashed var(--line);
+    background:var(--paper3);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:0;padding:1px;overflow:hidden}
+  .cell span{font-family:Jua,sans-serif;font-size:13px;color:var(--ink3);line-height:1}
+  .cell.done{border:0;background:var(--seal);color:#fff3ec;transform:rotate(var(--r,-3deg));
+    box-shadow:inset 0 0 0 1.6px rgba(255,255,255,.5),0 2px 5px rgba(120,30,20,.28)}
+  .cell.done span{color:#fff3ec;font-size:13px}
+  .cell.done:before{content:"✓";position:absolute;top:0;right:3px;font-size:9px;color:#fff3ec;opacity:.85;line-height:1.4}
+  .cell.done:after{content:"";position:absolute;inset:0;opacity:.18;
+    background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 4px)}
+
+  /* ===== sheet ===== */
+  .scrim{position:fixed;inset:0;background:rgba(20,14,6,.5);opacity:0;pointer-events:none;
+    transition:opacity .22s ease;z-index:40}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--paper2);
+    border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom) + var(--adpad,0px));
+    transform:translateY(102%);transition:transform .28s cubic-bezier(.3,.9,.3,1);
+    box-shadow:0 -6px 30px rgba(40,25,5,.22);max-height:88vh;overflow:auto;max-width:720px;margin:0 auto}
+  .sheet.on{transform:translateY(0)}
+  .sheet .grip{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+  .sheet h3{font-size:21px;line-height:1.3}
+  .sheet .sub{font-size:14px;color:var(--ink2);margin-top:5px}
+  .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+  .kv div{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:8px;text-align:center}
+  .kv b{display:block;font-family:Jua,sans-serif;font-size:18px;font-weight:400}
+  .kv span{font-size:11.5px;color:var(--ink2)}
+  .segline{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:14.5px;color:var(--ink2);line-height:1.5}
+  .note{font-size:13.5px;color:var(--ink3);margin-top:10px;line-height:1.55;
+    border-left:3px solid var(--line);padding-left:10px}
+  .daterow{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .daterow label{font-size:14px;font-weight:800;color:var(--ink2)}
+  .daterow input[type=date]{flex:1 1 150px;height:var(--tap);border-radius:12px;border:1.5px solid var(--line);
+    background:var(--paper);color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;padding:0 12px}
+  .sheetbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .sheetbtns .btn{height:56px;font-size:16.5px}
+  .sheetbtns .btn.wide{grid-column:1/-1}
+
+  /* ===== tab bar ===== */
+  .tabbar{position:fixed;left:0;right:0;bottom:var(--adpad,0px);z-index:30;display:flex;
+    background:var(--paper2);
+    border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);
+    padding-left:calc(6px + env(safe-area-inset-left));padding-right:calc(6px + env(safe-area-inset-right))}
+  @supports (backdrop-filter:blur(2px)){ .tabbar{background:rgba(251,246,234,.94);backdrop-filter:blur(12px)} }
+  html[data-dark] .tabbar{background:#1e1a15}
+  @supports (backdrop-filter:blur(2px)){ html[data-dark] .tabbar{background:rgba(30,26,21,.94)} }
+  .tabbar button{flex:1 1 0;border:0;background:none;padding:8px 2px 7px;display:flex;flex-direction:column;
+    align-items:center;gap:3px;color:var(--ink3);font-size:11.5px;font-weight:800;letter-spacing:-.02em;min-height:58px}
+  .tabbar button.on{color:var(--seal)}
+  .tabbar svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ===== thud animation ===== */
+  #thud{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;pointer-events:none}
+  #thud.on{display:flex}
+  #thud .seal{width:150px;height:150px;transform:scale(.2) rotate(-26deg);opacity:0}
+  #thud.on .seal{animation:thud .52s cubic-bezier(.2,1.4,.5,1) forwards}
+  #thud .ring{position:absolute;width:150px;height:150px;border-radius:50%;border:3px solid var(--seal);opacity:0}
+  #thud.on .ring{animation:ring .6s ease-out forwards}
+  @keyframes thud{
+    0%{transform:scale(.2) rotate(-26deg);opacity:0}
+    55%{transform:scale(1.18) rotate(-4deg);opacity:1}
+    75%{transform:scale(.95) rotate(-7deg);opacity:1}
+    100%{transform:scale(1) rotate(-6deg);opacity:1}
+  }
+  @keyframes ring{0%{transform:scale(.5);opacity:.55}100%{transform:scale(2.3);opacity:0}}
+
+  .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom) + var(--adpad,0px));transform:translate(-50%,20px);
+    background:var(--navy);color:var(--paper2);padding:12px 18px;border-radius:14px;font-size:15px;font-weight:700;
+    opacity:0;transition:.25s;z-index:70;pointer-events:none;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  html[data-dark] .toast{color:#14110d}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .foot{margin-top:26px;text-align:center;font-size:12px;color:var(--ink3);line-height:1.8}
+  .foot b{color:var(--ink2);font-weight:700}
+  .hint{font-family:"Nanum Pen",Jua,cursive;font-size:16px;color:var(--ink2);text-align:center;margin:14px 0 2px}
+
+  /* ===== 여권 관리 / 백업 ===== */
+  .cnote{font-size:12.5px;line-height:1.6;color:var(--ink2);margin:-2px 0 12px}
+  .legalnote{margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--line);
+    font-size:12.5px;line-height:1.65;color:var(--ink2);letter-spacing:-.01em}
+  .legalnote b{display:block;font-size:11.5px;font-weight:800;color:var(--ink3);letter-spacing:.04em;margin-bottom:3px}
+  .legalnote p{margin:0}
+  .legalnote p+p{margin-top:5px}
+  .brow{display:flex;gap:9px}
+  .brow .btn{height:46px;font-size:14.5px}
+  .brow.small .btn{height:42px;font-size:13.5px}
+  .plink{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:12px;
+    border:1.5px solid var(--line);background:none;color:var(--ink2);font-size:13.5px;font-weight:800;text-decoration:none;flex:1 1 0}
+  .plink svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+  .mscrim{position:fixed;inset:0;background:rgba(20,14,6,.44);z-index:60;opacity:0;transition:opacity .2s ease}
+  .mscrim.on{opacity:1}
+  .msheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--paper2);
+    border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom) + var(--adpad,0px));
+    transform:translateY(102%);transition:transform .26s cubic-bezier(.3,.9,.3,1);
+    box-shadow:0 -6px 30px rgba(40,25,5,.22);max-height:86vh;overflow:auto;max-width:720px;margin:0 auto}
+  .msheet.on{transform:translateY(0)}
+  .msheet h3{font-size:19px;line-height:1.35;margin-bottom:8px}
+  .msheet p{font-size:13px;line-height:1.65;color:var(--ink2);margin-bottom:10px}
+  .msheet textarea{width:100%;min-height:140px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
+    color:var(--ink);padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+  .msheet .mbtn{display:flex;gap:9px;margin-top:12px}
+  .msheet .mbtn .btn{height:50px;font-size:15px}
+
+  /* ===== 내 주변 가까운 코스 ===== */
+  .nearbtn{width:100%;min-height:58px;border-radius:16px;border:1.5px solid var(--seal);background:var(--seal);color:#fff3ec;
+    font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;
+    box-shadow:0 4px 14px rgba(176,54,44,.26);letter-spacing:-.02em;line-height:1.3}
+  .nearbtn:active{filter:brightness(.94)}
+  .nearbtn.busy{opacity:.72}
+  .nearbtn.again{background:var(--paper2);color:var(--seal)}
+  .nearcard{margin-top:10px}
+  .nearhdr{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .nearhdr h2{font-size:18px;line-height:1.3}
+  .nearhdr small{font-size:12px;color:var(--ink3);display:block;margin-top:2px}
+  .nearinfo{font-size:12.5px;color:var(--ink3);margin:4px 0 2px;line-height:1.5}
+  .nearx{height:40px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--paper);
+    font-size:13.5px;font-weight:800;color:var(--ink2);flex:0 0 auto}
+  .nearrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);
+    border-radius:14px;padding:11px 12px;margin-top:8px}
+  .nearrow:active{background:var(--paper3)}
+  .nearrow .rk{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--seal);color:#fff3ec;
+    display:flex;align-items:center;justify-content:center;font-family:Jua,sans-serif;font-size:16px}
+  .nearrow .nb{flex:1 1 auto;min-width:0}
+  .nearrow .nb b{display:block;font-size:15.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
+  .nearrow .nb small{display:block;font-size:12.5px;color:var(--ink2);margin-top:2px;line-height:1.4;white-space:normal}
+  .nearrow .nd{flex:0 0 auto;text-align:right;font-family:Jua,sans-serif;font-size:17px;color:var(--seal);line-height:1.15}
+  .nearrow .nd small{display:block;font-family:Pretendard,sans-serif;font-size:10.5px;color:var(--ink3);font-weight:700;margin-top:1px}
+  .nearmsg{background:var(--paper);border:1.5px dashed var(--line);border-radius:14px;padding:15px 12px;margin-top:8px;
+    font-size:14.5px;color:var(--ink2);line-height:1.6;text-align:center}
+  .nearmsg b{color:var(--ink)}
+  .nearacts{display:flex;gap:8px;margin-top:9px}
+  .nearacts .btn{height:48px;font-size:15px}
+
+  /* ===== 쉬운 검색·필터 ===== */
+  .searchrow input[type=search]{height:54px;font-size:17px;padding:0 16px}
+  .searchclear{flex:0 0 auto;height:54px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);
+    font-size:15px;font-weight:800;color:var(--ink2)}
+  .fchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .fchip{flex:0 0 auto;display:flex;align-items:center;min-height:46px;padding:8px 15px;border-radius:99px;
+    border:1.5px solid var(--line);background:var(--paper2);font-size:15px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+  .fchip[aria-pressed="true"]{background:var(--seal);border-color:var(--seal);color:#fff3ec}
+  .emptyacts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .emptyacts .btn{height:52px;font-size:15.5px}
+
+  /* ===== 여권 뱃지 ===== */
+  .badgehead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:2px}
+  .badgehead h2{font-size:19px}
+  .badgehead small{font-size:12.5px;color:var(--ink3);font-weight:700}
+  .badgegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  @media (min-width:560px){ .badgegrid{grid-template-columns:repeat(4,1fr)} }
+  .bg{display:flex;align-items:center;gap:9px;border:1.5px dashed var(--line);border-radius:14px;padding:10px;
+    background:var(--paper);min-height:68px;opacity:.75}
+  .bg .bi{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:var(--paper3);display:flex;align-items:center;
+    justify-content:center;font-size:20px;filter:grayscale(1);opacity:.6}
+  .bg b{display:block;font-size:14.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+  .bg small{display:block;font-size:11.5px;color:var(--ink3);margin-top:2px;line-height:1.35}
+  .bg.got{border:1.5px solid rgba(163,124,38,.6);background:linear-gradient(135deg,rgba(201,150,40,.16),rgba(201,150,40,.04)),var(--paper2);
+    opacity:1;box-shadow:0 2px 8px rgba(120,85,10,.12)}
+  .bg.got .bi{background:linear-gradient(140deg,#c9962a,#a37c26);filter:none;opacity:1;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  .bg.got b{color:var(--seal2)}
+  html[data-dark] .bg.got b{color:#f0c46a}
+  .bg.got small{color:var(--progink)}
+  .bgot{font-size:10px;font-weight:800;color:#fff8e8;background:var(--gold);border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+  .savebtn{width:100%;height:54px;font-size:16.5px;margin-top:10px}
+  .imgprevwrap{display:flex;justify-content:center;margin-top:6px}
+  .imgprevwrap canvas{width:100%;max-width:420px;height:auto;border-radius:14px;display:block;box-shadow:0 4px 18px rgba(40,25,5,.25)}
+  .imgtip{font-size:12.5px;color:var(--ink2);margin-top:9px;line-height:1.55;text-align:center}
+
+  /* ===== 길찾기 ===== */
+  .dirbox{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+  .dirbox .dt{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--seal2)}
+  .dirbox .dp{font-size:15.5px;font-weight:800;color:var(--ink);margin-top:3px;line-height:1.35}
+  .dirbtns{display:flex;gap:8px;margin-top:9px}
+  .dirbtns a.btn{text-decoration:none;height:52px;font-size:15.5px}
+  .btn.kakao{background:#fee500;border-color:#e6cf00;color:#3c1e1e}
+  .btn.naver{background:#03c75a;border-color:#02b350;color:#fff}
+  .dircap{font-size:11.5px;color:var(--ink3);margin-top:6px;line-height:1.45}
+
+  /* ===== 지도 내 위치 마커 ===== */
+  .wmap .ly-user{pointer-events:none}
+  .wmap .umk .umk-ring{fill:#fff;stroke:#2b7fbd;stroke-width:2.2}
+  .wmap .umk .umk-dot{fill:#2b7fbd}
+  .wmap .umk .umk-wave{fill:#2b7fbd;opacity:.4}
+  .wmap .umk .umk-txt{font-family:Jua,Pretendard,sans-serif;font-size:9.5px;fill:#2b7fbd;text-anchor:middle;
+    paint-order:stroke;stroke:var(--halo);stroke-width:3;stroke-linejoin:round}
+
+  /* ===== 같이 걷기 프로그램 ===== */
+  .ptags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .ptag{font-size:11.5px;font-weight:800;border-radius:7px;padding:3px 8px;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+  .ptag.type{color:#fff3ec;border-color:transparent}
+  .ptag.t-길동무형{background:#2f7d5a}
+  .ptag.t-인증형{background:#a37c26}
+  .ptag.t-테마형{background:#7a4f9e}
+  .ptag.t-체류형{background:#22374c}
+  .ptag.t-축제이벤트형{background:#c05a2a}
+  .ptag.trail{background:rgba(34,55,76,.1);color:var(--navy);border-color:rgba(34,55,76,.3)}
+  .pcard{background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:11px;box-shadow:var(--shadow)}
+  .pcard h3{font-size:18px;line-height:1.35}
+  .psub{font-size:13.5px;color:var(--ink2);line-height:1.5;margin-top:4px}
+  .pfeed{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+  @media (min-width:560px){ .pfeed{grid-template-columns:1fr 1fr} }
+  .fee{display:flex;align-items:center;gap:10px;border-radius:14px;padding:11px 12px;border:1.5px solid var(--line);background:var(--paper)}
+  .fee .fi{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--paper3);display:flex;align-items:center;justify-content:center;font-size:18px}
+  .fee .ft{flex:1 1 auto;min-width:0}
+  .fee .fl{display:block;font-size:11.5px;font-weight:800;color:var(--ink3)}
+  .fee .fv{display:block;font-family:Jua,sans-serif;font-size:24px;line-height:1.25;white-space:nowrap}
+  .fee small{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.35}
+  .fee.free{background:rgba(47,125,90,.12);border-color:rgba(47,125,90,.45)}
+  .fee.free .fv{color:#1f6b49}
+  html[data-dark] .fee.free .fv{color:#79d29c}
+  .fee.free .fi{background:rgba(47,125,90,.2)}
+  .fee.paid{background:rgba(201,120,26,.1);border-color:rgba(201,120,26,.42)}
+  .fee.paid .fv{color:var(--progink)}
+  .fee.paid .fi{background:rgba(201,120,26,.18)}
+  .fee.unknown .fv{font-family:Pretendard,sans-serif;font-weight:800;font-size:16.5px;color:var(--ink2);padding:3px 0}
+  .bene{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:11px 12px;border:1.5px solid rgba(176,54,44,.3);background:rgba(176,54,44,.06)}
+  .bene .bl{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:var(--seal);color:#fff3ec;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .bene .bt{flex:1 1 auto;min-width:0}
+  .bene .bt small{display:block;font-size:11.5px;font-weight:800;color:var(--seal2)}
+  .bene .bt b{display:block;font-size:15px;font-weight:800;line-height:1.4;margin-top:1px}
+  .pinfo{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px;font-size:13px;color:var(--ink2);line-height:1.6}
+  .pinfo div{display:flex;gap:6px;margin-top:3px}
+  .pinfo span{flex:0 0 66px;font-weight:800;color:var(--ink3);font-size:12px;padding-top:1px}
+  .pinfo p{margin:0;flex:1 1 auto;min-width:0}
+  .pnotice{font-size:12.5px;color:var(--ink2);line-height:1.6;background:rgba(201,120,26,.08);border:1px solid rgba(201,120,26,.32);border-radius:12px;padding:10px 12px;margin-top:10px}
+  .pgo{width:100%;height:50px;margin-top:10px;font-size:15.5px;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div id="header"></div>
+  <main>
+    <section id="view-home"></section>
+    <section id="view-courses" hidden></section>
+    <section id="view-plan" hidden></section>
+    <section id="view-book" hidden></section>
+    <section id="view-programs" hidden></section>
+    <section id="view-map" hidden>
+      <div class="mapfull" id="mapfull">
+        <div class="maphost" id="maphost">
+          <div class="mchips" id="mchips"></div>
+          <button type="button" class="mcompass" id="mreset" aria-label="전체 보기로">N</button>
+          <div class="mzoom">
+            <button type="button" id="mlocate" aria-label="내 위치 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6"/></svg></button>
+            <button type="button" id="mzin" aria-label="확대">+</button>
+            <button type="button" id="mzout" aria-label="축소">−</button>
+            <button type="button" id="mzreset" aria-label="처음 크기로">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="hudbar" id="hudwrap"></div>
+        <div class="minfobar" id="minfobar"></div>
+        <div class="mplist" id="mplist"></div>
+      </div>
+    </section>
+  </main>
+  <div class="foot" id="foot"></div>
+</div>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="home" class="on" aria-label="여권 홈">
+    <svg viewBox="0 0 24 24"><path d="M5 3.5h11.5a2 2 0 0 1 2 2v15H7a2 2 0 0 1-2-2z"/><path d="M9 8.5h6M9 12h6"/><circle cx="12" cy="16.2" r="1.6"/></svg>
+    <span>여권</span>
+  </button>
+  <button data-tab="map" aria-label="노선도">
+    <svg viewBox="0 0 24 24"><path d="M9 4.5L3.5 6.6v13L9 17.4l6 2.1 5.5-2.1v-13L15 6.5z"/><path d="M9 4.5v12.9M15 6.5v13"/></svg>
+    <span>노선도</span>
+  </button>
+  <button data-tab="courses" aria-label="코스 목록">
+    <svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="19.5" cy="17.5" r="1.6"/></svg>
+    <span>코스</span>
+  </button>
+  <button data-tab="plan" aria-label="일정 계획">
+    <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/><path d="M8 14h3"/></svg>
+    <span>일정</span>
+  </button>
+  <button data-tab="book" aria-label="내 스탬프북">
+    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>
+    <span>스탬프북</span>
+  </button>
+  <button data-tab="programs" aria-label="같이 걷기 프로그램">
+    <svg viewBox="0 0 24 24"><circle cx="8.5" cy="7.5" r="2.8"/><path d="M3.5 20v-3.2a3.4 3.4 0 0 1 3.4-3.4h3.2a3.4 3.4 0 0 1 3.4 3.4V20"/><circle cx="17" cy="9" r="2.2"/><path d="M15.2 20v-2.8a3 3 0 0 1 2.2-2.9"/></svg>
+    <span>같이 걷기</span>
+  </button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+<div id="thud">
+  <div class="ring"></div>
+  <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+    <rect x="8" y="8" width="104" height="104" rx="22" fill="none" stroke="#b0362c" stroke-width="6" opacity=".95"/>
+    <rect x="18" y="18" width="84" height="84" rx="16" fill="none" stroke="#b0362c" stroke-width="2" opacity=".8"/>
+    <path d="M38 62l14 15 31-34" fill="none" stroke="#b0362c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="regions.js"></script>
+<script src="walks.js"></script>
+<script src="programs.js"></script>
+<script src="map.js"></script>
+<script src="admob.js"></script>
+<script>
+const DATA = [{"id":"h","name":"해파랑길","short":"해파랑","desc":"부산 오륙도 ~ 고성 통일전망대, 동해안 750km","km":750,"src":"두루누리(한국관광공사) 공식 코스 안내","courses":[["해파랑길 1코스",16.9,"6시간 30분",390,"보통","부산 남구","부산 남구 용호동","부산 해운대구 해운대해변로",""],["해파랑길 2코스",14.0,"5시간",300,"쉬움","부산 해운대구","부산 해운대구 해운대해변로","부산 기장군 기장읍 대변리",""],["해파랑길 3코스",16.7,"6시간",360,"보통","부산 기장군","부산 기장군 기장읍 대변리","부산 기장군 장안읍 임랑리",""],["해파랑길 4코스",18.8,"7시간 30분",450,"보통","울산 울주군","부산 기장군 장안읍 임랑리","울산 울주군 서생면 진하리",""],["해파랑길 5코스",17.6,"6시간",360,"쉬움","울산 울주군","울산 울주군 서생면 진하리","울산 울주군 청량읍 상남리",""],["해파랑길 6코스",15.7,"6시간 30분",390,"어려움","울산 남구","울산 울주군 청량읍 상남리","울산 남구 무거동",""],["해파랑길 7코스",17.9,"6시간",360,"쉬움","울산 중구","울산 남구 무거동","울산 북구 염포동",""],["해파랑길 8코스",11.8,"4시간 30분",270,"보통","울산 동구","울산 북구 염포동","울산 동구 일산동",""],["해파랑길 9코스",19.7,"7시간",420,"보통","울산 동구","울산 동구 일산동","울산 북구 정자동",""],["해파랑길 10코스",12.9,"4시간 30분",270,"보통","경북 경주시","울산 북구 정자동","경북 경주시 양남면 나아리",""],["해파랑길 11코스",16.7,"6시간 30분",390,"보통","경북 경주시","경북 경주시 양남면 나아리","경북 경주시 감포읍 감포리",""],["해파랑길 12코스",13.1,"5시간",300,"보통","경북 경주시","경북 경주시 감포읍 감포리","경북 포항시 남구 장기면 양포리",""],["해파랑길 13코스",19.9,"6시간 30분",390,"쉬움","경북 포항시","경북 포항시 남구 장기면 양포리","경북 포항시 남구 구룡포읍 구룡포리",""],["해파랑길 14코스",14.0,"4시간 30분",270,"쉬움","경북 포항시","경북 포항시 남구 구룡포읍 구룡포리","경북 포항시 남구 호미곶면 대보리",""],["해파랑길 15코스",13.0,"5시간",300,"보통","경북 포항시","경북 포항시 남구 호미곶면 대보리","경북 포항시 남구 동해면 흥환리",""],["해파랑길 16코스",19.0,"6시간 30분",390,"보통","경북 포항시","경북 포항시 남구 동해면 흥환리","경북 포항시 남구 송도동",""],["해파랑길 17코스",18.0,"6시간 30분",390,"보통","경북 포항시","경북 포항시 남구 송도동","경북 포항시 북구 흥해읍 칠포리",""],["해파랑길 18코스",18.0,"6시간 30분",390,"쉬움","경북 포항시","경북 포항시 북구 흥해읍 칠포리","경북 포항시 북구 송라면 지경리",""],["해파랑길 19코스(영덕 블루로드 1, 2코스)",15.4,"6시간",360,"쉬움","경북 영덕군","경북 포항시 북구 송라면 지경리","경북 영덕군 강구면 강구대게길",""],["해파랑길 20코스(영덕 블루로드 3코스)",17.6,"6시간 30분",390,"보통","경북 영덕군","경북 영덕군 강구면 강구대게길","경북 영덕군 영덕읍 창포리 산",""],["해파랑길 21코스(영덕 블루로드 4코스)",11.9,"5시간",300,"보통","경북 영덕군","경북 영덕군 영덕읍 창포리 산","경북 영덕군 축산면 축산리",""],["해파랑길 22코스(영덕 블루로드 5, 6, 7코스)",15.9,"6시간 30분",390,"어려움","경북 영덕군","경북 영덕군 축산면 축산리","경북 영덕군 병곡면 병곡리",""],["해파랑길 23코스(영덕 블루로드 8코스)",11.6,"4시간",240,"쉬움","경북 영덕군","경북 영덕군 병곡면 병곡리","경북 울진군 후포면 후포리",""],["해파랑길 24코스",18.0,"6시간 30분",390,"보통","경북 울진군","경북 울진군 후포면 후포리","경북 울진군 기성면 척산리",""],["해파랑길 25코스",23.0,"8시간 30분",510,"보통","경북 울진군","경북 울진군 기성면 척산리","경북 울진군 근남면 노음리",""],["해파랑길 26코스",12.7,"5시간",300,"쉬움","경북 울진군","경북 울진군 근남면 노음리","경북 울진군 죽변면 후정리",""],["해파랑길 27코스",11.0,"4시간",240,"보통","경북 울진군","경북 울진군 죽변면 후정리","경북 울진군 북면 부구리",""],["해파랑길 28코스",13.8,"4시간 30분",270,"보통","경북 울진군","경북 울진군 북면 부구리","강원 삼척시 원덕읍 호산리",""],["해파랑길 29코스",18.0,"7시간 30분",450,"보통","강원 삼척시","강원 삼척시 원덕읍 호산리","강원 삼척시 근덕면 용화리",""],["해파랑길 30코스",7.2,"2시간 30분",150,"보통","강원 삼척시","강원 삼척시 근덕면 용화리","강원 삼척시 근덕면 궁촌리 산",""],["해파랑길 31코스",9.5,"3시간 30분",210,"쉬움","강원 삼척시","강원 삼척시 근덕면 궁촌리 산","강원 삼척시 근덕면 하맹방리",""],["해파랑길 32코스",21.9,"8시간",480,"보통","강원 삼척시","강원 삼척시 근덕면 하맹방리","강원 동해시 추암동",""],["해파랑길 33코스",13.6,"4시간 30분",270,"쉬움","강원 동해시","강원 동해시 추암동","강원 동해시 발한동",""],["해파랑길 34코스",14.5,"5시간",300,"쉬움","강원 동해시","강원 동해시 발한동","강원 강릉시 옥계면 금진리",""],["해파랑길 35코스 바우길 09구간",9.8,"3시간 30분",210,"보통","강원 강릉시","강원 강릉시 옥계면 금진리","강원 강릉시 강동면 정동진리",""],["해파랑길 36코스 바우길 08구간",8.9,"5시간 30분",330,"어려움","강원 강릉시","강원 강릉시 강동면 정동진리","강원 강릉시 강동면 안인진리",""],["해파랑길 37코스 바우길 07구간",16.1,"5시간 30분",330,"보통","강원 강릉시","강원 강릉시 강동면 안인진리","강원 강릉시 구정면 학산리",""],["해파랑길 38코스 바우길 06구간",17.9,"6시간 30분",390,"보통","강원 강릉시","강원 강릉시 구정면 학산리","강원 강릉시 남항진동",""],["해파랑길 39코스 바우길 05구간",15.7,"5시간 30분",330,"쉬움","강원 강릉시","강원 강릉시 남항진동","강원 강릉시 사천면 사천진리",""],["해파랑길 40코스 바우길 12구간",12.5,"4시간 30분",270,"쉬움","강원 강릉시","강원 강릉시 사천면 사천진리","강원 강릉시 주문진읍 향호리",""],["해파랑길 41코스",12.8,"4시간",240,"쉬움","강원 양양군","강원 강릉시 주문진읍 향호리","강원 양양군 현남면 시변리",""],["해파랑길 42코스",9.8,"4시간",240,"보통","강원 양양군","강원 양양군 현남면 시변리","강원 양양군 현북면 하광정리",""],["해파랑길 43코스",9.4,"3시간 30분",210,"쉬움","강원 양양군","강원 양양군 현북면 하광정리","강원 양양군 손양면 수산1길 20-16 (수산어촌체험휴양마을 옆)",""],["해파랑길 44코스",13.7,"4시간 30분",270,"쉬움","강원 양양군","강원 양양군 손양면 수산1길 20-16 (수산어촌체험휴양마을 옆)","강원 속초시 대포동",""],["해파랑길 45코스",17.3,"6시간",360,"쉬움","강원 속초시","강원 속초시 대포동","강원 속초시 장사동",""],["해파랑길 46코스",14.7,"5시간",300,"쉬움","강원 고성군","강원 속초시 장사동","강원 고성군 죽왕면 삼포리",""],["해파랑길 47코스",9.7,"3시간 30분",210,"쉬움","강원 고성군","강원 고성군 죽왕면 삼포리","강원 고성군 죽왕면 가진리",""],["해파랑길 48코스",13.6,"4시간 30분",270,"쉬움","강원 고성군","강원 고성군 죽왕면 가진리","강원 고성군 거진읍 거진리",""],["해파랑길 49코스",12.3,"4시간 30분",270,"보통","강원 고성군","강원 고성군 거진읍 거진리","강원 고성군 현내면 마차진리",""],["해파랑길 50코스",10.9,"4시간",240,"보통","강원 고성군","고성군 현내면 금강산로","강원 고성군 현내면 통일전망대로",""]],"line":"H"},{"id":"n","name":"남파랑길","short":"남파랑","desc":"부산 ~ 해남, 남해안 1,470km","km":1470,"src":"두루누리(한국관광공사) 공식 코스 안내","courses":[["남파랑길 1코스",18.9,"7시간",420,"보통","부산 남구","부산 남구 용호동","부산 동구 초량동",""],["남파랑길 2코스",18.8,"7시간 30분",450,"보통","부산 중구","부산 동구 초량동","부산 중구 남포동1가",""],["남파랑길 3코스",14.4,"5시간 30분",330,"보통","부산 서구","부산 중구 남포동1가","부산 사하구 감천동",""],["남파랑길 4코스",21.7,"7시간 30분",450,"보통","부산 사하구","부산 사하구 감천동","부산 사하구 신평동",""],["남파랑길 5코스",21.7,"7시간",420,"쉬움","부산 사하구","부산 사하구 신평동","부산 강서구 송정동",""],["남파랑길 6코스",14.7,"5시간",300,"쉬움","경남 창원시","부산 강서구 송정동","경남 창원시 진해구 제덕동",""],["남파랑길 7코스",10.9,"4시간",240,"쉬움","경남 창원시","경남 창원시 진해구 제덕동","경남 창원시 진해구 장천동",""],["남파랑길 8코스",16.0,"6시간 30분",390,"어려움","경남 창원시","경남 창원시 진해구 장천동","경남 창원시 진해구 태백동",""],["남파랑길 9코스",15.1,"5시간 30분",330,"보통","경남 창원시","경남 창원시 진해구 태백동","경남 창원시 마산합포구 월포동",""],["남파랑길 10코스",16.0,"6시간",360,"어려움","경남 창원시","경남 창원시 마산합포구 월포동","경남 창원시 마산합포구 구산면 마전리",""],["남파랑길 11코스",16.3,"5시간 30분",330,"보통","경남 창원시","경남 창원시 마산합포구 구산면 마전리","경남 창원시 마산합포구 진전면 근곡리",""],["남파랑길 12코스",18.1,"6시간 30분",390,"보통","경남 고성군","경남 창원시 마산합포구 진전면 근곡리","경남 고성군 회화면 배둔리",""],["남파랑길 13코스",20.8,"7시간 30분",450,"보통","경남 고성군","경남 고성군 회화면 배둔리","경남 통영시 광도면 황리",""],["남파랑길 14코스",13.3,"4시간 30분",270,"보통","경남 통영시","경남 통영시 광도면 황리","경남 통영시 용남면 장문리",""],["남파랑길 15코스",15.9,"5시간 30분",330,"보통","경남 통영시","경남 통영시 용남면 장문리","경남 거제시 사등면 성포리",""],["남파랑길 16코스",13.7,"4시간 30분",270,"보통","경남 거제시","경남 거제시 사등면 성포리","경남 거제시 고현동",""],["남파랑길 17코스",19.0,"7시간 30분",450,"어려움","경남 거제시","경남 거제시 고현동","경남 거제시 장목면 장목리",""],["남파랑길 18코스",16.3,"6시간",360,"어려움","경남 거제시","경남 거제시 장목면 장목리","경남 거제시 장목면 외포리",""],["남파랑길 19코스",15.4,"6시간",360,"어려움","경남 거제시","경남 거제시 장목면 외포리","경남 거제시 능포동",""],["남파랑길 20코스",18.0,"6시간 30분",390,"보통","경남 거제시","경남 거제시 능포동","경남 거제시 일운면 지세포해안로",""],["남파랑길 21코스",14.5,"5시간",300,"보통","경남 거제시","경남 거제시 일운면 지세포해안로","경남 거제시 일운면 구조라리",""],["남파랑길 22코스",13.4,"5시간 30분",330,"어려움","경남 거제시","경남 거제시 일운면 구조라리","경남 거제시 동부면 학동리",""],["남파랑길 23코스",8.8,"5시간",300,"어려움","경남 거제시","경남 거제시 동부면 학동리","경남 거제시 남부면 저구리",""],["남파랑길 24코스",10.5,"4시간",240,"보통","경남 거제시","경남 거제시 남부면 저구리","경남 거제시 남부면 탑포리",""],["남파랑길 25코스",14.2,"5시간",300,"보통","경남 거제시","경남 거제시 남부면 탑포리","경남 거제시 거제면 서정리",""],["남파랑길 26코스",13.0,"4시간 30분",270,"보통","경남 거제시","경남 거제시 거제면 서정리","경남 거제시 둔덕면 방하리",""],["남파랑길 27코스",10.2,"3시간 30분",210,"보통","경남 거제시","경남 거제시 둔덕면 방하리","경남 통영시 용남면 장평리",""],["남파랑길 28코스",14.8,"4시간 30분",270,"보통","경남 통영시","경남 통영시 용남면 장평리","경남 통영시 동호동",""],["남파랑길 29코스",17.2,"6시간",360,"보통","경남 통영시","경남 통영시 동호동","경남 통영시 무전동",""],["남파랑길 30코스",16.1,"7시간 30분",450,"어려움","경남 통영시","경남 통영시 무전동","경남 통영시 도산면 원산리",""],["남파랑길 31코스",16.6,"6시간",360,"보통","경남 고성군","경남 통영시 도산면 원산리","경남 고성군 상리면 부포리",""],["남파랑길 32코스",14.0,"5시간 30분",330,"어려움","경남 고성군","경남 고성군 상리면 부포리","경남 고성군 하일면 학림리",""],["남파랑길 33코스",17.6,"6시간 30분",390,"보통","경남 고성군","경남 고성군 하일면 학림리","경남 고성군 하이면 덕호리",""],["남파랑길 34코스",10.4,"3시간 30분",210,"쉬움","경남 사천시","경남 고성군 하이면 덕호리","경남 사천시 대방동",""],["남파랑길 35코스",12.8,"5시간",300,"어려움","경남 사천시","경남 사천시 대방동","경남 사천시 대방동",""],["남파랑길 36코스",17.6,"6시간 30분",390,"보통","경남 남해군","경남 사천시 대방동","경남 남해군 창선면 상죽리",""],["남파랑길 37코스",15.1,"5시간 30분",330,"보통","경남 남해군","경남 남해군 창선면 상죽리","경남 남해군 창선면 진동리",""],["남파랑길 38코스",11.9,"4시간 30분",270,"보통","경남 남해군","경남 남해군 창선면 진동리","경남 남해군 삼동면 지족리",""],["남파랑길 39코스",10.4,"4시간",240,"보통","경남 남해군","경남 남해군 삼동면 지족리","경남 남해군 삼동면 물건리",""],["남파랑길 40코스",16.9,"6시간 30분",390,"어려움","경남 남해군","경남 남해군 삼동면 물건리","경남 남해군 미조면 송정리",""],["남파랑길 41코스",17.4,"6시간 30분",390,"보통","경남 남해군","경남 남해군 미조면 송정리","경남 남해군 이동면 신전리",""],["남파랑길 42코스",15.4,"6시간",360,"보통","경남 남해군","경남 남해군 이동면 신전리","경남 남해군 남면 홍현리",""],["남파랑길 43코스",13.9,"5시간",300,"보통","경남 남해군","경남 남해군 남면 홍현리","경남 남해군 남면 평산리",""],["남파랑길 44코스",13.5,"6시간",360,"어려움","경남 남해군","경남 남해군 남면 평산리","경남 남해군 서면 서상리",""],["남파랑길 45코스",12.5,"4시간 30분",270,"보통","경남 남해군","경남 남해군 서면 서상리","경남 남해군 서면 중현리",""],["남파랑길 46코스",17.9,"6시간 30분",390,"보통","경남 남해군","경남 남해군 서면 중현리","경남 하동군 금남면 노량리",""],["남파랑길 47코스",27.3,"9시간 30분",570,"보통","경남 하동군","경남 하동군 금남면 노량리","경남 하동군 하동읍 광평리",""],["남파랑길 48코스",13.4,"4시간 30분",270,"쉬움","전남 광양시","경남 하동군 하동읍 광평리","전남 광양시 진월면 선소리",""],["남파랑길 49코스",15.2,"5시간",300,"쉬움","전남 광양시","전남 광양시 진월면 선소리","전남 광양시 중동",""],["남파랑길 50코스",17.6,"6시간 30분",390,"보통","전남 광양시","전남 광양시 중동","전남 광양시 광양읍 인동리",""],["남파랑길 51코스",14.2,"5시간",300,"쉬움","전남 광양시","전남 광양시 광양읍 인동리","전남 여수시 율촌면 조화리",""],["남파랑길 52코스",14.5,"5시간",300,"쉬움","전남 여수시","전남 여수시 율촌면 조화리","전남 여수시 소라면 덕양리",""],["남파랑길 53코스",11.5,"3시간 30분",210,"쉬움","전남 여수시","전남 여수시 소라면 덕양리","전남 여수시 오림동",""],["남파랑길 54코스",7.5,"3시간",180,"보통","전남 여수시","전남 여수시 오림동","전남 여수시 종화동",""],["남파랑길 55코스",15.7,"5시간",300,"쉬움","전남 여수시","전남 여수시 종화동","전남 여수시 소호동",""],["남파랑길 56코스",14.5,"5시간",300,"보통","전남 여수시","전남 여수시 소호동","전남 여수시 화양면 안포리",""],["남파랑길 57코스",18.0,"6시간",360,"보통","전남 여수시","전남 여수시 화양면 안포리","전남 여수시 화양면 서촌리",""],["남파랑길 58코스",15.8,"6시간",360,"보통","전남 여수시","전남 여수시 화양면 서촌리","전남 여수시 소라면 현천리",""],["남파랑길 59코스",8.2,"3시간",180,"보통","전남 여수시","전남 여수시 소라면 현천리","전남 여수시 소라면 사곡리",""],["남파랑길 60코스",15.0,"5시간",300,"쉬움","전남 여수시","전남 여수시 소라면 사곡리","전남 순천시 해룡면 상내리",""],["남파랑길 61코스",14.6,"5시간",300,"보통","전남 순천시","전남 순천시 해룡면 상내리","전남 순천시 별량면 학산리",""],["남파랑길 62코스",25.1,"8시간 30분",510,"쉬움","전남 순천시","전남 순천시 별량면 학산리","전남 보성군 벌교읍 회정리",""],["남파랑길 63코스",21.2,"7시간",420,"쉬움","전남 보성군","전남 보성군 벌교읍 회정리","전남 고흥군 남양면 망주리",""],["남파랑길 64코스",11.7,"4시간",240,"쉬움","전남 고흥군","전남 고흥군 남양면 망주리","전남 고흥군 과역면 연등리",""],["남파랑길 65코스",24.7,"8시간 30분",510,"쉬움","전남 고흥군","전남 고흥군 과역면 연등리","전남 고흥군 영남면 우천리",""],["남파랑길 66코스",11.1,"5시간 30분",330,"어려움","전남 고흥군","전남 고흥군 영남면 우천리","전남 고흥군 영남면 남열리",""],["남파랑길 67코스",16.2,"5시간",300,"보통","전남 고흥군","전남 고흥군 영남면 남열리","전남 고흥군 포두면 송산리",""],["남파랑길 68코스",20.7,"7시간",420,"보통","전남 고흥군","전남 고흥군 포두면 송산리","전남 고흥군 도화면 당오리",""],["남파랑길 69코스",15.7,"5시간",300,"보통","전남 고흥군","전남 고흥군 도화면 당오리","전남 고흥군 풍양면 매곡리",""],["남파랑길 70코스",13.6,"4시간 30분",270,"쉬움","전남 고흥군","전남 고흥군 풍양면 매곡리","전남 고흥군 도양읍 봉암리",""],["남파랑길 71코스",21.7,"7시간",420,"쉬움","전남 고흥군","전남 고흥군 도양읍 봉암리","전남 고흥군 도덕면 용동리",""],["남파랑길 72코스",14.7,"5시간",300,"쉬움","전남 고흥군","전남 고흥군 도덕면 용동리","전남 고흥군 두원면 대전리",""],["남파랑길 73코스",16.7,"6시간",360,"쉬움","전남 고흥군","전남 고흥군 두원면 대전리","전남 고흥군 과역면 노일리",""],["남파랑길 74코스",9.0,"3시간",180,"쉬움","전남 고흥군","전남 고흥군 과역면 노일리","전남 고흥군 남양면 남양리",""],["남파랑길 75코스",20.1,"7시간",420,"쉬움","전남 고흥군","전남 고흥군 남양면 남양리","전남 고흥군 대서면 안남리",""],["남파랑길 76코스",13.6,"5시간",300,"쉬움","전남 고흥군","전남 고흥군 대서면 안남리","전남 보성군 득량면 비봉리",""],["남파랑길 77코스",15.5,"5시간",300,"쉬움","전남 보성군","전남 보성군 득량면 비봉리","전남 보성군 회천면 동율리",""],["남파랑길 78코스",19.0,"6시간 30분",390,"쉬움","전남 장흥군","전남 보성군 회천면 동율리","전남 장흥군 용산면 덕암리",""],["남파랑길 79코스",26.5,"9시간",540,"보통","전남 장흥군","전남 장흥군 용산면 덕암리","전남 장흥군 회진면 회진리",""],["남파랑길 80코스",20.3,"7시간",420,"쉬움","전남 장흥군","전남 장흥군 회진면 회진리","전남 강진군 마량면 마량리",""],["남파랑길 81코스",14.6,"5시간",300,"쉬움","전남 강진군","전남 강진군 마량면 마량리","전남 강진군 대구면 저두리",""],["남파랑길 82코스",14.0,"5시간",300,"쉬움","전남 강진군","전남 강진군 대구면 저두리","전남 강진군 군동면 삼신리",""],["남파랑길 83코스",17.9,"6시간 30분",390,"보통","전남 강진군","전남 강진군 군동면 삼신리","전남 강진군 도암면 항촌리",""],["남파랑길 84코스",13.5,"4시간 30분",270,"쉬움","전남 강진군","전남 강진군 도암면 항촌리","전남 강진군 신전면 사초리",""],["남파랑길 85코스",18.2,"6시간 30분",390,"쉬움","전남 해남군","전남 강진군 신전면 사초리","전남 해남군 북평면 남창리",""],["남파랑길 86코스",25.0,"8시간",480,"쉬움","전남 완도군","전남 해남군 북평면 남창리","전남 완도군 완도읍 가용리",""],["남파랑길 87코스",19.5,"6시간 30분",390,"보통","전남 완도군","전남 완도군 완도읍 가용리","전남 완도군 완도읍 화흥리",""],["남파랑길 88코스",15.3,"7시간 30분",450,"어려움","전남 완도군","전남 완도군 완도읍 화흥리","전남 완도군 군외면 원동리",""],["남파랑길 89코스",13.7,"5시간",300,"보통","전남 해남군","전남 완도군 군외면 원동리","전남 해남군 송지면 서정리",""],["남파랑길 90코스",13.4,"7시간",420,"어려움","전남 해남군","전남 해남군 송지면 서정리","전남 해남군 송지면 송호리",""]],"line":"N"},{"id":"s","name":"서해랑길","short":"서해랑","desc":"해남 ~ 강화, 서해안 1,800km","km":1800,"src":"두루누리(한국관광공사) 공식 코스 안내","courses":[["서해랑길 1코스",14.9,"5시간",300,"보통","전남 해남군","전남 해남군 송지면 송호리","전남 해남군 송지면 산정리",""],["서해랑길 2코스",17.6,"6시간",360,"쉬움","전남 해남군","전남 해남군 송지면 산정리","전남 해남군 화산면 관동리",""],["서해랑길 3코스",14.8,"5시간",300,"쉬움","전남 해남군","전남 해남군 화산면 관동리","전남 해남군 황산면 한자리",""],["서해랑길 4코스",14.5,"5시간",300,"쉬움","전남 해남군","전남 해남군 황산면 한자리","전남 해남군 문내면 용암리",""],["서해랑길 5코스",12.1,"4시간",240,"쉬움","전남 해남군","전남 해남군 문내면 용암리","전남 진도군 군내면 녹진리",""],["서해랑길 6코스",15.5,"6시간",360,"어려움","전남 진도군","전남 진도군 군내면 녹진리","전남 진도군 군내면 용장리",""],["서해랑길 7코스",12.3,"5시간",300,"어려움","전남 진도군","전남 진도군 군내면 용장리","전남 진도군 의신면 사천리",""],["서해랑길 8코스",22.6,"7시간 30분",450,"어려움","전남 진도군","전남 진도군 의신면 사천리","전남 진도군 임회면 상만리",""],["서해랑길 9코스",12.6,"4시간",240,"보통","전남 진도군","전남 진도군 임회면 상만리","전남 진도군 임회면 남동리",""],["서해랑길 10코스",15.6,"5시간 30분",330,"쉬움","전남 진도군","전남 진도군 임회면 남동리","전남 진도군 지산면 가치리",""],["서해랑길 11코스",22.0,"7시간 30분",450,"보통","전남 진도군","전남 진도군 지산면 가치리","전남 진도군 진도읍 산월리",""],["서해랑길 12코스",21.7,"7시간",420,"보통","전남 진도군","전남 진도군 진도읍 산월리","전남 해남군 문내면 학동리",""],["서해랑길 13코스",16.3,"5시간 30분",330,"보통","전남 해남군","전남 해남군 문내면 학동리","전남 해남군 화원면 산호리",""],["서해랑길 14코스",17.7,"6시간",360,"보통","전남 해남군","전남 해남군 화원면 산호리","전남 해남군 화원면 월호리",""],["서해랑길 15코스",13.6,"4시간 30분",270,"보통","전남 해남군","전남 해남군 화원면 월호리","전남 해남군 산이면 구성리",""],["서해랑길 16코스",16.6,"5시간 30분",330,"쉬움","전남 해남군","전남 해남군 산이면 구성리","전남 영암군 삼호읍 산호리",""],["서해랑길 17코스",10.6,"3시간 30분",210,"쉬움","전남 영암군","전남 영암군 삼호읍 산호리","전남 목포시 옥암동",""],["서해랑길 18코스",18.3,"6시간 30분",390,"보통","전남 목포시","전남 목포시 옥암동","전남 목포시 용해동",""],["서해랑길 19코스",16.8,"5시간 30분",330,"보통","전남 무안군","전남 목포시 용해동","전남 무안군 청계면 도림리",""],["서해랑길 20코스",18.3,"6시간",360,"보통","전남 무안군","전남 무안군 청계면 도림리","전남 무안군 망운면 송현리",""],["서해랑길 21코스",11.6,"4시간",240,"쉬움","전남 무안군","전남 무안군 망운면 송현리","전남 무안군 운남면 동암리",""],["서해랑길 22코스",11.9,"4시간",240,"쉬움","전남 무안군","전남 무안군 운남면 동암리","전남 무안군 운남면 연리",""],["서해랑길 23코스",19.6,"6시간 30분",390,"쉬움","전남 무안군","전남 무안군 운남면 연리","전남 무안군 현경면 용정리",""],["서해랑길 24코스",20.8,"7시간",420,"쉬움","전남 무안군","전남 무안군 현경면 용정리","전남 무안군 해제면 창매리",""],["서해랑길 25코스",17.0,"5시간 30분",330,"보통","전남 신안군","전남 무안군 해제면 창매리","전남 신안군 지도읍 읍내리",""],["서해랑길 26코스",14.5,"5시간",300,"쉬움","전남 신안군","전남 신안군 지도읍 읍내리","전남 신안군 증도면 대초리",""],["서해랑길 27코스",15.3,"5시간 30분",330,"쉬움","전남 신안군","전남 신안군 증도면 대초리","전남 신안군 증도면 증동리",""],["서해랑길 28코스",15.8,"5시간",300,"보통","전남 신안군","전남 신안군 증도면 증동리","전남 신안군 증도면 증동리",""],["서해랑길 29코스",16.8,"5시간 30분",330,"쉬움","전남 신안군","전남 신안군 증도면 증동리","전남 신안군 지도읍 감정리",""],["서해랑길 30코스",17.3,"5시간 30분",330,"쉬움","전남 신안군","전남 신안군 지도읍 감정리","전남 무안군 해제면 임수리",""],["서해랑길 31코스",13.1,"4시간 30분",270,"보통","전남 무안군","전남 무안군 해제면 임수리","전남 무안군 해제면 양매리",""],["서해랑길 32코스",17.5,"6시간",360,"보통","전남 무안군","전남 무안군 해제면 양매리","전남 무안군 해제면 유월리",""],["서해랑길 33코스",19.7,"6시간 30분",390,"쉬움","전남 무안군","전남 무안군 해제면 유월리","전남 무안군 현경면 송정리",""],["서해랑길 34코스",17.1,"5시간 30분",330,"쉬움","전남 무안군","전남 무안군 현경면 송정리","전남 함평군 함평읍 석성리",""],["서해랑길 35코스",19.2,"6시간",360,"쉬움","전남 함평군","전남 함평군 함평읍 석성리","전남 영광군 염산면 옥실리",""],["서해랑길 36코스",14.0,"4시간 30분",270,"쉬움","전남 영광군","전남 영광군 염산면 옥실리","전남 영광군 염산면 봉남리",""],["서해랑길 37코스",19.6,"6시간",360,"쉬움","전남 영광군","전남 영광군 염산면 봉남리","전남 영광군 백수읍 하사리",""],["서해랑길 38코스",15.4,"4시간",240,"보통","전남 영광군","전남 영광군 백수읍 하사리","전남 영광군 백수읍 홍곡리",""],["서해랑길 39코스",16.2,"6시간 30분",390,"어려움","전남 영광군","전남 영광군 백수읍 홍곡리","전남 영광군 법성면 법성리",""],["서해랑길 40코스",13.5,"4시간 30분",270,"쉬움","전남 영광군","전남 영광군 법성면 법성리","전북 고창군 상하면 자룡리",""],["서해랑길 41코스",19.5,"6시간 30분",390,"쉬움","전북 고창군","전북 고창군 상하면 자룡리","전북 고창군 심원면 월산리",""],["서해랑길 42코스",11.4,"5시간 30분",330,"어려움","전북 고창군","전북 고창군 심원면 월산리","전북 고창군 아산면 삼인리",""],["서해랑길 43코스",21.2,"7시간",420,"보통","전북 고창군","전북 고창군 아산면 삼인리","전북 고창군 흥덕면 사포리",""],["서해랑길 44코스",14.1,"4시간 30분",270,"쉬움","전북 부안군","전북 고창군 흥덕면 사포리","전북 부안군 진서면 곰소리",""],["서해랑길 45코스",16.0,"5시간",300,"쉬움","전북 부안군","전북 부안군 진서면 곰소리","전북 부안군 변산면 도청리",""],["서해랑길 46코스",10.2,"3시간 30분",210,"보통","전북 부안군","전북 부안군 변산면 도청리","전북 부안군 변산면 격포리",""],["서해랑길 47코스",14.3,"4시간 30분",270,"쉬움","전북 부안군","전북 부안군 변산면 격포리","전북 부안군 변산면 변산로 2100 (변산해수욕장 관광안내소)",""],["서해랑길 48코스",9.8,"3시간 30분",210,"쉬움","전북 부안군","전북 부안군 변산면 변산로 2100 (변산해수욕장 관광안내소)","전북 부안군 하서면 백련리",""],["서해랑길 49코스",19.6,"6시간 30분",390,"보통","전북 부안군","전북 부안군 하서면 백련리","전북 부안군 부안읍 서외리",""],["서해랑길 50코스",10.8,"3시간 30분",210,"쉬움","전북 부안군","전북 부안군 부안읍 서외리","전북 김제시 죽산면 서포리",""],["서해랑길 51코스",23.4,"7시간 30분",450,"보통","전북 김제시","전북 김제시 죽산면 서포리","전북 김제시 진봉면 심포리",""],["서해랑길 52코스",19.1,"6시간",360,"보통","전북 김제시","전북 김제시 진봉면 심포리","전북 군산시 대야면 복교리",""],["서해랑길 53코스",19.7,"6시간 30분",390,"보통","전북 군산시","전북 군산시 대야면 복교리","전북 군산시 옥산면 당북리",""],["서해랑길 54코스",11.1,"4시간",240,"보통","전북 군산시","전북 군산시 옥산면 당북리","전북 군산시 장미동",""],["서해랑길 55코스",15.0,"5시간",300,"쉬움","전북 군산시","전북 군산시 장미동","충남 서천군 장항읍 신창리",""],["서해랑길 56코스",15.0,"4시간 30분",270,"쉬움","충남 서천군","충남 서천군 장항읍 신창리","충남 서천군 마서면 송석리",""],["서해랑길 57코스",16.1,"5시간",300,"쉬움","충남 서천군","충남 서천군 마서면 송석리","충남 서천군 비인면 선도리",""],["서해랑길 58코스",12.9,"4시간",240,"보통","충남 서천군","충남 서천군 비인면 선도리","충남 서천군 서면 도둔리",""],["서해랑길 59코스",27.3,"9시간",540,"쉬움","충남 보령시","충남 서천군 서면 도둔리","충남 보령시 신흑동",""],["서해랑길 60코스",17.3,"5시간 30분",330,"보통","충남 보령시","충남 보령시 신흑동","충남 보령시 오천면 오포리",""],["서해랑길 61코스",8.8,"3시간",180,"쉬움","충남 보령시","충남 보령시 오천면 오포리","충남 보령시 오천면 소성리",""],["서해랑길 62코스",15.1,"5시간",300,"쉬움","충남 보령시","충남 보령시 오천면 소성리","충남 보령시 천북면 장은리",""],["서해랑길 63코스",10.9,"4시간",240,"쉬움","충남 홍성군","충남 보령시 천북면 장은리","충남 홍성군 서부면 궁리",""],["서해랑길 64코스",13.9,"4시간 30분",270,"쉬움","충남 서산시","충남 홍성군 서부면 궁리","충남 태안군 남면 당암리",""],["서해랑길 64-1코스(지선1코스)",11.3,"4시간",240,"쉬움","충남 서산시","충남 서산시 부석면 창리","충남 서산시 부석면 취평리",""],["서해랑길 64-2코스(지선2코스)",23.5,"7시간 30분",450,"어려움","충남 서산시","충남 서산시 부석면 취평리","충남 서산시 해미면 읍내리",""],["서해랑길 64-3(지선3코스)",17.6,"6시간 30분",390,"어려움","충남 서산시","충남 서산시 해미면 읍내리","충남 서산시 운산면 용장리",""],["서해랑길 64-4(지선4코스)",19.5,"6시간 30분",390,"어려움","충남 서산시","충남 서산시 운산면 용장리","충남 당진시 면천면 죽동리",""],["서해랑길 64-5(지선5코스)",19.6,"6시간",360,"보통","충남 당진시","충남 당진시 면천면 죽동리","충남 당진시 합덕읍 성동리",""],["서해랑길 64-6(지선6코스)",17.3,"5시간 30분",330,"쉬움","충남 당진시","충남 당진시 합덕읍 성동리","충남 당진시 신평면 운정리",""],["서해랑길 65코스",15.3,"5시간 30분",330,"쉬움","충남 태안군","충남 태안군 남면 당암리","충남 태안군 남면 신장리",""],["서해랑길 66코스",23.1,"7시간",420,"쉬움","충남 태안군","충남 태안군 남면 신장리","충남 태안군 근흥면 도황리",""],["서해랑길 67코스",17.8,"6시간",360,"보통","충남 태안군","충남 태안군 근흥면 도황리","충남 태안군 소원면 송현리",""],["서해랑길 68코스",21.8,"7시간 30분",450,"보통","충남 태안군","충남 태안군 소원면 송현리","충남 태안군 소원면 모항리",""],["서해랑길 69코스",13.3,"4시간 30분",270,"어려움","충남 태안군","충남 태안군 소원면 모항리","충남 태안군 소원면 의항리",""],["서해랑길 70코스",19.1,"7시간",420,"보통","충남 태안군","충남 태안군 소원면 의항리","충남 태안군 원북면 방갈리",""],["서해랑길 71코스",21.2,"7시간",420,"보통","충남 태안군","충남 태안군 원북면 방갈리","충남 태안군 이원면 내리",""],["서해랑길 72코스",8.6,"3시간",180,"어려움","충남 태안군","충남 태안군 이원면 내리","충남 태안군 이원면 내리",""],["서해랑길 73코스",11.7,"4시간",240,"보통","충남 태안군","충남 태안군 이원면 내리","충남 태안군 이원면 내리",""],["서해랑길 74코스",16.3,"6시간",360,"어려움","충남 태안군","충남 태안군 이원면 내리","충남 태안군 원북면 청산리",""],["서해랑길 75코스",21.4,"7시간",420,"보통","충남 태안군","충남 태안군 원북면 청산리","충남 서산시 팔봉면 호리",""],["서해랑길 76코스",12.9,"4시간",240,"보통","충남 서산시","충남 서산시 팔봉면 호리","충남 서산시 팔봉면 양길리",""],["서해랑길 77코스",12.3,"4시간",240,"보통","충남 서산시","충남 서산시 팔봉면 양길리","충남 서산시 지곡면 도성리",""],["서해랑길 78코스",13.0,"4시간",240,"쉬움","충남 서산시","충남 서산시 지곡면 도성리","충남 서산시 대산읍 대산리",""],["서해랑길 79코스",11.9,"4시간",240,"보통","충남 서산시","충남 서산시 대산읍 대산리","충남 서산시 대산읍 화곡리",""],["서해랑길 80코스",17.6,"5시간 30분",330,"쉬움","충남 당진시","충남 서산시 대산읍 화곡리","충남 당진시 석문면 장고항리",""],["서해랑길 81코스",21.9,"7시간",420,"쉬움","충남 당진시","충남 당진시 석문면 장고항리","충남 당진시 송산면 유곡리",""],["서해랑길 82코스",14.7,"4시간 30분",270,"쉬움","충남 당진시","충남 당진시 송산면 유곡리","충남 당진시 송악읍 복운리",""],["서해랑길 83코스",15.1,"5시간",300,"쉬움","충남 당진시","충남 당진시 송악읍 복운리","충남 아산시 인주면 걸매리",""],["서해랑길 84코스",18.3,"6시간",360,"쉬움","충남 아산시","충남 아산시 인주면 걸매리","경기 평택시 팽성읍 노양리",""],["서해랑길 85코스",23.9,"7시간 30분",450,"보통","경기 평택시","경기 평택시 팽성읍 노양리","경기 평택시 포승읍 만호리",""],["서해랑길 86코스",14.1,"4시간 30분",270,"쉬움","경기 평택시","경기 평택시 포승읍 만호리","경기 화성시 우정읍 이화리",""],["서해랑길 87코스",18.8,"6시간",360,"쉬움","경기 화성시","경기 화성시 우정읍 이화리","경기 화성시 서신면 궁평리",""],["서해랑길 88코스",18.3,"6시간",360,"쉬움","경기 화성시","경기 화성시 서신면 궁평리","경기 화성시 서신면 전곡리",""],["서해랑길 89코스",19.1,"6시간 30분",390,"보통","경기 안산시","경기 화성시 서신면 전곡리","경기 안산시 단원구 대부남동",""],["서해랑길 90코스",15.7,"5시간",300,"보통","경기 안산시","경기 안산시 단원구 대부남동","경기 안산시 단원구 대부북동",""],["서해랑길 91코스",15.3,"5시간",300,"보통","경기 안산시","경기 안산시 단원구 대부북동","경기 안산시 단원구 대부북동",""],["서해랑길 92코스",16.7,"5시간",300,"쉬움","경기 시흥시","경기 안산시 단원구 대부북동","경기 시흥시 배곧동",""],["서해랑길 93코스",11.9,"4시간",240,"쉬움","경기 시흥시","경기 시흥시 배곧동","인천 남동구 수산동",""],["서해랑길 94코스",12.8,"4시간",240,"보통","인천 남동구","인천 남동구 수산동","인천 연수구 선학동",""],["서해랑길 95코스",17.4,"6시간",360,"어려움","인천 연수구","인천 연수구 선학동","인천 중구 북성동3가",""],["서해랑길 96코스",14.4,"5시간",300,"어려움","인천 중구","인천 중구 북성동3가","인천 서구 가정동",""],["서해랑길 97코스",15.1,"5시간 30분",330,"어려움","인천 서구","인천 서구 가정동","인천 서구 검암동",""],["서해랑길 98코스",11.9,"4시간 30분",270,"어려움","인천 서구","인천 서구 검암동","경기 김포시 양촌읍 대포리",""],["서해랑길 99코스",13.5,"5시간",300,"어려움","경기 김포시","경기 김포시 양촌읍 대포리","경기 김포시 대곶면 대명리",""],["서해랑길 100코스",16.5,"6시간",360,"보통","인천 강화군","경기 김포시 대곶면 대명리","인천 강화군 양도면 길정리",""],["서해랑길 101코스",13.6,"5시간",300,"어려움","인천 강화군","인천 강화군 양도면 길정리","인천 강화군 내가면 외포리",""],["서해랑길 102코스",10.4,"4시간",240,"보통","인천 강화군","인천 강화군 내가면 외포리","인천 강화군 하점면 창후리",""],["서해랑길 103코스",13.0,"5시간",300,"어려움","인천 강화군","인천 강화군 하점면 창후리","인천 강화군 양사면 철산리",""]],"line":"S"},{"id":"d","name":"DMZ 평화의 길","short":"DMZ","desc":"강화 ~ 고성, 접경지역 510km","km":510,"src":"두루누리(한국관광공사) 공식 코스 안내","courses":[["DMZ 평화의 길 1코스",15.9,"5시간",300,"쉬움","인천 강화군","인천시 강화군 양사면 전망대로","경기 김포시 월곶면 문수산로",""],["DMZ 평화의 길 2코스",7.8,"3시간 30분",210,"어려움","경기 김포시","경기 김포시 월곶면 문수산로","경기 김포시 하성면 평화공원로",""],["DMZ 평화의 길 2-1코스(우회로)",11.3,"4시간",240,"어려움","경기 김포시","경기 김포시 월곶면 문수산로","경기 김포시 통진읍 서암리",""],["DMZ 평화의 길 3코스",16.7,"5시간 30분",330,"보통","경기 김포시","경기 김포시 하성면 평화공원로","경기 김포시 하성면 금포로",""],["DMZ 평화의 길 3-1코스(우회로)",9.8,"3시간 30분",210,"보통","경기 김포시","경기 김포시 통진읍 서암리","경기 김포시 하성면 금포로",""],["DMZ 평화의 길 4코스",15.2,"5시간",300,"쉬움","경기 김포시","경기 김포시 하성면 금포로","경기 고양시 일산서구 대화동",""],["DMZ 평화의 길 4-1코스(지선코스)",17.7,"6시간",360,"보통","경기 고양시","경기 고양시 덕양구 행주외동","경기 고양시 일산서구 대화동",""],["DMZ 평화의 길 5코스",20.7,"7시간 30분",450,"어려움","경기 고양시","경기 고양시 일산서구 중앙로","경기 파주시 탄현면 새오리로",""],["DMZ 평화의 길 6코스",10.9,"4시간",240,"보통","경기 파주시","경기 파주시 탄현면 새오리로","경기 파주시 탄현면 엘지로",""],["DMZ 평화의 길 7코스",12.1,"4시간",240,"보통","경기 파주시","경기 파주시 탄현면 엘지로","경기 파주시 문산읍 임진각로",""],["DMZ 평화의 길 8코스 (예약노선)",9.9,"3시간 30분",210,"쉬움","경기 파주시","경기 파주시 문산읍 임진각로","경기 파주시 파평면 율곡리",""],["DMZ 평화의 길 8-1코스(우회로)",10.2,"3시간 30분",210,"보통","경기 파주시","경기 파주시 문산읍 마정리","경기 파주시 파평면 율곡리",""],["DMZ 평화의 길 9코스",8.5,"3시간",180,"쉬움","경기 파주시","경기 파주시 파평면 율곡리","경기 파주시 파평면 진동로",""],["DMZ 평화의 길 10코스",9.6,"3시간 30분",210,"보통","경기 파주시","경기 파주시 파평면 진동로","경기 연천군 장남면 원당리",""],["DMZ 평화의 길 11코스",21.0,"6시간 30분",390,"어려움","경기 연천군","경기 연천군 장남면 원당리","경기 연천군 미산면 숭의전로",""],["DMZ 평화의 길 12코스",16.2,"6시간",360,"보통","경기 연천군","경기 연천군 미산면 숭의전로","경기 연천군 군남면 솔너머길",""],["DMZ 평화의 길 13코스",19.8,"7시간 30분",450,"어려움","경기 연천군","경기 연천군 군남면 솔너머길","경기 연천군 신서면 도신리",""],["DMZ 평화의 길 14코스",12.0,"4시간",240,"쉬움","경기 연천군","경기 연천군 신서면 도신리","강원 철원군 철원읍 평화로",""],["DMZ 평화의 길 15코스",19.4,"7시간",420,"보통","강원 철원군","강원 철원군 철원읍 대마리","강원 철원군 동송읍 양지2길",""],["DMZ 평화의 길 15-1코스(우회로)",21.3,"7시간",420,"보통","강원 철원군","강원 철원군 철원읍 대마리","강원 철원군 동송읍 장흥리",""],["DMZ 평화의 길 16코스 (예약노선)",21.2,"7시간",420,"보통","강원 철원군","강원 철원군 동송읍 양지2길","강원 철원군 갈말읍 토성리",""],["DMZ 평화의 길 16-1코스(우회로)",12.8,"4시간 30분",270,"보통","강원 철원군","강원 철원군 동송읍 태봉로","강원 철원군 갈말읍 토성리",""],["DMZ 평화의 길 17코스",7.9,"3시간",180,"쉬움","강원 철원군","강원 철원군 갈말읍 토성리","강원 철원군 서면 와수리",""],["DMZ 평화의 길 18코스",14.6,"6시간",360,"보통","강원 철원군","강원 철원군 서면 와수리","강원 철원군 근남면 도덕동길",""],["DMZ 평화의 길 19코스",14.0,"7시간",420,"어려움","강원 철원군","강원 철원군 근남면 도덕동길","강원 화천군 사내면 명월리",""],["DMZ 평화의 길 19-1코스(우회로)",26.3,"9시간",540,"어려움","강원 철원군","강원 철원군 도덕동길","강원 화천군 사내면 명월리",""],["DMZ 평화의 길 20코스",10.4,"4시간",240,"어려움","강원 화천군","강원 화천군 사내면 명월리","강원 화천군 상서면 구운리",""],["DMZ 평화의 길 21코스",12.7,"4시간 30분",270,"보통","강원 화천군","강원 화천군 상서면 만산동로","강원 화천군 화천읍 하리",""],["DMZ 평화의 길 22코스",15.3,"5시간",300,"쉬움","강원 화천군","강원 화천군 화천읍 하리","강원 화천군 화천읍 풍산리 398(풍산교 방면)",""],["DMZ 평화의 길 23코스",20.6,"7시간 30분",450,"보통","강원 화천군","강원 화천군 화천읍 풍산리 398(풍산교 방면)","강원 양구군 방산면 천미리",""],["DMZ 평화의 길 24코스",15.2,"6시간",360,"어려움","강원 양구군","강원 양구군 방산면 천미리","강원 양구군 방산면 오미리",""],["DMZ 평화의 길 25코스",14.1,"5시간",300,"쉬움","강원 양구군","강원 양구군 방산면 평화로","강원 양구군 방산면 고방산리",""],["DMZ 평화의 길 26코스 (예약노선)",19.2,"7시간",420,"보통","강원 양구군","강원 양구군 방산면 고방산리","강원 양구군 동면 월운리 산",""],["DMZ 평화의 길 26-1코스(우회로)",12.7,"4시간 30분",270,"보통","강원 양구군","강원 양구군 방산면 고방산리","강원 양구군 동면 월운리 산",""],["DMZ 평화의 길 27코스",17.0,"6시간",360,"어려움","강원 양구군","강원 양구군 동면 월운리 산","강원 양구군 해안면 펀치볼로",""],["DMZ 평화의 길 28코스",6.9,"2시간 30분",150,"보통","강원 양구군","강원 양구군 해안면 펀치볼로","강원 양구군 해안면 해안서화로",""],["DMZ 평화의 길 29코스",13.1,"5시간",300,"어려움","강원 양구군","강원 양구군 해안면 해안서화로","강원 인제군 서화면 금강로",""],["DMZ 평화의 길 30코스 (예약노선)",21.7,"8시간 30분",510,"어려움","강원 인제군","강원 인제군 서화면 금강로","강원 고성군 간성읍 진부령로",""],["DMZ 평화의 길 30-1코스(우회로)",24.0,"8시간",480,"보통","강원 인제군","강원 인제군 서화면 금강로","강원 인제군 북면 원통리",""],["DMZ 평화의 길 30-2코스(우회로)",27.7,"9시간 30분",570,"보통","강원 인제군","강원 인제군 북면 원통리","강원 고성군 간성읍 진부령로",""],["DMZ 평화의 길 31코스",14.5,"5시간",300,"어려움","강원 고성군","강원 고성군 간성읍 진부령로","강원 고성군 간성읍 소똥령마을길",""],["DMZ 평화의 길 31-1코스(우회로)",10.7,"3시간 30분",210,"어려움","강원 고성군","강원 인제군 북면 진부령로","강원 고성군 간성읍 장신리",""],["DMZ 평화의 길 32코스",8.8,"3시간 30분",210,"보통","강원 고성군","강원 고성군 간성읍 소똥령마을길","강원 고성군 거진읍 건봉사로",""],["DMZ 평화의 길 32-1코스(우회로)",21.6,"7시간",420,"보통","강원 고성군","강원 고성군 간성읍 소똥령마을길","강원 고성군 거진읍 거진항1길",""],["DMZ 평화의 길 33코스",19.4,"7시간",420,"보통","강원 고성군","강원 고성군 건봉사로","강원 고성군 금강산로",""],["DMZ 평화의 길 33-1코스(우회로)",11.9,"4시간 30분",270,"보통","강원 고성군","강원 고성군 거진읍 거진항1길","강원 고성군 현내면 마차진리",""],["DMZ 평화의 길 34코스",11.4,"4시간",240,"보통","강원 고성군","강원 고성군 현내면 마차진리","강원 고성군 현내면 통일전망대로",""]],"line":"D"},{"id":"o","name":"외씨버선길","short":"외씨버선","desc":"청송·영양·봉화·영월 4색의 길, 248km","km":248,"src":"(사)경북북부연구원 외씨버선길 공식 안내","courses":[["외씨버선길 1길 주왕산·달기약수탕길",18.9,"6~8시간",420,"어려움","경북 청송군","주왕산국립공원 탐방안내센터","소헌공원(청송객주)","공식 난이도 상. 국립공원 탐방로 통제를 따름"],["외씨버선길 2길 슬로시티길",10.8,"3~5시간",240,"쉬움","경북 청송군","소헌공원","신기리 느티나무","공식 난이도 하. 2025년 산불 뒤 별동산 일대 우회로 있음"],["외씨버선길 3길 김주영객주길",16.2,"5~7시간",360,"어려움","경북 청송군","신기리 느티나무","고현지","공식 난이도 상. 2026년 4월 노선 변경(16.2km)"],["외씨버선길 4길 장계향디미방길",18.8,"6~8시간",420,"어려움","경북 영양군","고현지(진보)","선바위관광지","공식 난이도 상. 청송에서 영양으로 넘어가는 길"],["외씨버선길 5길 오일도시인의길",11.2,"3~5시간",240,"보통","경북 영양군","선바위관광지","영양전통시장","공식 난이도 중"],["외씨버선길 6길 조지훈문학길",14.4,"4~6시간",300,"보통","경북 영양군","영양전통시장","조지훈문학관","공식 난이도 중. 2026년 4월 노선 변경(14.4km)"],["외씨버선길 7길 최시형동학길",18.3,"7시간 30분",450,"어려움","경북 영양군","이곡교","일월산자생화공원","공식 난이도 상. 옛 영양연결길"],["외씨버선길 8길 치유의길",9.0,"2~4시간",180,"쉬움","경북 영양군","일월산자생화공원","우련전","공식 난이도 하. 가장 짧은 길"],["외씨버선길 9길 산타하늘길",23.4,"8시간",480,"어려움","경북 봉화군","우련전","분천역(분천 산타마을)","공식 난이도 상. 옛 봉화연결길"],["외씨버선길 10길 보부상길",19.5,"6~8시간",420,"어려움","경북 봉화군","분천산타마을","춘양면사무소","공식 난이도 상. 십이령 보부상 옛길"],["외씨버선길 11길 춘양목솔향기길",20.1,"6~8시간",420,"보통","경북 봉화군","춘양면사무소","외씨버선길 장승","공식 난이도 중. 국립백두대간수목원 인근 종점"],["외씨버선길 12길 약수탕길",14.2,"5~7시간",360,"보통","경북 봉화군","외씨버선길 장승","상운사","공식 난이도 중. 오전약수탕을 지남"],["외씨버선길 13길 마루금길",16.6,"9~12시간",630,"어려움","강원 영월군","상운사","김삿갓문학관","공식 난이도 최상. 중간에 식수·식사 시설 없음"],["외씨버선길 14길 김삿갓문학길",12.7,"3~5시간",240,"쉬움","강원 영월군","김삿갓문학관","김삿갓면사무소","공식 난이도 하"],["외씨버선길 15길 관풍헌가는길",24.6,"8~10시간",540,"어려움","강원 영월군","김삿갓면사무소","관풍헌(영월읍)","공식 난이도 최상. 가장 긴 길, 나눠 걷기 권장"]],"line":"O"},{"id":"j","name":"제주올레","short":"제주올레","desc":"제주 한 바퀴 27개 코스, 437km","km":437,"src":"(사)제주올레 공식 코스 안내","courses":[["제주올레 1코스 시흥-광치기",15.1,"4~5시간",270,"보통","제주 서귀포시","시흥리","광치기해변","난이도 중"],["제주올레 1-1코스 우도",13.2,"4~5시간",270,"보통","제주 제주시 우도면","우도 천진항","우도 천진항","난이도 중. 섬 코스"],["제주올레 2코스 광치기-온평",14.8,"4~5시간",270,"보통","제주 서귀포시","광치기해변","온평리","난이도 중"],["제주올레 3코스 온평-표선",20.9,"6~7시간",390,"어려움","제주 서귀포시","온평리","표선리","난이도 상"],["제주올레 4코스 표선-남원",19.0,"5~6시간",330,"보통","제주 서귀포시","표선리","남원리","난이도 중"],["제주올레 5코스 남원-쇠소깍",13.4,"4~5시간",270,"보통","제주 서귀포시","남원리","쇠소깍","난이도 중"],["제주올레 6코스 쇠소깍-제주올레여행자센터",10.1,"3~4시간",210,"쉬움","제주 서귀포시","쇠소깍","제주올레여행자센터","난이도 하"],["제주올레 7코스 제주올레여행자센터-서귀포버스터미널",12.9,"3~4시간",210,"보통","제주 서귀포시","제주올레여행자센터","서귀포버스터미널","난이도 중"],["제주올레 7-1코스 서귀포버스터미널-제주올레여행자센터",15.7,"4~5시간",270,"보통","제주 서귀포시","서귀포버스터미널","제주올레여행자센터","난이도 중"],["제주올레 8코스 월평-대평",19.3,"5~6시간",330,"보통","제주 서귀포시","월평리","대평리","난이도 중"],["제주올레 9코스 대평-화순",12.3,"3~4시간",210,"어려움","제주 서귀포시","대평리","화순리","난이도 상"],["제주올레 10코스 화순-모슬포",15.6,"5~6시간",330,"보통","제주 서귀포시","화순리","모슬포항","난이도 중"],["제주올레 10-1코스 가파도",4.2,"1~2시간",90,"쉬움","제주 서귀포시","가파도 운진항","가파도 운진항","난이도 하. 가장 짧은 섬 코스"],["제주올레 11코스 모슬포-무릉",17.3,"5~6시간",330,"보통","제주 서귀포시","모슬포항","무릉리","난이도 중"],["제주올레 12코스 무릉-용수",17.5,"5~6시간",330,"보통","제주 서귀포시","무릉리","용수리","난이도 중"],["제주올레 13코스 용수-저지",16.2,"4~5시간",270,"보통","제주 서귀포시","용수리","저지리","난이도 중"],["제주올레 14코스 저지-한림",19.9,"6~7시간",390,"보통","제주 제주시","저지리","한림항","난이도 중"],["제주올레 14-1코스 저지-서광",9.3,"3~4시간",210,"쉬움","제주 서귀포시","저지리","서광리","난이도 하"],["제주올레 15코스 한림-고내",15.5,"5~6시간",330,"보통","제주 제주시","한림항","고내포구","난이도 중"],["제주올레 16코스 고내-광령",14.8,"5~6시간",330,"보통","제주 제주시","고내포구","광령리","난이도 중"],["제주올레 17코스 광령-김만덕기념관",19.5,"6~7시간",390,"보통","제주 제주시","광령리","김만덕기념관","난이도 중"],["제주올레 18코스 김만덕기념관-조천",17.1,"5~6시간",330,"보통","제주 제주시","김만덕기념관","조천리","난이도 중"],["제주올레 18-1코스 상추자",11.4,"4~5시간",270,"어려움","제주 제주시 추자면","추자도","추자도","난이도 상. 섬 코스"],["제주올레 18-2코스 하추자",9.7,"3~4시간",210,"어려움","제주 제주시 추자면","추자도","추자도","난이도 상. 섬 코스"],["제주올레 19코스 조천-김녕",19.4,"6~7시간",390,"보통","제주 제주시","조천리","김녕리","난이도 중"],["제주올레 20코스 김녕-하도",17.4,"5~6시간",330,"보통","제주 제주시","김녕리","하도리","난이도 중"],["제주올레 21코스 하도-종달",11.3,"3~4시간",210,"쉬움","제주 제주시","하도리","종달리","난이도 하"]],"line":"J"},{"id":"r","name":"지리산둘레길","short":"지리산","desc":"지리산 자락 5개 시·군을 잇는 289km","km":289,"src":"산림청 숲나들e 지리산둘레길 구간정보","courses":[["지리산둘레길 주천-운봉",14.7,"6시간",360,"보통","전북 남원시","주천면(외평마을)","운봉읍","공식 난이도 중급. 구룡치 옛길"],["지리산둘레길 운봉-인월",9.9,"약 4시간",240,"쉬움","전북 남원시","운봉읍","인월면","공식 난이도 하급(양방향). 평지길"],["지리산둘레길 인월-금계",20.5,"약 8시간",480,"어려움","경남 함양군","인월면","금계마을","공식 난이도 고급. 삼신암 경유는 19.8km"],["지리산둘레길 금계-동강",11.0,"4시간",240,"보통","경남 함양군","금계마을","동강마을","공식 난이도 중급. 벽송사 경유는 12.7km·5시간"],["지리산둘레길 동강-수철",12.1,"약 5시간",300,"보통","경남 산청군","동강마을","수철마을","공식 난이도 중급. 상사폭포를 지남"],["지리산둘레길 수철-성심원",12.0,"약 4시간",240,"보통","경남 산청군","수철마을","성심원","공식 난이도 중급. 선녀탕 경유는 15.9km·6시간"],["지리산둘레길 성심원-운리",13.4,"약 5시간",300,"어려움","경남 산청군","성심원","운리마을","공식 난이도 고급. 어천 순환은 7.3km·3시간"],["지리산둘레길 운리-덕산",13.9,"약 5시간",300,"어려움","경남 산청군","운리마을","덕산(사리)","공식 난이도 고급. 백운계곡을 지남"],["지리산둘레길 덕산-위태",9.7,"약 4시간",240,"보통","경남 하동군","덕산","위태(상촌)","공식 난이도 중급"],["지리산둘레길 위태-하동호",11.5,"약 5시간",300,"어려움","경남 하동군","위태(상촌)","하동호","공식 난이도 고급"],["지리산둘레길 하동호-삼화실",9.4,"약 4시간",240,"쉬움","경남 하동군","하동호","삼화실","공식 난이도 하급(양방향)"],["지리산둘레길 삼화실-대축",16.7,"7시간",420,"어려움","경남 하동군","삼화실","대축마을","공식 난이도 고급"],["지리산둘레길 하동읍-서당",7.0,"약 2시간 30분",150,"보통","경남 하동군","하동읍","서당마을","공식 난이도 중급. 차밭길, 하동센터에서 출발"],["지리산둘레길 대축-원부춘",8.5,"약 4시간 30분",270,"어려움","경남 하동군","대축마을","원부춘마을","공식 난이도 고급. 순환로 경유는 10.2km"],["지리산둘레길 원부춘-가탄",11.4,"약 6시간",360,"어려움","경남 하동군","원부춘마을","가탄마을","공식 난이도 고급"],["지리산둘레길 가탄-송정",10.6,"약 6시간",360,"어려움","전남 구례군","가탄마을","송정마을","공식 난이도 고급"],["지리산둘레길 송정-오미",10.4,"5~6시간",330,"어려움","전남 구례군","송정마을","오미마을","공식 난이도 고급. 섬진강을 봄"],["지리산둘레길 오미-난동",18.9,"7시간",420,"쉬움","전남 구례군","오미마을(운조루)","난동마을","공식 난이도 하급(양방향)"],["지리산둘레길 오미-방광",12.3,"5시간",300,"보통","전남 구례군","오미마을(운조루)","방광마을","공식 난이도 중급"],["지리산둘레길 방광-산동",13.0,"약 5시간 30분",330,"보통","전남 구례군","방광마을","산동면사무소","공식 난이도 중급"],["지리산둘레길 산동-주천",15.9,"약 7시간",420,"어려움","전북 남원시","산동면사무소","주천면","공식 난이도 고급. 둘레길이 한 바퀴로 이어짐"]],"line":"R"},{"id":"b","name":"강릉바우길","short":"바우길","desc":"대관령에서 안반데기까지 17구간, 229km","km":229,"src":"(사)강릉바우길 공식 구간안내","courses":[["강릉바우길 1구간 선자령 풍차길",12.0,"4~5시간",270,"","강원 평창군","대관령마을 휴게소","대관령마을 휴게소","되돌아오는 순환길. 대관령 국가숲길 인접"],["강릉바우길 2구간 대관령 옛길",14.0,"6~7시간",390,"","강원 평창군","신재생에너지전시관","대관령박물관","제왕산 코스는 10km·4시간 30분"],["강릉바우길 3구간 어명을 받은 소나무길",11.7,"4~5시간",270,"","강원 강릉시","보현사 밑 주차장","명주군왕릉 주차장",""],["강릉바우길 4구간 사천 둑방길",15.7,"5~6시간",330,"","강원 강릉시","명주군왕릉 주차장","사천진해변공원",""],["강릉바우길 5구간 바다 호숫길",16.0,"5~6시간",330,"","강원 강릉시","사천진해변공원","남항진해변","경포호와 경포대를 지남"],["강릉바우길 6구간 굴산사 가는길",18.2,"6~7시간",390,"","강원 강릉시","남항진해변","학산오독떼기전수관","중앙시장·모산봉을 지남"],["강릉바우길 7구간 풍호연가길",15.4,"5~6시간",330,"","강원 강릉시","학산오독떼기전수관","안인항",""],["강릉바우길 8구간 산우에 바닷길",9.3,"5시간",300,"","강원 강릉시","안인항","정동진역",""],["강릉바우길 9구간 헌화로 산책길",10.4,"5시간",300,"","강원 강릉시","정동진역","한국여성수련원","외솔봉 코스는 11.4km·6~7시간"],["강릉바우길 10구간 심스테파노길",11.0,"5시간",300,"","강원 강릉시","명주군왕릉 주차장","송양초등학교",""],["강릉바우길 11구간 신사임당길",15.7,"6~7시간",390,"","강원 강릉시","송양초등학교","허균·허난설헌기념관","오죽헌·선교장을 지남"],["강릉바우길 12구간 주문진 가는 길",13.2,"4~5시간",270,"","강원 강릉시","사천해변공원","주문진해변 주차장",""],["강릉바우길 13구간 향호 바람의 길",15.0,"5~6시간",330,"","강원 강릉시","주문진해수욕장 주차장","주문진해수욕장 주차장","되돌아오는 순환길"],["강릉바우길 14구간 초희길",11.0,"4~5시간",270,"","강원 강릉시","강릉시청(시외버스터미널)","경포해변","2026년 재개통"],["강릉바우길 15구간 강릉수목원 가는 길",17.2,"6~7시간",390,"","강원 강릉시","성산면사무소","단오문화관",""],["강릉바우길 16구간 학이시습지길",10.5,"4~5시간",270,"","강원 강릉시","강릉수월래","강릉원주대 홍보관",""],["강릉바우길 17구간 안반데기 운유길",13.0,"5시간",300,"","강원 강릉시","안반데기 공영 주차장","안반데기 공영 주차장","되돌아오는 순환길. 고루포기산을 지남"]],"line":"B"}];
+/* ---------- helpers ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (tag,cls,html)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n;};
+const todayISO = ()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());};
+const fmtDate = s=>{ if(!s) return ''; const [y,m,d]=s.split('-'); return y+'.'+m+'.'+d; };
+const fmtKm = n=> (Math.round(n*10)/10).toLocaleString('ko-KR');
+const fmtH = m=>{ const h=Math.floor(m/60), mm=Math.round(m%60); if(h&&mm) return h+'시간 '+mm+'분'; if(h) return h+'시간'; return mm+'분'; };
+const TRAIL = {}; DATA.forEach(t=>TRAIL[t.id]=t);
+const SHORT = {'h':'해파랑','n':'남파랑','s':'서해랑','d':'DMZ','o':'외씨버선','j':'제주올레','r':'지리산','b':'바우길'};
+function shortName(t,c){ return String(c[0]).replace(t.name,'').trim() || c[0]; }
+function badgeOf(name){
+  const m = name.match(/^(\d+(?:-\d+)?)/);
+  if(m) return m[1];
+  const w = name.split(/[\s·\-]/)[0];
+  return w.length>2? w.slice(0,2) : w;
+}
+function escHtml(s){ return String(s==null?'':s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+
+/* ---------- state ---------- */
+/* 독립 앱 상태: 오직 기기 로컬 저장소(localStorage)에만 기록한다. 서버로 보내는 값은 없다.
+   모든 키는 STORE_NS 접두사를 붙여 같은 기기의 다른 데이터와 섞이지 않게 한다. */
+const STORE_NS = 'walking_passport_v1:';
+const S = { stamps:{}, plans:{}, notes:{}, progress:{} };   // key -> object
+function storeGet(k){ try{ return localStorage.getItem(STORE_NS+k); }catch(e){ return null; } }
+function storeSet(k,v){ try{ localStorage.setItem(STORE_NS+k,v); return true; }catch(e){ return false; } }
+function storeDel(k){ try{ localStorage.removeItem(STORE_NS+k); }catch(e){} }
+function storeKeys(){
+  const out=[];
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const full=localStorage.key(i); if(!full||full.indexOf(STORE_NS)!==0) continue;
+      out.push(full.slice(STORE_NS.length));
+    }
+  }catch(e){}
+  return out;
+}
+function loadState(){
+  S.stamps={}; S.plans={}; S.notes={}; S.progress={};
+  storeKeys().forEach(k=>{
+    const v = storeGet(k); if(v==null) return;
+    let o; try{ o = JSON.parse(v); }catch(e){ return; }
+    if(typeof o!=='object'||o===null) return;
+    if(k.startsWith('stamp:')) S.stamps[k.slice(6)] = o;
+    else if(k.startsWith('plan:')) S.plans[k.slice(5)] = o;
+    else if(k.startsWith('daynote:')) S.notes[k.slice(8)] = o;
+    else if(k.startsWith('prog:')) S.progress[k.slice(5)] = o;
+  });
+}
+const ck = (t,i)=> t+':'+i;
+const isDone = (t,i)=>{ const o=S.stamps[ck(t,i)]; return !!(o&&o.done); };
+const stampDate = (t,i)=>{ const o=S.stamps[ck(t,i)]; return (o&&o.date)||''; };
+const planOf = (t,i)=> S.plans[ck(t,i)] || null;
+function setStamp(t,i,date){
+  const key='stamp:'+ck(t,i), val=JSON.stringify({done:true,date:date||todayISO()});
+  storeSet(key,val); S.stamps[ck(t,i)]=JSON.parse(val);
+}
+function clearStamp(t,i){
+  const key='stamp:'+ck(t,i);
+  storeDel(key); delete S.stamps[ck(t,i)];
+}
+function setPlan(t,i,day){
+  const key='plan:'+ck(t,i), val=JSON.stringify({day:day});
+  storeSet(key,val); S.plans[ck(t,i)]=JSON.parse(val);
+}
+function dropPlan(t,i){
+  const key='plan:'+ck(t,i);
+  storeDel(key); delete S.plans[ck(t,i)];
+}
+function setNote(day,patch){
+  const key='daynote:'+day;
+  const cur = S.notes[day]||{};
+  const next = Object.assign({},cur,patch);
+  const val=JSON.stringify(next);
+  storeSet(key,val); S.notes[day]=next;
+}
+function setProgressFlag(t,i,on){
+  const key='prog:'+ck(t,i), val=JSON.stringify({on:!!on});
+  storeSet(key,val); S.progress[ck(t,i)]=JSON.parse(val);
+}
+/* 진행 중 지정: true=직접 지정, false=자동 지정을 걷어냄, undefined=지정 없음 */
+function explicitProgress(t,i){
+  const o=S.progress[ck(t,i)];
+  if(!o) return undefined;
+  return !!o.on;
+}
+
+/* ---------- 백업 / 가져오기 / 초기화 ---------- */
+const APP_VERSION='1.1.0';
+const BACKUP_FORMAT='walking-passport-backup';
+function isNativeApp(){
+  try{ return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); }catch(e){ return false; }
+}
+function snapshot(){
+  const map={};
+  storeKeys().forEach(k=>{ const v=storeGet(k); if(v!=null) map[k]=v; });
+  return {format:BACKUP_FORMAT, version:1, appId:'com.dongu.walkingpassport', exportedAt:new Date().toISOString(), data:map};
+}
+function applyBackup(obj){
+  if(!obj||typeof obj!=='object') return -1;
+  const data = obj.data;
+  if(!data||typeof data!=='object') return -1;
+  let n=0;
+  Object.keys(data).forEach(k=>{
+    const v=data[k];
+    if(typeof v!=='string') return;
+    if(!/^(stamp|plan|daynote|prog):/.test(k)) return;   /* 알 수 없는 키는 건너뜀 */
+    try{ JSON.parse(v); }catch(e){ return; }
+    storeSet(k,v); n++;
+  });
+  loadState();
+  return n;
+}
+function clearAll(){ storeKeys().forEach(k=>storeDel(k)); loadState(); }
+function downloadJSON(name,text){
+  try{
+    const blob=new Blob([text],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download=name; a.style.display='none';
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },2000);
+    return true;
+  }catch(e){ return false; }
+}
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=t; ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand('copy'); ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+
+/* 간단 모달(백업·초기화 안내용) */
+let MODAL=null;
+function closeModal(instant){
+  if(!MODAL) return;
+  const m=MODAL; MODAL=null;
+  m.scrim.classList.remove('on'); m.sheet.classList.remove('on');
+  if(instant){ m.scrim.remove(); m.sheet.remove(); }
+  else setTimeout(()=>{ m.scrim.remove(); m.sheet.remove(); },260);
+}
+function openModal(html){
+  closeModal(true);
+  const scrim=el('div','mscrim');
+  const sheet=el('div','msheet',html);
+  document.body.appendChild(scrim); document.body.appendChild(sheet);
+  scrim.addEventListener('click',()=>closeModal());
+  requestAnimationFrame(()=>{ scrim.classList.add('on'); sheet.classList.add('on'); });
+  MODAL={scrim,sheet};
+  return {sheet, close:()=>closeModal()};
+}
+
+async function exportBackup(){
+  const text=JSON.stringify(snapshot(),null,2);
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  const name='걷기여권_백업_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.json';
+  if(isNativeApp()){
+    const ok=await copyText(text);
+    toast(ok? '백업을 복사했습니다. 메모·메일에 붙여넣어 보관하세요' : '백업 복사에 실패했습니다');
+    return;
+  }
+  const ok=downloadJSON(name,text);
+  toast(ok? '백업 파일('+name+')을 내려받았습니다' : '백업을 만들지 못했습니다');
+}
+
+function importBackup(){
+  const {sheet,close}=openModal(`
+    <h3>백업 가져오기</h3>
+    <p>내보낸 백업 JSON을 붙여넣으세요. 지금 기록에 더해지고, 같은 코스는 백업 내용이 우선합니다.</p>
+    <textarea id="impbox" placeholder='{"format":"walking-passport-backup", "data":{ ... }}' spellcheck="false"></textarea>
+    <input type="file" id="impfile" accept=".json,application/json" hidden>
+    <div class="mbtn">
+      <button class="btn" id="impick">파일 선택</button>
+      <button class="btn primary" id="impgo">가져오기</button>
+    </div>`);
+  $('#impick',sheet).addEventListener('click',()=>$('#impfile',sheet).click());
+  $('#impfile',sheet).addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{ $('#impbox',sheet).value=String(r.result||''); };
+    r.readAsText(f,'utf-8');
+  });
+  $('#impgo',sheet).addEventListener('click',()=>{
+    const raw=$('#impbox',sheet).value.trim();
+    if(!raw){ toast('백업 내용을 붙여넣어 주세요'); return; }
+    let obj; try{ obj=JSON.parse(raw); }catch(e){ toast('JSON 형식이 아닙니다'); return; }
+    const n=applyBackup(obj);
+    if(n<0){ toast('걷기 여권 백업 파일이 아닙니다'); return; }
+    close(); refreshAll();
+    toast(n+'건의 기록을 가져왔습니다');
+  });
+}
+
+function askReset(){
+  const {sheet,close}=openModal(`
+    <h3>기록을 모두 지울까요?</h3>
+    <p>이 기기에 저장된 스탬프·일정·메모가 모두 사라집니다. 되돌릴 수 없으니 먼저 백업을 내보내 두세요.</p>
+    <div class="mbtn">
+      <button class="btn" id="rsno">취소</button>
+      <button class="btn primary" id="rsyes">모두 지우기</button>
+    </div>`);
+  $('#rsno',sheet).addEventListener('click',close);
+  $('#rsyes',sheet).addEventListener('click',()=>{
+    clearAll(); close(); refreshAll(); toast('기록을 모두 지웠습니다');
+  });
+}
+
+/* ---------- derived ---------- */
+function trailStats(t){
+  let done=0,km=0;
+  t.courses.forEach((c,i)=>{ if(isDone(t.id,i)){ done++; km+=c[1]; } });
+  return {done,total:t.courses.length,km};
+}
+function totals(){
+  let done=0,km=0,total=0,trails=0;
+  DATA.forEach(t=>{ const s=trailStats(t); done+=s.done; km+=s.km; total+=s.total; if(s.done) trails++; });
+  return {done,km,total,trails};
+}
+
+/* ---------- 위치·거리 계산 (모든 계산은 기기 안에서만, 어디에도 보내지 않는다) ---------- */
+/* 노선도(walks.js)의 좌표계와 실제 위·경도의 관계: x = A*lon+B, y = C*mercY(lat)+E */
+const GEO={A:70.97516110111678,B:-8814.612754195654,C:-4071.0104578700984,E:3023.161550901839};
+function mercY(lat){ return Math.log(Math.tan(Math.PI/4 + lat*Math.PI/360)); }
+function latLonToXY(lat,lon){ return [GEO.A*lon+GEO.B, GEO.C*mercY(lat)+GEO.E]; }
+/* 인증센터의 실제 위도·경도: WALK.geo(정확한 좌표) 우선, 없으면 노선도 좌표를 역변환 */
+function nodeLatLon(tid,idx){
+  const g=(WALK.geo||{})[tid];
+  if(g && g[idx]) return g[idx];
+  const n=((WALK.nodes||{})[tid]||[])[idx];
+  if(!n) return null;
+  const lon=(n[0]-GEO.B)/GEO.A, m=(n[1]-GEO.E)/GEO.C;
+  return [(2*Math.atan(Math.exp(m))-Math.PI/2)*180/Math.PI, lon];
+}
+function haversineKm(a1,o1,a2,o2){
+  const R=6371, r=Math.PI/180;
+  const dLat=(a2-a1)*r, dLon=(o2-o1)*r;
+  const s=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a1*r)*Math.cos(a2*r)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return 2*R*Math.asin(Math.min(1,Math.sqrt(s)));
+}
+function fmtDist(km){
+  if(km<1) return Math.max(10,Math.round(km*1000/10)*10)+'m';
+  if(km<10) return (Math.round(km*10)/10)+'km';
+  return Math.round(km).toLocaleString('ko-KR')+'km';
+}
+
+/* ---------- 내 주변 가까운 코스 (GPS) ---------- */
+/* 위치는 이 화면을 쓰는 동안 메모리에만 두고, 기기 저장소에도 서버에도 남기지 않는다. */
+const NEAR={status:'idle', pos:null, list:[], msg:''};
+let USER_POS=null;   // {lat, lon}
+function userPoint(){ if(!USER_POS) return null; return latLonToXY(USER_POS.lat, USER_POS.lon); }
+function nearestCourses(lat,lon,limit){
+  const out=[];
+  DATA.forEach(t=>{
+    (WALK.pairs[t.id]||[]).forEach((pr,ci)=>{
+      const c=t.courses[ci]; if(!c) return;
+      let best=null;
+      const a=nodeLatLon(t.id,pr[0]), b=nodeLatLon(t.id,pr[1]);
+      if(a){ best={km:haversineKm(lat,lon,a[0],a[1]), which:'시점'}; }
+      if(b){ const d=haversineKm(lat,lon,b[0],b[1]); if(!best||d<best.km) best={km:d, which:'종점'}; }
+      if(best) out.push({t,i:ci,c,km:best.km,which:best.which});
+    });
+  });
+  out.sort((x,y)=>x.km-y.km);
+  return out.slice(0,limit||5);
+}
+function geoDeniedMsg(){ return '브라우저/앱 위치 권한을 켜시면 가까운 코스를 찾아드려요'; }
+function locateUser(onOk,onErr){
+  if(!('geolocation' in navigator) || !navigator.geolocation){ onErr('unsupported'); return; }
+  try{
+    navigator.geolocation.getCurrentPosition(
+      p=>{ USER_POS={lat:p.coords.latitude, lon:p.coords.longitude}; onOk(USER_POS); },
+      e=>{ onErr((e && e.code===1) ? 'denied' : 'failed'); },
+      {enableHighAccuracy:false, timeout:12000, maximumAge:300000}
+    );
+  }catch(e){ onErr('unsupported'); }
+}
+function findNearbyCourses(){
+  if(NEAR.status==='loading') return;
+  NEAR.status='loading'; NEAR.msg=''; renderNearby();
+  locateUser(
+    pos=>{
+      NEAR.pos=pos; NEAR.list=nearestCourses(pos.lat,pos.lon,5);
+      NEAR.status='ok'; NEAR.msg='';
+      renderNearby(); updateMap();
+    },
+    why=>{
+      NEAR.status='error';
+      NEAR.msg = (why==='denied'||why==='unsupported') ? geoDeniedMsg() : '위치를 확인하지 못했어요. 잠시 후 다시 눌러 주세요.';
+      renderNearby();
+    }
+  );
+}
+function renderNearby(){
+  const btn=$('#nearbtn');
+  if(btn){
+    btn.classList.toggle('busy', NEAR.status==='loading');
+    btn.classList.toggle('again', NEAR.status==='ok');
+    btn.innerHTML = NEAR.status==='loading' ? '<span>📍</span> 내 위치를 찾는 중…'
+      : (NEAR.status==='ok' ? '<span>📍</span> 내 주변 가까운 코스 다시 찾기' : '<span>📍</span> 내 주변 가까운 코스 찾기');
+  }
+  const host=$('#nearsec');
+  if(!host) return;
+  host.innerHTML='';
+  if(NEAR.status==='idle') return;
+  const card=el('div','card nearcard');
+  if(NEAR.status==='loading'){
+    card.innerHTML='<div class="nearmsg">현재 위치를 확인하고 있어요…<br>잠시만 기다려 주세요.</div>';
+    host.appendChild(card); return;
+  }
+  if(NEAR.status==='error'){
+    card.innerHTML='<div class="nearmsg"><b>위치를 알 수 없어요</b><br>'+escHtml(NEAR.msg)+'</div>';
+    const acts=el('div','nearacts');
+    const again=el('button','btn primary','다시 찾기'); again.type='button'; again.addEventListener('click',findNearbyCourses);
+    const close=el('button','btn','닫기'); close.type='button'; close.addEventListener('click',()=>{ NEAR.status='idle'; renderNearby(); });
+    acts.appendChild(again); acts.appendChild(close);
+    card.appendChild(acts);
+    host.appendChild(card); return;
+  }
+  const hdr=el('div','nearhdr');
+  hdr.innerHTML='<div><h2>📍 내 주변 가까운 코스 TOP 5</h2><small>시점·종점 인증센터까지의 직선거리 순</small></div>';
+  const xb=el('button','nearx','닫기'); xb.type='button';
+  xb.addEventListener('click',()=>{ NEAR.status='idle'; renderNearby(); });
+  hdr.appendChild(xb);
+  card.appendChild(hdr);
+  card.appendChild(el('div','nearinfo','위치 정보는 이 기기 안에서만 가까운 코스를 고르는 데 쓰고, 저장하거나 밖으로 보내지 않습니다.'));
+  NEAR.list.forEach((x,idx)=>{
+    const row=el('button','nearrow'); row.type='button';
+    row.innerHTML=`<span class="rk">${idx+1}</span>
+      <span class="nb"><b>${escHtml(shortName(x.t,x.c))}</b><small>${x.t.name} · ${escHtml(x.c[5])} · ${fmtKm(x.c[1])}km · ${x.c[2]}${x.c[4]?' · '+x.c[4]:''}</small></span>
+      <span class="nd">${fmtDist(x.km)}<small>${x.which}까지</small></span>`;
+    row.addEventListener('click',()=>openSheet(x.t,x.i));
+    card.appendChild(row);
+  });
+  const acts=el('div','nearacts');
+  const mapb=el('button','btn','지도에서 내 위치 보기'); mapb.type='button';
+  mapb.addEventListener('click',()=>{ go('map'); setTimeout(()=>{ if(MAPS.full){ MAPS.full.refresh(); MAPS.full.focusUser(true); } },80); });
+  acts.appendChild(mapb);
+  card.appendChild(acts);
+  host.appendChild(card);
+}
+
+/* ---------- 진행 구간: 완료 / 진행 중 / 미완료 ---------- */
+/* 스탬프를 찍은 길에서 가장 멀리 간 코스의 바로 다음 코스 (자동 '다음 구간') */
+function autoProgress(t){
+  let last=-1;
+  t.courses.forEach((c,i)=>{ if(isDone(t.id,i) && i>last) last=i; });
+  if(last<0) return null;
+  const nx=last+1;
+  if(nx>=t.courses.length) return null;
+  if(explicitProgress(t.id,nx)===false) return null;
+  return nx;
+}
+function progressOf(tid,ci){
+  if(isDone(tid,ci)) return null;
+  const ex=explicitProgress(tid,ci);
+  if(ex===true) return 'explicit';
+  if(ex===false) return null;
+  const t=TRAIL[tid]; if(!t) return null;
+  const au=autoProgress(t);
+  if(au!=null) return au===ci?'auto':null;
+  const pn=planNext(t);
+  if(pn!=null) return pn===ci?'plan':null;
+  return null;
+}
+/* 일정에 담아 둔 코스 중 아직 안 걸은 첫 구간 (자동 진행 지정이 없을 때만) */
+function planNext(t){
+  for(let i=0;i<t.courses.length;i++){
+    if(planOf(t.id,i) && !isDone(t.id,i) && explicitProgress(t.id,i)!==false) return i;
+  }
+  return null;
+}
+function courseState(tid,ci){
+  if(isDone(tid,ci)) return 'done';
+  return progressOf(tid,ci)?'prog':'todo';
+}
+function progressEntries(){
+  const out=[];
+  DATA.forEach(t=>{
+    t.courses.forEach((c,i)=>{
+      const kind=progressOf(t.id,i);
+      if(kind) out.push({t,i,c,kind});
+    });
+  });
+  out.sort((a,b)=> (a.kind==='explicit'?0:1)-(b.kind==='explicit'?0:1));
+  return out;
+}
+function progressToggleInfo(t,i){
+  const ex=explicitProgress(t.id,i);
+  const auto=(autoProgress(t)===i);
+  if(ex===true) return {on:true, act:'clear', label:'진행 중 표시 해제'};
+  if(ex===false) return {on:false, act:'set', label:'진행 중으로 표시'};
+  if(auto) return {on:true, act:'clear', label:'진행 중 표시 해제 (자동)'};
+  return {on:false, act:'set', label:'진행 중으로 표시'};
+}
+/* 마지막으로 스탬프를 찍은 코스의 종점 = 현재 도달한 인증센터 */
+function curPoint(){
+  let best=null;
+  DATA.forEach(t=>{
+    t.courses.forEach((c,i)=>{
+      if(!isDone(t.id,i)) return;
+      const d=stampDate(t.id,i)||'';
+      if(!best || d>best.d){ best={tid:t.id, i:i, d:d}; }
+    });
+  });
+  if(!best) return null;
+  const pr=(WALK.pairs[best.tid]||[])[best.i];
+  if(!pr) return null;
+  if(!(WALK.nodes[best.tid]||[])[pr[1]]) return null;
+  return {tid:best.tid, node:pr[1], i:best.i};
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){
+  const n=$('#toast'); n.textContent=msg; n.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>n.classList.remove('on'),2100);
+}
+
+/* ---------- tab bar ---------- */
+let TAB='home';
+function go(tab){
+  TAB=tab;
+  if(tab==='map') MAPFIT=true;
+  document.querySelectorAll('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  ['home','courses','plan','book','map','programs'].forEach(v=>{ $('#view-'+v).hidden = (v!==tab); });
+  $('#header').hidden = (tab!=='home');
+  document.documentElement.setAttribute('data-tab',tab);
+  if(tab!=='map') window.scrollTo({top:0,behavior:'instant'});
+  render();
+}
+document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+
+/* ---------- header ---------- */
+function renderHeader(){
+  const tot=totals();
+  $('#header').innerHTML = `
+  <div class="pp">
+    <div class="pp-top">
+      <svg class="pp-emblem" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#cbb27d" stroke-width="1.6"/>
+        <circle cx="24" cy="15" r="6.2" fill="#b0362c"/>
+        <circle cx="24" cy="33" r="6.2" fill="#2b7fbd"/>
+        <circle cx="16.6" cy="24" r="6.2" fill="#b0362c" opacity=".55"/>
+        <circle cx="31.4" cy="24" r="6.2" fill="#2b7fbd" opacity=".55"/>
+      </svg>
+      <div>
+        <div class="pp-kicker">Republic of Korea</div>
+        <div class="pp-title">걷기 여권</div>
+      </div>
+      <div class="pp-no">No. 2026-WALK<br>${tot.done} / ${tot.total} STAMPS</div>
+    </div>
+    <div class="pp-sub">대한민국 걷기길 ${DATA.length}곳 · ${tot.total}개 코스</div>
+    <div class="pp-mrz">WALK&lt;&lt;STEP&lt;BY&lt;STEP&lt;&lt;KOREA&lt;&lt;${(tot.done/tot.total*100).toFixed(1).padStart(5,'0')}%&lt;&lt;&lt;&lt;</div>
+  </div>`;
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const tot=totals();
+  const root=$('#view-home');
+  root.innerHTML='';
+
+  const stats=el('div','stats');
+  stats.innerHTML=`
+    <div class="stat"><b>${tot.done}</b><span>완주한 코스</span></div>
+    <div class="stat"><b>${Math.round(tot.km).toLocaleString('ko-KR')}<i>km</i></b><span>걸은 거리</span></div>
+    <div class="stat"><b>${tot.trails}</b><span>걷기 시작한 길</span></div>`;
+  root.appendChild(stats);
+
+  /* 내 주변 가까운 코스 — 큰 버튼으로 바로 */
+  const nearBtn=el('button','nearbtn'); nearBtn.type='button'; nearBtn.style.marginTop='12px';
+  nearBtn.innerHTML='<span>📍</span> 내 주변 가까운 코스 찾기';
+  nearBtn.addEventListener('click',()=>{ go('courses'); findNearbyCourses(); });
+  root.appendChild(nearBtn);
+
+  /* map card */
+  const mc=el('div','card');
+  mc.innerHTML=`<div class="card-h"><h2>노선도</h2><small>완료·진행 구간이 한눈에</small></div>`;
+  const homeHud=el('div','hudbar');
+  mc.appendChild(homeHud);
+  const homeBoxEl=el('div','mapbox minibox'); homeBoxEl.id='homebox';
+  mc.appendChild(homeBoxEl);
+  mc.appendChild(el('div','maphint','확대·이동은 <b style="color:var(--ink2)">노선도</b> 탭에서'));
+  const box=$('#homebox',mc);
+  box.addEventListener('click',()=>go('map'));
+  mc.appendChild(el('div','maplegend'));
+  const lg=$('.maplegend',mc);
+  DATA.forEach(t=>{
+    const b=el('button','ml',`<i style="background:var(--t-${t.id})"></i>${SHORT[t.id]}`);
+    b.addEventListener('click',ev=>{ ev.stopPropagation(); openMapTrail(t.id); });
+    lg.appendChild(b);
+  });
+  root.appendChild(mc);
+  renderHUD(homeHud,true);
+  ensureHomeMap(box);
+
+  /* next step */
+  const nx = nextCourse();
+  if(nx){
+    const nc=el('div','card');
+    nc.innerHTML=`<div class="card-h"><h2>이어서 걷기</h2><small>다음 한 걸음</small></div>`;
+    const row=el('div','');
+    row.style.cssText='display:flex;gap:11px;align-items:center';
+    row.innerHTML=`
+      <div style="flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:var(--t-${nx.t.id});display:flex;align-items:center;justify-content:center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-3.8 6-6.7 6-11a6 6 0 1 0-12 0c0 4.3 6 7.2 6 11z"/><circle cx="12" cy="10" r="2.1"/></svg>
+      </div>
+      <div style="flex:1 1 auto;min-width:0">
+        <div style="font-weight:800;font-size:16.5px;line-height:1.3">${nx.c[0]}</div>
+        <div style="font-size:13px;color:var(--ink2);margin-top:2px">${nx.c[5]} · ${fmtKm(nx.c[1])}km · ${nx.c[2]}</div>
+      </div>`;
+    nc.appendChild(row);
+    const b=el('button','btn primary','이 코스 열기');
+    b.style.marginTop='11px'; b.style.height='50px'; b.style.width='100%';
+    b.addEventListener('click',()=>{ COURSES.trail=nx.t.id; openSheet(nx.t,nx.i); });
+    nc.appendChild(b);
+    root.appendChild(nc);
+  }
+
+  /* trail progress */
+  const tc=el('div','card');
+  tc.innerHTML=`<div class="card-h"><h2>길별 진행률</h2><small>${DATA.length}곳</small></div>`;
+  DATA.forEach(t=>{
+    const s=trailStats(t);
+    const pct=s.total? Math.round(s.done/s.total*100):0;
+    const row=el('button','trow');
+    row.innerHTML=`
+      <span class="dot" style="background:var(--t-${t.id})"></span>
+      <span style="flex:1 1 auto;min-width:0">
+        <span class="tn">${t.name}<em>${s.total}코스</em></span>
+        <span class="td">${t.desc}</span>
+        <span class="bar"><i style="width:${pct}%;background:var(--t-${t.id})"></i></span>
+      </span>
+      <span class="pg">${s.done}/${s.total}</span>`;
+    row.addEventListener('click',()=>{ COURSES.trail=t.id; go('courses'); });
+    tc.appendChild(row);
+  });
+  root.appendChild(tc);
+
+  const h=el('div','hint','한 걸음 한 걸음, 그 길이 여권에 쌓입니다.');
+  root.appendChild(h);
+
+  /* 여권 관리: 백업·가져오기·초기화 */
+  const sc=el('div','card');
+  sc.style.marginTop='14px';
+  sc.innerHTML=`<div class="card-h"><h2>여권 관리</h2><small>이 기기에만 저장</small></div>
+    <p class="cnote">스탬프·일정·메모는 서버로 보내지 않고 이 기기에만 저장됩니다. 기기를 바꾸기 전에 백업을 내보내 두세요.</p>`;
+  const row1=el('div','brow');
+  const exp=el('button','btn primary','백업 내보내기');
+  exp.addEventListener('click',exportBackup);
+  const imp=el('button','btn','가져오기');
+  imp.addEventListener('click',importBackup);
+  row1.appendChild(exp); row1.appendChild(imp);
+  sc.appendChild(row1);
+  const saveImg=el('button','btn','📸 내 여권 이미지 저장');
+  saveImg.type='button'; saveImg.style.cssText='width:100%;height:48px;margin-top:9px;font-size:15px';
+  saveImg.addEventListener('click', openPassportImage);
+  sc.appendChild(saveImg);
+  const row2=el('div','brow small'); row2.style.marginTop='9px';
+  const rst=el('button','btn','전체 초기화');
+  rst.addEventListener('click',askReset);
+  const pv=el('a','plink');
+  pv.href='privacy.html';
+  pv.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg>개인정보처리방침';
+  row2.appendChild(rst); row2.appendChild(pv);
+  sc.appendChild(row2);
+  /* 비공식 앱·출처·현장 안전 안내 (스토어 심사·법적 고지) */
+  const legal=el('div','legalnote');
+  legal.setAttribute('role','note');
+  legal.innerHTML=`<b>안내</b>
+    <p>본 앱은 한국관광공사(두루누비) 및 각 걷기 길 운영단체의 공식 앱이 아닌 개인 기록용 비공식 앱입니다. 코스 기본 정보는 두루누비 등 공개 자료를 참고했습니다.</p>
+    <p>실제 탐방 가능 여부·통제 정보·기상 및 현장 안전은 출발 전 각 공식 안내를 반드시 확인해 주세요.</p>`;
+  sc.appendChild(legal);
+  root.appendChild(sc);
+}
+
+function nextCourse(){
+  const entries=progressEntries();
+  if(entries.length){
+    const e=entries.find(x=>x.kind==='explicit')||entries[0];
+    return {t:e.t,i:e.i,c:e.c};
+  }
+  let best=null;
+  DATA.forEach(t=>{
+    const s=trailStats(t);
+    if(s.done===s.total||s.total===0) return;
+    const score = s.done>0 ? 1000+s.done : (t.id==='h'?500:0);
+    if(!best||score>best.score) best={score,t};
+  });
+  if(!best) return null;
+  const t=best.t;
+  for(let i=0;i<t.courses.length;i++){ if(!isDone(t.id,i)) return {t,i,c:t.courses[i]}; }
+  return null;
+}
+
+/* ---------- MAP ---------- */
+const MAPS={home:null,full:null};
+
+/* 보기 모드: 내 진행 중심 / 전체 노선 (기기별 보기 설정) */
+let VMODE=null;
+function modeNow(){
+  if(!VMODE){
+    let v='';
+    try{ v=sessionStorage.getItem('vmode')||''; }catch(e){}
+    VMODE = (v==='mine'||v==='all') ? v : (totals().done?'mine':'all');
+  }
+  return VMODE;
+}
+function setMode(m){
+  VMODE = (m==='mine')?'mine':'all';
+  try{ sessionStorage.setItem('vmode',VMODE); }catch(e){}
+  updateMap();
+  document.querySelectorAll('.hudbar').forEach(h=>renderHUD(h, h.dataset.mini==='1'));
+  if(TAB==='map'){
+    renderMapInfo(MAPS.full?MAPS.full.active:'all');
+    if(MAPS.full && VMODE==='mine' && MAPS.full.active==='all') MAPS.full.fitMyProgress(true);
+    else if(MAPS.full && VMODE==='all' && MAPS.full.active==='all') MAPS.full.reset(true);
+  }
+  if(VMODE==='mine' && MAPS.home) MAPS.home.fitMyProgress(false);
+  else if(VMODE==='all' && MAPS.home) MAPS.home.reset(false);
+}
+
+/* 진행 배지 바: ✅ 완료 N코스 · 🥾 진행 중 칩(탭하면 그 구간으로) + 보기 모드 토글 */
+function renderHUD(host,mini){
+  if(!host) return;
+  host.dataset.mini = mini?'1':'0';
+  const tot=totals();
+  const entries=progressEntries();
+  host.innerHTML='';
+  const row=el('div','hudrow');
+  const bd=el('div','hbadge done');
+  bd.innerHTML=`✅ 완료 <b>${tot.done}</b>코스 <span style="opacity:.6">·</span> <b>${fmtKm(tot.km)}</b>km`;
+  row.appendChild(bd);
+  if(entries.length){
+    entries.slice(0,4).forEach(x=>{
+      const b=el('button','hbadge prog');
+      b.type='button';
+      b.title='지도에서 이 구간 보기';
+      b.innerHTML=`🥾 ${SHORT[x.t.id]||x.t.name} <b>${shortName(x.t,x.c)}</b>`;
+      b.addEventListener('click',ev=>{ ev.stopPropagation(); openMapCourse(x.t.id,x.i); });
+      row.appendChild(b);
+    });
+  }else if(tot.done){
+    row.appendChild(el('div','hbadge dim','🎉 모든 코스 완주'));
+  }else{
+    row.appendChild(el('div','hbadge dim','🥾 아직 시작 전'));
+  }
+  host.appendChild(row);
+
+  const row2=el('div','hudrow2');
+  const seg=el('div','vseg');
+  [['mine','내 진행 중심'],['all','전체 노선']].forEach(([v,label])=>{
+    const b=el('button','',label);
+    b.type='button';
+    b.setAttribute('aria-pressed', String(modeNow()===v));
+    b.addEventListener('click',ev=>{ ev.stopPropagation(); setMode(v); });
+    seg.appendChild(b);
+  });
+  row2.appendChild(seg);
+  const key=el('div','hkey');
+  key.innerHTML='<span><i class="done"></i>완료</span><span><i class="prog"></i>진행 중</span><span><i class="todo"></i>미완료</span>';
+  row2.appendChild(key);
+  host.appendChild(row2);
+}
+
+function mapOpts(mini){
+  return {
+    mini:mini,
+    isDone:isDone,
+    state:courseState,
+    mode:modeNow,
+    curPoint:curPoint,
+    shortName:t=>SHORT[t]||t,
+    chips:mini?null:$('#mchips'),
+    onCourse:(tid,i)=>openSheet(TRAIL[tid],i),
+    onCenter:(tid,i)=>openCenter(tid,i),
+    onActive:(tid)=>renderMapInfo(tid),
+    userPos:()=>userPoint(),
+  };
+}
+function ensureHomeMap(box){
+  if(!MAPS.home) MAPS.home=WMAP.create(box,mapOpts(true));
+  else if(MAPS.home.svg.parentNode!==box) box.appendChild(MAPS.home.svg);
+  MAPS.home.refresh();
+  if(modeNow()==='mine') MAPS.home.fitMyProgress(false);
+  else MAPS.home.reset(false);
+  return MAPS.home;
+}
+let MAPFIT=true;
+function renderMap(){
+  const host=$('#maphost');
+  if(!MAPS.full){
+    MAPS.full=WMAP.create(host,mapOpts(false));
+    MAPFIT=true;
+  } else if(MAPS.full.svg.parentNode!==host){
+    host.insertBefore(MAPS.full.svg,host.firstChild);
+  }
+  renderHUD($('#hudwrap'),false);
+  MAPS.full.refresh();
+  renderMapInfo(MAPS.full.active);
+  if(MAPFIT){
+    MAPFIT=false;
+    if(modeNow()==='mine' && MAPS.full.active==='all') MAPS.full.fitMyProgress(true);
+  }
+}
+function renderMapList(tid){
+  const box=$('#mplist'); if(!box) return;
+  box.innerHTML=''; box.scrollTop=0;
+  if(!tid||tid==='all'){
+    const h=el('div','mplhead');
+    h.innerHTML='<b>길별 노선</b><span>길을 누르면 확대됩니다</span>';
+    box.appendChild(h);
+    DATA.forEach(t=>{
+      const st=trailStats(t);
+      const pct=st.total?Math.round(st.done/st.total*100):0;
+      const b=el('button','mplrow');
+      b.type='button';
+      b.innerHTML=`<span class="dotc" style="background:var(--t-${t.id})"></span>
+        <span class="nm2"><b>${t.name}</b><small>${st.total}코스 · 공식 ${fmtKm(t.km)}km</small></span>
+        <span class="pg2">${st.done}/${st.total}</span>`;
+      b.addEventListener('click',()=>{ if(MAPS.full) MAPS.full.setActive(t.id,true); });
+      box.appendChild(b);
+    });
+    const h2=el('div','mplhead');
+    h2.innerHTML='<b style="font-size:14px;color:var(--ink2)">지도 쓰는 법</b>';
+    box.appendChild(h2);
+    const tip=el('div','empty');
+    tip.style.cssText='padding:8px 4px 20px;text-align:left;font-size:12.5px;line-height:1.7';
+    tip.innerHTML='· 인증센터 마커를 누르면 그 지점의 코스를 보여 줍니다.<br>· 코스 선을 누르면 구간·거리·시간과 스탬프 시트가 열립니다.<br>· 두 번 두드리면 확대, 끌면 이동합니다.<br>· 오른쪽 ⌖ 버튼을 누르면 내 위치를 지도에 표시합니다.';
+    box.appendChild(tip);
+    return;
+  }
+  const t=TRAIL[tid]; const st=trailStats(t);
+  const h=el('div','mplhead');
+  h.innerHTML=`<span>${t.desc}</span><span>완주 ${st.done}/${st.total}</span>`;
+  box.appendChild(h);
+  t.courses.forEach((c,i)=>{
+    const done=isDone(tid,i);
+    const pg=progressOf(tid,i);
+    const b=el('button','mplrow'+(done?' done':'')+(pg?' prog':''));
+    b.type='button';
+    b.innerHTML=`<span class="badge${pg?' pg':''}">${done?'✓':(pg?'▶':badgeOf(shortName(t,c)))}</span>
+      <span class="nm2"><b>${shortName(t,c)}${pg?` <span class="pbadge">${pg==='auto'?'다음 구간':'진행 중'}</span>`:''}</b>
+        <small>${fmtKm(c[1])}km · ${c[2]} · ${c[6]} → ${c[7]}</small></span>`;
+    b.addEventListener('click',()=>{
+      if(MAPS.full) MAPS.full.focusCourse(tid,i);
+      setTimeout(()=>openSheet(t,i),280);
+    });
+    box.appendChild(b);
+  });
+  const pad=el('div'); pad.style.height='10px'; box.appendChild(pad);
+}
+function renderMapInfo(tid){
+  renderMapList(tid);
+  const bar=$('#minfobar'); if(!bar) return;
+  if(!tid||tid==='all'){
+    const tot=totals();
+    const pg=progressEntries();
+    bar.innerHTML=`<span><b>전국 노선도</b> · ${DATA.length}개 길 · ${tot.total}개 코스<br>
+      <span style="color:var(--ink3)">✅ ${tot.done}코스 완료${pg.length?` · 🥾 진행 중 ${pg.length}구간`:''}${tot.done?'':' · 길 칩을 누르면 확대'}</span></span>
+      <span class="spacer"></span><button type="button" id="mgoAll">코스 목록</button>`;
+    const b=$('#mgoAll');
+    if(b) b.addEventListener('click',()=>go('courses'));
+    return;
+  }
+  const tr=TRAIL[tid]; const s=trailStats(tr);
+  const pct=s.total?Math.round(s.done/s.total*100):0;
+  bar.innerHTML=`<span><b style="color:var(--t-${tid})">${tr.name}</b> · ${s.total}코스 · ${fmtKm(tr.km)}km<br>
+    <span style="color:var(--ink3)">완주 ${s.done} / ${s.total} · ${pct}%</span></span>
+    <span class="spacer"></span><button type="button" id="mgoTrail">코스 보기</button>`;
+  const b2=$('#mgoTrail');
+  if(b2) b2.addEventListener('click',()=>{ COURSES.trail=tid; COURSES.q=''; COURSES.flt='all'; COURSES.shown=40; go('courses'); });
+}
+function openMapTrail(tid){
+  if(TAB!=='map') go('map');
+  if(MAPS.full){ MAPS.full.setActive(tid,true); renderMapInfo(tid); }
+}
+function openMapCourse(tid,ci){
+  if(TAB!=='map') go('map');
+  if(MAPS.full){ MAPS.full.setActive('all',false); MAPS.full.focusCourse(tid,ci); renderMapInfo('all'); }
+}
+function updateMap(){
+  if(MAPS.home) MAPS.home.refresh();
+  if(MAPS.full) MAPS.full.refresh();
+}
+
+/* ---------- COURSES VIEW ---------- */
+const COURSES = {trail:'h', q:'', flt:'all', shown:40};
+const FLTS = [['all','전체'],['easy','쉬움·초보'],['short','2시간 이내'],['undone','미완주'],['done','완주']];
+function renderCourses(){
+  const root=$('#view-courses');
+  root.innerHTML='';
+
+  /* 1) 내 주변 가까운 코스 — 크고 명확한 버튼 */
+  const nearBtn=el('button','nearbtn'); nearBtn.type='button'; nearBtn.id='nearbtn';
+  nearBtn.addEventListener('click',findNearbyCourses);
+  root.appendChild(nearBtn);
+  const nearHost=el('div'); nearHost.id='nearsec';
+  root.appendChild(nearHost);
+  renderNearby();
+
+  /* 2) 쉬운 코스 검색 + 원터치 조건 필터 */
+  const fc=el('div','card');
+  fc.style.cssText='padding:12px 14px;margin-top:12px';
+  fc.innerHTML=`
+    <div class="searchrow">
+      <input type="search" id="q" placeholder="코스명·지역·길 이름 검색" aria-label="코스 검색"
+        enterkeyhint="search" autocomplete="off" value="${escHtml(COURSES.q)}">
+      <button class="searchclear" id="qclear" type="button">지우기</button>
+    </div>
+    <div class="fchips" role="group" aria-label="조건 필터">
+      ${FLTS.map(([v,l])=>`<button type="button" class="fchip" data-flt="${v}" aria-pressed="${COURSES.flt===v}">${l}</button>`).join('')}
+    </div>
+    <div style="font-size:12.5px;color:var(--ink3);margin-top:8px">🔍 코스 이름, 지역(시·군), 길 이름으로 바로 찾을 수 있어요.</div>`;
+  root.appendChild(fc);
+  const q=$('#q',fc);
+  const onQ=()=>{ COURSES.q=q.value.trim(); COURSES.shown=40; if(NEAR.status==='ok'){ NEAR.status='idle'; renderNearby(); } renderCourseHeader(); renderList(); };
+  q.addEventListener('input',onQ);
+  q.addEventListener('search',onQ);
+  $('#qclear',fc).addEventListener('click',()=>{ COURSES.q=''; COURSES.shown=40; renderCourses(); });
+  fc.querySelectorAll('.fchip').forEach(b=>b.addEventListener('click',()=>{
+    const v=b.dataset.flt;
+    COURSES.flt = (COURSES.flt===v && v!=='all') ? 'all' : v;
+    COURSES.shown=40;
+    fc.querySelectorAll('.fchip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.flt===COURSES.flt)));
+    renderList();
+  }));
+
+  /* 3) 길 선택 칩 (모든 길 + 8대 길) */
+  const chips=el('div','chips');
+  chips.style.marginTop='12px';
+  const allChip=el('button','chip','🗺️ 모든 길');
+  allChip.setAttribute('aria-pressed', String(COURSES.trail==='all'));
+  allChip.addEventListener('click',()=>{ COURSES.trail='all'; COURSES.shown=40; renderCourses(); });
+  chips.appendChild(allChip);
+  DATA.forEach(x=>{
+    const b=el('button','chip',`<i style="background:var(--t-${x.id})"></i>${SHORT[x.id]}`);
+    b.setAttribute('aria-pressed', String(x.id===COURSES.trail));
+    b.addEventListener('click',()=>{ COURSES.trail=x.id; COURSES.shown=40; renderCourses(); });
+    chips.appendChild(b);
+  });
+  root.appendChild(chips);
+
+  /* 4) 지금 고른 길(또는 검색 결과) 머리말 */
+  const headHost=el('div'); headHost.id='chead';
+  root.appendChild(headHost);
+  renderCourseHeader();
+
+  const cnt=el('div','count',''); cnt.id='ccount';
+  root.appendChild(cnt);
+  const list=el('div','');
+  list.id='clist';
+  root.appendChild(list);
+  renderList();
+}
+
+function renderCourseHeader(){
+  const host=$('#chead'); if(!host) return;
+  host.innerHTML='';
+  if(COURSES.trail==='all' || COURSES.q){
+    const tot=totals();
+    const c=el('div','card'); c.style.cssText='padding:12px 14px';
+    c.innerHTML=`
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+        <h2 style="font-size:20px">${COURSES.q?`‘${escHtml(COURSES.q)}’ 검색 결과`:'모든 길'}</h2>
+        <span style="font-size:13px;color:var(--ink3);font-weight:700">${DATA.length}개 길 · ${tot.total}개 코스</span>
+      </div>
+      <div style="font-size:13.5px;color:var(--ink2);margin-top:3px">8대 길의 모든 코스에서 찾습니다.</div>
+      <div class="bar" style="margin-top:9px"><i style="width:${tot.total?tot.done/tot.total*100:0}%;background:var(--seal)"></i></div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3);margin-top:5px">
+        <span>완주 ${tot.done} · ${fmtKm(tot.km)}km</span><span>${tot.total?Math.round(tot.done/tot.total*100):0}%</span>
+      </div>`;
+    host.appendChild(c); return;
+  }
+  const t=TRAIL[COURSES.trail]; if(!t) return;
+  const head=el('div','card');
+  head.style.cssText='padding:12px 14px';
+  const st=trailStats(t);
+  head.innerHTML=`
+    <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+      <h2 style="font-size:20px">${t.name}</h2>
+      <span style="font-size:13px;color:var(--ink3);font-weight:700">${t.courses.length}개 코스 · 공식 ${fmtKm(t.km)}km</span>
+    </div>
+    <div style="font-size:13.5px;color:var(--ink2);margin-top:3px">${t.desc}</div>
+    <div class="bar" style="margin-top:9px"><i style="width:${st.total?st.done/st.total*100:0}%;background:var(--t-${t.id})"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink3);margin-top:5px">
+      <span>완주 ${st.done} · ${fmtKm(st.km)}km</span><span>${st.total?Math.round(st.done/st.total*100):0}%</span>
+    </div>`;
+  host.appendChild(head);
+}
+
+function matching(){
+  const q=COURSES.q.trim().toLowerCase();
+  const allMode = COURSES.trail==='all' || q.length>0;
+  const trails = allMode ? DATA : [TRAIL[COURSES.trail]].filter(Boolean);
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const out=[];
+  trails.forEach(t=>{
+    t.courses.forEach((c,i)=>{
+      const done=isDone(t.id,i);
+      if(COURSES.flt==='undone' && done) return;
+      if(COURSES.flt==='done' && !done) return;
+      if(COURSES.flt==='easy' && !(c[4]==='쉬움' || (!c[4] && c[3]<=300))) return;
+      if(COURSES.flt==='short' && !(c[3]<=120)) return;
+      if(tokens.length){
+        const hay=(c[0]+' '+c[5]+' '+c[6]+' '+c[7]+' '+t.name+' '+t.short+' '+SHORT[t.id]).toLowerCase();
+        for(let k=0;k<tokens.length;k++){ if(hay.indexOf(tokens[k])<0) return; }
+      }
+      out.push({t,i});
+    });
+  });
+  return out;
+}
+
+function renderList(){
+  const list=$('#clist'); if(!list) return;
+  const res=matching();
+  const allMode = COURSES.trail==='all' || COURSES.q.trim().length>0;
+  const cnt=$('#ccount');
+  if(cnt){
+    if(allMode){ cnt.textContent = `${res.length}개 찾음`; }
+    else {
+      const t=TRAIL[COURSES.trail]; const s=trailStats(t);
+      cnt.textContent = `${s.done} / ${s.total} 완주` + (res.length!==s.total? ` · ${res.length}개 찾음`:'');
+    }
+  }
+  list.innerHTML='';
+  res.slice(0,COURSES.shown).forEach(({t,i})=>list.appendChild(courseCard(t,i,allMode)));
+  if(res.length>COURSES.shown){
+    const b=el('button','morebtn',`${res.length-COURSES.shown}개 코스 더 보기`);
+    b.addEventListener('click',()=>{ COURSES.shown+=40; renderList(); });
+    list.appendChild(b);
+  }
+  if(!res.length){
+    const box=el('div','empty');
+    box.innerHTML='조건에 맞는 코스가 없습니다.<br>조건을 바꿔 다시 찾아보세요.';
+    const acts=el('div','emptyacts');
+    const b1=el('button','btn primary','조건을 지우고 전체 보기'); b1.type='button';
+    b1.addEventListener('click',()=>{
+      COURSES.q=''; COURSES.flt='all'; COURSES.shown=40;
+      renderCourses();
+      const qq=$('#q'); if(qq) qq.blur();
+    });
+    acts.appendChild(b1);
+    if(COURSES.trail!=='all' && !COURSES.q.trim()){
+      const b2=el('button','btn','모든 길에서 찾기'); b2.type='button';
+      b2.addEventListener('click',()=>{ COURSES.trail='all'; COURSES.shown=40; renderCourses(); });
+      acts.appendChild(b2);
+    }
+    box.appendChild(acts);
+    list.appendChild(box);
+  }
+}
+
+function courseCard(t,i,showTrail){
+  const c=t.courses[i];
+  const done=isDone(t.id,i);
+  const planned=!!planOf(t.id,i);
+  const pg=done?null:progressOf(t.id,i);
+  const card=el('div','cc'+(done?' done':''));
+  card.innerHTML=`
+    <div class="idx">${done?'✓':badgeOf(shortName(t,c))}</div>
+    <div class="body">
+      <div class="nm">${shortName(t,c)}</div>
+      <div class="meta">
+        ${showTrail?`<span style="color:var(--t-${t.id});font-weight:800">${t.name}</span><span>·</span>`:''}
+        <span>${c[5]}</span>
+        <b>${fmtKm(c[1])}km</b>
+        <span>·</span>
+        <span>${c[2]}</span>
+        ${c[4]?`<span class="lv ${c[4]}">${c[4]}</span>`:''}
+        ${pg?`<span class="pbadge">${pg==='auto'?'🥾 다음 구간':(pg==='plan'?'🥾 일정 예정':'🥾 진행 중')}</span>`:''}
+        ${done?`<span style="color:var(--seal);font-weight:800">${fmtDate(stampDate(t.id,i))} 완주</span>`:''}
+      </div>
+      <div class="seg">
+        <span>${c[6]} → ${c[7]}</span>
+      </div>
+      <div class="acts">
+        <button class="btn primary">${done?'날짜 바꾸기':'스탬프 찍기'}</button>
+        <button class="btn ghost${planned?' on':''}">${planned?'일정에 담김':'일정에 담기'}</button>
+      </div>
+    </div>`;
+  card.querySelector('.idx').addEventListener('click',()=>openSheet(t,i));
+  card.querySelector('.nm').addEventListener('click',()=>openSheet(t,i));
+  card.querySelector('.btn.primary').addEventListener('click',e=>{
+    e.stopPropagation();
+    if(done){ openSheet(t,i); return; }
+    stampThud();
+    setStamp(t.id,i,todayISO());
+    setTimeout(()=>{ renderList(); renderCourseHeader(); updateMap(); renderHeader(); if(TAB==='home')renderHome(); },160);
+    toast(`${shortName(t,c)} 스탬프를 찍었습니다`);
+  });
+  card.querySelector('.btn.ghost').addEventListener('click',e=>{
+    e.stopPropagation();
+    if(planned){ dropPlan(t.id,i); toast('일정에서 뺐습니다'); }
+    else { setPlan(t.id,i,1); toast('1일차 일정에 담았습니다'); }
+    renderList();
+  });
+  return card;
+}
+
+/* ---------- THUD ---------- */
+function stampThud(){
+  const n=$('#thud');
+  n.classList.remove('on');
+  void n.offsetWidth;
+  n.classList.add('on');
+  setTimeout(()=>n.classList.remove('on'),700);
+}
+
+/* ---------- 길찾기 (카카오맵 · 네이버지도) ---------- */
+function dirLinks(label,lat,lon){
+  const nm=String(label||'인증센터').replace(/,/g,' ').trim();
+  let kakao;
+  if(USER_POS && lat!=null && lon!=null){
+    kakao='https://map.kakao.com/link/from/'+encodeURIComponent('내 위치')+','+USER_POS.lat.toFixed(6)+','+USER_POS.lon.toFixed(6)+
+          '/to/'+encodeURIComponent(nm)+','+Number(lat).toFixed(6)+','+Number(lon).toFixed(6);
+  }else if(lat!=null && lon!=null){
+    kakao='https://map.kakao.com/link/to/'+encodeURIComponent(nm)+','+Number(lat).toFixed(6)+','+Number(lon).toFixed(6);
+  }else{
+    kakao='https://map.kakao.com/?q='+encodeURIComponent(nm);
+  }
+  const naver='https://map.naver.com/v5/search/'+encodeURIComponent(nm);
+  return {kakao, naver};
+}
+function dirBoxHtml(o){
+  const dl=dirLinks(o.label||o.place, o.lat, o.lon);
+  return `<div class="dirbox">
+    <div class="dt">${o.title||'🚶 길찾기'}</div>
+    <div class="dp">${o.place}</div>
+    ${o.sub?`<div style="font-size:12.5px;color:var(--ink3);margin-top:2px">${o.sub}</div>`:''}
+    <div class="dirbtns">
+      <a class="btn kakao dir" href="${dl.kakao}" target="_blank" rel="noopener">카카오맵</a>
+      <a class="btn naver dir" href="${dl.naver}" target="_blank" rel="noopener">네이버지도</a>
+    </div>
+    <div class="dircap">누르면 카카오맵 · 네이버지도 앱이나 웹 지도가 열립니다.</div>
+  </div>`;
+}
+/* 앱(Capacitor)에서는 바깥 지도 앱으로 열리도록, 브라우저에서는 새 창으로 열린다 */
+function wireExternal(root){
+  root.querySelectorAll('a[target="_blank"]').forEach(a=>{
+    a.addEventListener('click',ev=>{
+      if(isNativeApp()){
+        ev.preventDefault();
+        try{ window.location.href=a.href; }catch(e){}
+      }
+    });
+  });
+}
+
+/* ---------- SHEET ---------- */
+let sheetCtx=null;
+function openSheet(t,i){
+  sheetCtx={t,i};
+  const c=t.courses[i];
+  const done=isDone(t.id,i);
+  const planned=planOf(t.id,i);
+  const pinfo=progressToggleInfo(t,i);
+  const pr=(WALK.pairs[t.id]||[])[i];
+  const ll=pr ? nodeLatLon(t.id,pr[0]) : null;
+  const dirHtml=dirBoxHtml({title:'🚶 출발지 인증센터로 길찾기', place:c[6], sub:shortName(t,c)+' 시점', label:c[6], lat:ll?ll[0]:null, lon:ll?ll[1]:null});
+  const sh=$('#sheet');
+  sh.innerHTML=`
+    <div class="grip"></div>
+    <h3>${c[0]}</h3>
+    <div class="sub">${t.name} · ${c[5]}</div>
+    <div class="kv">
+      <div><b>${fmtKm(c[1])}<span style="font-size:12px">km</span></b><span>거리</span></div>
+      <div><b style="font-size:15px;padding-top:2px">${c[2]}</b><span>예상 소요</span></div>
+      <div><b style="font-size:16px;padding-top:1px">${c[4]||'—'}</b><span>난이도</span></div>
+    </div>
+    <div class="ctrrow">
+      <div class="ctr"><span>시점 인증센터</span><b>${c[6]}</b></div>
+      <div class="ctrarrow"><svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h6M6.5 3.2L9.4 6 6.5 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ctr"><span>종점 인증센터</span><b>${c[7]}</b></div>
+    </div>
+    ${dirHtml}
+    <button class="btn mapbtn" id="showOnMap">지도에서 이 코스 보기</button>
+    ${c[8]?`<div class="note">${c[8]}</div>`:''}
+    <div class="daterow">
+      <label for="dt">완주 날짜</label>
+      <input type="date" id="dt" value="${done?stampDate(t.id,i):todayISO()}">
+    </div>
+    <div class="sheetbtns">
+      <button class="btn primary" id="doStamp">${done?'날짜 저장':'스탬프 찍기'}</button>
+      <button class="btn ghost${planned?' on':''}" id="doPlan">${planned?'일정에서 빼기':'일정에 담기'}</button>
+      ${done?'':`<button class="btn gold wide${pinfo.on?' on':''}" id="doProg">🥾 ${pinfo.label}</button>`}
+      ${done?`<button class="btn wide" id="doClear">스탬프 지우기</button>`:''}
+    </div>`;
+  const som=$('#showOnMap');
+  if(som) som.addEventListener('click',()=>{ closeSheet(); openMapCourse(t.id,i); });
+  wireExternal(sh);
+  $('#doStamp').addEventListener('click',()=>{
+    const v=$('#dt').value||todayISO();
+    const was=done;
+    stampThud();
+    setStamp(t.id,i,v);
+    toast(was?'완주 날짜를 바꿨습니다':shortName(t,c)+' 스탬프를 찍었습니다');
+    closeSheet(); refreshAll();
+  });
+  $('#doPlan').addEventListener('click',()=>{
+    if(planned){ dropPlan(t.id,i); toast('일정에서 뺐습니다'); }
+    else { setPlan(t.id,i,1); toast('1일차 일정에 담았습니다'); }
+    closeSheet(); refreshAll();
+  });
+  const pgBtn=$('#doProg');
+  if(pgBtn){
+    pgBtn.addEventListener('click',()=>{
+      const info=progressToggleInfo(t,i);
+      if(info.act==='clear'){ setProgressFlag(t.id,i,false); toast('진행 중 표시를 해제했습니다'); }
+      else { setProgressFlag(t.id,i,true); toast('진행 중으로 표시했습니다'); }
+      closeSheet(); refreshAll();
+    });
+  }
+  const cl=$('#doClear');
+  if(cl){
+    let armed=false;
+    cl.addEventListener('click',()=>{
+      if(!armed){ armed=true; cl.textContent='정말 지울까요? 한 번 더 누르세요'; cl.style.color='var(--seal)'; cl.style.borderColor='var(--seal)';
+        setTimeout(()=>{ if(!armed)return; armed=false; cl.textContent='스탬프 지우기'; cl.style.color=''; cl.style.borderColor=''; },3500);
+        return; }
+      clearStamp(t.id,i); toast('스탬프를 지웠습니다'); closeSheet(); refreshAll();
+    });
+  }
+  $('#scrim').classList.add('on');
+  sh.classList.add('on');
+}
+function closeSheet(){
+  $('#scrim').classList.remove('on');
+  $('#sheet').classList.remove('on');
+  sheetCtx=null;
+}
+$('#scrim').addEventListener('click',closeSheet);
+
+/* ---------- 인증센터 시트 ---------- */
+function openCenter(tid,i){
+  const t=TRAIL[tid];
+  const nodes=WALK.nodes[tid]||[];
+  const node=nodes[i];
+  if(!t||!node) return;
+  const pairs=WALK.pairs[tid]||[];
+  const outs=[],ins=[];
+  pairs.forEach((p,ci)=>{ if(p[0]===i) outs.push(ci); if(p[1]===i) ins.push(ci); });
+  const row=(kind,ci)=>{
+    const c=t.courses[ci];
+    if(!c) return '';
+    const done=isDone(tid,ci);
+    return `<button type="button" class="ctrow" data-ci="${ci}">
+      <span class="tag">${kind}</span>
+      <span class="nm2">${shortName(t,c)}${done?' <span style="color:var(--seal)">✓</span>':''}
+        <small>${fmtKm(c[1])}km · ${c[2]} · ${kind==='출발'?c[7]:c[6]}</small></span>
+      <span class="go">›</span></button>`;
+  };
+  const rows=outs.map(ci=>row('출발',ci)).join('')+ins.map(ci=>row('도착',ci)).join('');
+  const nll=nodeLatLon(tid,i);
+  const dirHtml=dirBoxHtml({title:'🚶 이 인증센터로 길찾기', place:node[2], sub:node[3]+' 인증센터', label:node[2], lat:nll?nll[0]:null, lon:nll?nll[1]:null});
+  const sh=$('#sheet');
+  sh.innerHTML=`
+    <div class="grip"></div>
+    <h3>인증센터</h3>
+    <div class="sub">${t.name} · ${node[3]}</div>
+    <div class="ctrrow"><div class="ctr" style="flex:1 1 100%">
+      <span>인증센터 위치</span><b>${node[2]}</b></div></div>
+    ${dirHtml}
+    ${rows?`<div class="ctrlist">${rows}</div>`:'<div class="note">이 인증센터에 붙은 코스가 없습니다.</div>'}
+    <button class="btn mapbtn" id="centerMap">지도에서 이 지점 보기</button>`;
+  wireExternal(sh);
+  sh.querySelectorAll('.ctrow').forEach(b=>{
+    b.addEventListener('click',()=>{ const ci=+b.dataset.ci; closeSheet(); setTimeout(()=>openSheet(t,ci),60); });
+  });
+  const cm=$('#centerMap');
+  if(cm) cm.addEventListener('click',()=>{ closeSheet(); if(MAPS.full){ MAPS.full.setActive(tid,false); MAPS.full.focusCenter(tid,i); } });
+  $('#scrim').classList.add('on');
+  sh.classList.add('on');
+}
+
+/* ---------- PLAN ---------- */
+function planItems(){
+  const out=[];
+  DATA.forEach(t=>{
+    t.courses.forEach((c,i)=>{
+      const p=planOf(t.id,i);
+      if(p) out.push({t,i,c,day:Number(p.day)||1});
+    });
+  });
+  out.sort((a,b)=> a.day-b.day || a.t.id.localeCompare(b.t.id) || a.i-b.i);
+  return out;
+}
+function renderPlan(){
+  const root=$('#view-plan'); root.innerHTML='';
+  const items=planItems();
+  const km=items.reduce((s,x)=>s+x.c[1],0);
+  const mins=items.reduce((s,x)=>s+x.c[3],0);
+
+  const head=el('div','card');
+  head.innerHTML=`<div class="card-h"><h2>이번 여행 계획</h2><small>${items.length}개 코스</small></div>
+    <div class="sum">
+      <div><b>${fmtKm(km)}</b><span>총 거리 km</span></div>
+      <div><b style="font-size:15px;padding-top:4px">${items.length?fmtH(mins):'—'}</b><span>총 예상 시간</span></div>
+      <div><b>${new Set(items.map(x=>x.day)).size||0}</b><span>일차</span></div>
+    </div>`;
+  root.appendChild(head);
+
+  if(!items.length){
+    const e=el('div','card');
+    e.innerHTML=`<div class="empty">아직 담은 코스가 없습니다.<br><b>코스</b> 화면에서 마음에 드는 길을<br><b>일정에 담기</b>로 골라 보세요.</div>`;
+    const b=el('button','btn primary','코스 둘러보기'); b.style.height='52px';
+    b.addEventListener('click',()=>go('courses'));
+    e.appendChild(b);
+    root.appendChild(e);
+    return;
+  }
+
+  const days=[...new Set(items.map(x=>x.day))].sort((a,b)=>a-b);
+  days.forEach(d=>{
+    const list=items.filter(x=>x.day===d);
+    const dkm=list.reduce((s,x)=>s+x.c[1],0);
+    const note=S.notes[String(d)]||{};
+    const box=el('div','day');
+    const h=el('div','day-h');
+    h.innerHTML=`<h3>${d}일차</h3>
+      <input type="date" value="${note.date||''}" aria-label="${d}일차 날짜">
+      <span class="km">${list.length}코스 · ${fmtKm(dkm)}km</span>`;
+    const di=h.querySelector('input');
+    di.addEventListener('change',()=>{ setNote(d,{date:di.value}); toast('예정일을 저장했습니다'); });
+    box.appendChild(h);
+
+    list.forEach(x=>{
+      const row=el('div','pi');
+      const done=isDone(x.t.id,x.i);
+      row.innerHTML=`
+        <input type="checkbox" ${done?'checked':''} aria-label="${shortName(x.t,x.c)} 완주 체크">
+        <div class="t">
+          <b>${shortName(x.t,x.c)}</b>
+          <small>${x.t.name} · ${fmtKm(x.c[1])}km · ${x.c[2]}</small>
+        </div>
+        <select aria-label="일차 옮기기">
+          ${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===x.day?'selected':''}>${n}일차</option>`).join('')}
+        </select>
+        <button class="x" aria-label="일정에서 빼기">×</button>`;
+      row.querySelector('input[type=checkbox]').addEventListener('change',e=>{
+        if(e.target.checked){
+          stampThud();
+          setStamp(x.t.id,x.i,(S.notes[String(x.day)]||{}).date||todayISO());
+          toast(shortName(x.t,x.c)+' 스탬프를 찍었습니다');
+        } else { clearStamp(x.t.id,x.i); toast('스탬프를 지웠습니다'); }
+        renderPlan();
+      });
+      row.querySelector('select').addEventListener('change',e=>{ setPlan(x.t.id,x.i,Number(e.target.value)); renderPlan(); });
+      row.querySelector('.x').addEventListener('click',()=>{ dropPlan(x.t.id,x.i); toast('일정에서 뺐습니다'); renderPlan(); });
+      box.appendChild(row);
+    });
+
+    const ta=el('textarea','daynote');
+    ta.placeholder=`${d}일차 메모 (숙소·식당·교통 등)`;
+    ta.value=note.memo||'';
+    let tm;
+    ta.addEventListener('input',()=>{ clearTimeout(tm); tm=setTimeout(()=>setNote(d,{memo:ta.value}),400); });
+    box.appendChild(ta);
+    root.appendChild(box);
+  });
+
+  const hint=el('div','hint','무리하지 마세요. 하루 15km 안팎이 좋습니다.');
+  root.appendChild(hint);
+}
+
+/* ---------- STAMP BOOK ---------- */
+function renderBook(){
+  const root=$('#view-book'); root.innerHTML='';
+  const tot=totals();
+  const head=el('div','card');
+  head.innerHTML=`<div class="card-h"><h2>내 스탬프북</h2><small>${tot.done} / ${tot.total}</small></div>
+    <div class="sum">
+      <div><b>${tot.done}</b><span>모은 스탬프</span></div>
+      <div><b>${Math.round(tot.km).toLocaleString('ko-KR')}</b><span>걸은 km</span></div>
+      <div><b>${(tot.done/tot.total*100).toFixed(1)}%</b><span>전체 진행</span></div>
+    </div>`;
+  root.appendChild(head);
+
+  /* 완주 뱃지 */
+  const bs=badgeState();
+  const gotN=bs.filter(b=>b.got).length;
+  const bc=el('div','card');
+  bc.innerHTML=`<div class="badgehead"><h2>🏆 여권 뱃지</h2><small>${gotN} / ${bs.length} 획득</small></div>
+    <div class="badgegrid">${bs.map(b=>`<div class="bg${b.got?' got':''}" title="${escHtml(b.desc)}">
+      <span class="bi">${b.icon}</span>
+      <span><b>${b.name}${b.got?'<span class="bgot">획득</span>':''}</b><small>${b.got?b.desc:b.desc+' · '+b.cur}</small></span>
+    </div>`).join('')}</div>`;
+  root.appendChild(bc);
+
+  /* 내 여권 이미지 저장 */
+  const saveBtn=el('button','btn primary savebtn','📸 내 여권 이미지 저장'); saveBtn.type='button';
+  saveBtn.addEventListener('click',openPassportImage);
+  root.appendChild(saveBtn);
+
+  DATA.forEach(t=>{
+    const s=trailStats(t);
+    const h=el('div','bookhead');
+    h.innerHTML=`<span style="width:10px;height:10px;border-radius:50%;background:var(--t-${t.id});display:inline-block"></span>
+      <h2>${t.name}</h2><span class="cnt">${s.done} / ${s.total}</span>`;
+    root.appendChild(h);
+    const grid=el('div','grid');
+    t.courses.forEach((c,i)=>{
+      const done=isDone(t.id,i);
+      const cell=el('button','cell'+(done?' done':''));
+      if(done) cell.style.setProperty('--r', ((i*37)%13-6)+'deg');
+      cell.innerHTML=`<span>${badgeOf(shortName(t,c))}</span>`;
+      cell.title=c[0];
+      cell.addEventListener('click',()=>openSheet(t,i));
+      grid.appendChild(cell);
+    });
+    root.appendChild(grid);
+  });
+  const h=el('div','hint','빈 칸을 눌러 날짜를 적고 스탬프를 찍으세요.');
+  root.appendChild(h);
+}
+
+/* ---------- 여권 뱃지 ---------- */
+function trailCompleteCount(){
+  let n=0;
+  DATA.forEach(t=>{ const s=trailStats(t); if(s.total && s.done===s.total) n++; });
+  return n;
+}
+const BADGES=[
+  {id:'first', icon:'🎉', name:'첫 완주',   desc:'첫 번째 코스 완주',      ok:a=>a.done>=1,       cur:a=>Math.min(a.done,1)+' / 1코스'},
+  {id:'km50',  icon:'👣', name:'50km',     desc:'누적 50km 걷기',        ok:a=>a.km>=50,        cur:a=>Math.round(a.km)+' / 50km'},
+  {id:'km100', icon:'🚶', name:'100km',    desc:'누적 100km 걷기',       ok:a=>a.km>=100,       cur:a=>Math.round(a.km)+' / 100km'},
+  {id:'km300', icon:'🥾', name:'300km',    desc:'누적 300km 걷기',       ok:a=>a.km>=300,       cur:a=>Math.round(a.km)+' / 300km'},
+  {id:'km500', icon:'🏔️', name:'500km',    desc:'누적 500km 걷기',       ok:a=>a.km>=500,       cur:a=>Math.round(a.km)+' / 500km'},
+  {id:'trail1',icon:'🏅', name:'길 하나 완주', desc:'한 길의 모든 코스 완주',  ok:a=>a.trailsDone>=1, cur:a=>a.trailsDone+' / 1개 길'},
+  {id:'trail3',icon:'🏆', name:'길 3곳 완주', desc:'세 길을 모두 완주',    ok:a=>a.trailsDone>=3, cur:a=>a.trailsDone+' / 3개 길'},
+];
+function badgeState(){
+  const tot=totals();
+  const a={done:tot.done, km:tot.km, trailsDone:trailCompleteCount(), total:tot.total};
+  return BADGES.map(b=>({...b, got:b.ok(a), cur:b.cur(a)}));
+}
+
+/* ---------- 내 여권 이미지 저장 (Canvas → PNG · 기기 안에서만 그림) ---------- */
+function roundRect(g,x,y,w,h,r){
+  g.beginPath();
+  g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath();
+}
+function drawPassportImage(){
+  const W=1080, H=1350;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const g=cv.getContext('2d');
+  const tot=totals();
+  const complete=trailCompleteCount();
+  const bs=badgeState(); const got=bs.filter(b=>b.got);
+  const F=(sz)=>`400 ${sz}px Jua, Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif`;
+  const SF=(sz,w)=>`${w||600} ${sz}px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif`;
+  /* 배경 */
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#2c4055'); bg.addColorStop(.55,'#1d2c3c'); bg.addColorStop(1,'#16222e');
+  g.fillStyle=bg; g.fillRect(0,0,W,H);
+  /* 보안 무늬 */
+  g.save(); g.globalAlpha=.06; g.strokeStyle='#e2c88c'; g.lineWidth=2;
+  for(let k=-H;k<W+H;k+=28){
+    g.beginPath(); g.moveTo(k,0); g.lineTo(k+H,H); g.stroke();
+    g.beginPath(); g.moveTo(k,H); g.lineTo(k+H,0); g.stroke();
+  }
+  g.restore();
+  /* 금색 테두리 */
+  g.strokeStyle='rgba(220,190,120,.78)'; g.lineWidth=5; roundRect(g,44,44,W-88,H-88,36); g.stroke();
+  g.strokeStyle='rgba(220,190,120,.32)'; g.lineWidth=2; roundRect(g,62,62,W-124,H-124,26); g.stroke();
+  /* 엠블럼 */
+  const ecx=120, ecy=140;
+  g.strokeStyle='#cbb27d'; g.lineWidth=4; g.beginPath(); g.arc(ecx,ecy,42,0,Math.PI*2); g.stroke();
+  const dot=(x,y,r,c,al)=>{ g.save(); g.globalAlpha=al==null?1:al; g.fillStyle=c; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill(); g.restore(); };
+  dot(ecx,ecy-22,13,'#b0362c'); dot(ecx,ecy+22,13,'#2b7fbd');
+  dot(ecx-16,ecy,13,'#b0362c',.55); dot(ecx+16,ecy,13,'#2b7fbd',.55);
+  /* 제목 */
+  g.textAlign='left'; g.textBaseline='alphabetic';
+  g.fillStyle='#cbb27d'; g.font='700 26px "JetBrains Mono", monospace'; g.fillText('REPUBLIC OF KOREA',192,116);
+  g.fillStyle='#f4e9d2'; g.font=F(84); g.fillText('대한민국 걷기 여권',190,198);
+  g.fillStyle='#ded0b2'; g.font=F(34); g.fillText(`걷기길 ${DATA.length}곳 · ${tot.total}개 코스`,68,270);
+  g.strokeStyle='rgba(203,178,125,.5)'; g.lineWidth=2; g.setLineDash([10,10]);
+  g.beginPath(); g.moveTo(68,302); g.lineTo(W-68,302); g.stroke(); g.setLineDash([]);
+  /* 주요 기록 3칸 */
+  const stats=[['완주한 코스', tot.done+'개'],['걸은 거리', Math.round(tot.km).toLocaleString('ko-KR')+'km'],['완주한 길', complete+'곳']];
+  const sw=(W-136-32)/3;
+  stats.forEach((st,i)=>{
+    const x=68+i*(sw+16), y=328, sh=136;
+    g.fillStyle='rgba(251,246,234,.08)'; roundRect(g,x,y,sw,sh,22); g.fill();
+    g.strokeStyle='rgba(220,190,120,.35)'; g.lineWidth=2; roundRect(g,x,y,sw,sh,22); g.stroke();
+    g.textAlign='center';
+    g.fillStyle='#f4e9d2'; g.font=F(50); g.fillText(st[1], x+sw/2, y+76);
+    g.fillStyle='#cbbf9f'; g.font=SF(24,600); g.fillText(st[0], x+sw/2, y+114);
+  });
+  g.textAlign='left';
+  /* 모은 스탬프 (최대 18개) */
+  const doneList=[];
+  DATA.forEach(t=>t.courses.forEach((c,i)=>{ if(isDone(t.id,i)) doneList.push({t,c,i,date:stampDate(t.id,i)||''}); }));
+  doneList.sort((a,b)=> String(b.date).localeCompare(String(a.date)));
+  const gy=524;
+  g.fillStyle='#cbb27d'; g.font=F(34); g.fillText(`모은 스탬프  ${tot.done} / ${tot.total}`, 68, gy);
+  const cols=6, cell=150, gy0=gy+26, gx0=68+((W-136)-cols*cell)/2, size=114;
+  if(!doneList.length){
+    g.fillStyle='#b9ad93'; g.font=F(30);
+    g.fillText('아직 찍은 스탬프가 없어요. 첫 스탬프를 찍어 보세요!', 68, gy0+70);
+  } else {
+    const show=doneList.slice(0,18);
+    show.forEach((d,k)=>{
+      const cx=gx0+(k%cols)*cell+cell/2, cy=gy0+Math.floor(k/cols)*cell+cell/2;
+      g.save(); g.translate(cx,cy); g.rotate(((k*37)%13-6)*Math.PI/180);
+      g.fillStyle='#b0362c'; roundRect(g,-size/2,-size/2,size,size,18); g.fill();
+      g.strokeStyle='rgba(255,240,230,.55)'; g.lineWidth=3; roundRect(g,-size/2+7,-size/2+7,size-14,size-14,12); g.stroke();
+      g.fillStyle='#fff3ec'; g.textAlign='center'; g.textBaseline='middle';
+      const label=badgeOf(shortName(d.t,d.c));
+      g.font=F(label.length>3?26:36); g.fillText(label,0,2);
+      g.restore(); g.textAlign='left'; g.textBaseline='alphabetic';
+    });
+    if(doneList.length>show.length){
+      g.fillStyle='#b9ad93'; g.font=SF(24,600);
+      g.fillText(`외 ${doneList.length-show.length}개 스탬프`, 68, gy0+3*cell+20);
+    }
+  }
+  /* 획득 뱃지 */
+  const by=1054;
+  g.fillStyle='#cbb27d'; g.font=F(34); g.fillText(`획득한 뱃지  ${got.length} / ${bs.length}`, 68, by);
+  if(got.length){
+    const igy=by+76;
+    got.slice(0,7).forEach((b,k)=>{
+      const step=(W-136)/7, bx=68+step*k+step/2, cyy=igy;
+      g.fillStyle='rgba(201,150,40,.95)'; g.beginPath(); g.arc(bx,cyy,40,0,Math.PI*2); g.fill();
+      g.strokeStyle='rgba(255,240,200,.6)'; g.lineWidth=3; g.beginPath(); g.arc(bx,cyy,34,0,Math.PI*2); g.stroke();
+      g.textAlign='center'; g.textBaseline='middle';
+      g.font='36px "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif';
+      g.fillStyle='#fff8e8'; g.fillText(b.icon,bx,cyy+2);
+      g.textBaseline='alphabetic'; g.fillStyle='#e9dcbd'; g.font=SF(19,700);
+      g.fillText(b.name.length>8?b.name.slice(0,8):b.name, bx, cyy+66);
+    });
+    g.textAlign='left';
+  } else {
+    g.fillStyle='#b9ad93'; g.font=SF(28,600);
+    g.fillText('첫 코스를 완주하면 첫 뱃지를 드려요.', 68, by+62);
+  }
+  /* 꼬리말 */
+  g.textAlign='center';
+  g.strokeStyle='rgba(203,178,125,.4)'; g.lineWidth=2;
+  g.beginPath(); g.moveTo(68,1218); g.lineTo(W-68,1218); g.stroke();
+  g.fillStyle='#cbb27d'; g.font=SF(24,600);
+  g.fillText('한 걸음 한 걸음, 그 길이 여권에 쌓입니다.', W/2, 1252);
+  g.fillStyle='#8fa0b0'; g.font='600 20px "JetBrains Mono", monospace';
+  g.fillText(todayISO().replace(/-/g,'.')+' · 대한민국 걷기 여권', W/2, 1280);
+  return cv;
+}
+function openPassportImage(){
+  let cv;
+  try{ cv=drawPassportImage(); }catch(e){ toast('이미지를 만들지 못했어요'); return; }
+  const fileName='대한민국_걷기_여권.png';
+  const {sheet,close}=openModal(`
+    <h3>📸 내 여권 이미지</h3>
+    <p>지금까지의 스탬프와 뱃지를 한 장의 그림으로 정리했어요. 저장하거나 가족·친구에게 자랑해 보세요.</p>
+    <div class="imgprevwrap" id="imgwrap"></div>
+    <div class="imgtip" id="imgtip">이미지를 준비하고 있어요…</div>
+    <div class="mbtn">
+      <button class="btn" id="imgclose">닫기</button>
+      <button class="btn" id="imgdl">이미지 저장</button>
+      <button class="btn primary" id="imgshare" style="display:none">공유하기</button>
+    </div>`);
+  cv.style.maxWidth='420px';
+  const wrap=$('#imgwrap',sheet); if(wrap) wrap.appendChild(cv);
+  const tip=$('#imgtip',sheet), dl=$('#imgdl',sheet), sh=$('#imgshare',sheet), cl=$('#imgclose',sheet);
+  if(cl) cl.addEventListener('click',close);
+  let blob=null;
+  const prep=()=>{
+    if(!cv.toBlob){ if(tip) tip.textContent='이 브라우저에서는 이미지 저장을 지원하지 않아요.'; return; }
+    cv.toBlob(b=>{
+      if(!b){ if(tip) tip.textContent='이미지를 준비하지 못했어요. 다시 시도해 주세요.'; return; }
+      blob=b;
+      let canShare=false;
+      try{
+        const file=new File([b],fileName,{type:'image/png'});
+        canShare = !!(navigator.canShare && navigator.canShare({files:[file]}));
+      }catch(e){ canShare=false; }
+      if(canShare){
+        sh.style.display=''; sh.textContent='공유하기 (사진첩 저장·전송)';
+        if(tip) tip.textContent='공유하기를 누르면 사진첩에 저장하거나 메시지·다른 앱으로 보낼 수 있어요. 이미지 저장을 누르면 파일로 내려받아요.';
+      }else{
+        if(tip) tip.textContent='이미지 저장을 누르면 기기에 PNG 파일로 저장돼요.';
+      }
+    },'image/png');
+  };
+  setTimeout(prep,60);
+  if(dl) dl.addEventListener('click',()=>{
+    if(!blob){ toast('이미지를 준비하고 있어요. 잠시 후 다시 눌러 주세요'); return; }
+    try{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a'); a.href=url; a.download=fileName; a.style.display='none';
+      document.body.appendChild(a); a.click();
+      setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },2500);
+      toast('여권 이미지를 저장했어요');
+    }catch(e){ toast('저장하지 못했어요. 공유하기를 눌러 보세요'); }
+  });
+  if(sh) sh.addEventListener('click',async()=>{
+    if(!blob) return;
+    try{
+      const file=new File([blob],fileName,{type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:'대한민국 걷기 여권', text:'내 대한민국 걷기 여권'});
+      }else if(navigator.share){
+        await navigator.share({title:'대한민국 걷기 여권', text:'내 대한민국 걷기 여권'});
+      }
+    }catch(e){ if(e && e.name==='AbortError') return; toast('공유하지 못했어요'); }
+  });
+}
+
+/* ---------- 같이 걷기 프로그램 ---------- */
+const PROG={flt:'all'};
+const PROG_FLTS=[
+  ['all','전체'],['free','무료·인증'],['friend','길동무'],['theme','테마'],
+  ['해파랑길','해파랑길'],['남파랑길','남파랑길'],['서해랑길','서해랑길'],['DMZ 평화의 길','DMZ 평화의 길']
+];
+const PROG_TRAIL_SHORT={'해파랑길':'해파랑','남파랑길':'남파랑','서해랑길':'서해랑','DMZ 평화의 길':'DMZ'};
+function programsMatching(){
+  const f=PROG.flt;
+  return PROGRAMS.filter(p=>{
+    if(f==='all') return true;
+    if(f==='free') return p.feeKind==='free' || p.type==='인증형';
+    if(f==='friend') return p.type==='길동무형';
+    if(f==='theme') return p.type==='테마형';
+    if(f==='hold') return p.type==='체류형';
+    if(f==='festival') return p.type==='축제이벤트형';
+    return (p.trails||[]).indexOf(f)>=0;
+  });
+}
+function programCard(p){
+  const card=el('div','pcard');
+  const trailLabel=(p.trails||[]).join(' · ');
+  const feeCls=p.feeKind==='free'?'free':(p.feeKind==='paid'?'paid':'unknown');
+  const feeIcon=p.feeKind==='free'?'🆓':(p.feeKind==='paid'?'💰':'❔');
+  const ben=p.benefit? p.benefit : '참가혜택 안내는 상세 페이지·참고사항을 확인해 주세요';
+  const rows=[];
+  if(p.section) rows.push(['운영 구간',p.section]);
+  if(p.days) rows.push(['운영일',p.days]);
+  if(p.hours) rows.push(['운영 시간',p.hours]);
+  if(p.duration) rows.push(['소요시간',p.duration]);
+  if(p.people) rows.push(['운영인원',p.people]);
+  if(p.note) rows.push(['참고',p.note]);
+  card.innerHTML=`
+    <div class="ptags">
+      <span class="ptag type t-${p.type}">${p.type.replace('형','')}형</span>
+      ${(p.trails||[]).map(tr=>`<span class="ptag trail">${tr}</span>`).join('')}
+      <span class="ptag">📍 ${p.region}</span>
+    </div>
+    <h3>${escHtml(p.title)}</h3>
+    ${p.sub?`<div class="psub">${escHtml(p.sub)}</div>`:''}
+    <div class="pfeed">
+      <div class="fee ${feeCls}"><span class="fi">${feeIcon}</span><span class="ft">
+        <span class="fl">참가비용</span><span class="fv">${escHtml(p.fee)}</span>
+        ${p.feeNote?`<small>${escHtml(p.feeNote)}</small>`:''}
+      </span></div>
+      <div class="bene"><span class="bl">🎁</span><span class="bt">
+        <small>참가혜택</small><b>${escHtml(ben)}</b>
+      </span></div>
+    </div>
+    <div class="pinfo">
+      ${rows.map(([k,v])=>`<div><span>${k}</span><p>${escHtml(v)}</p></div>`).join('')}
+    </div>
+    <a class="btn pgo" href="https://www.durunubi.kr/walk-program-detail.do?trpIdx=${p.idx}" target="_blank" rel="noopener">두루누비에서 자세히 보기 ↗</a>`;
+  return card;
+}
+function renderPrograms(){
+  const root=$('#view-programs'); root.innerHTML='';
+  const list=programsMatching();
+  const freeN=PROGRAMS.filter(p=>p.feeKind==='free').length;
+
+  const head=el('div','card');
+  head.innerHTML=`
+    <div class="card-h"><h2>🥾 같이 걷기 프로그램</h2><small>${PROGRAMS.length}개 · 기준일 2026.12</small></div>
+    <p class="cnote">두루누비(한국관광공사)에 등록된 코리아둘레길 ‘같이 걷기 프로그램’을 참가비용과 혜택부터 볼 수 있게 정리했어요. 길동무·해설사와 함께 걷거나, 인증하고 기념품·특산품을 받는 프로그램이 많아요.</p>
+    <div class="pnotice">📅 기준일(2026.12) 안내이며 최신 모집·일정·비용은 두루누비 공식 페이지에서 확인하세요.</div>
+    <a class="btn pgo" href="https://www.durunubi.kr/walk-program.do" target="_blank" rel="noopener">두루누비 전체 목록 보기 ↗</a>`;
+  root.appendChild(head);
+
+  const fc=el('div','card'); fc.style.cssText='padding:12px 14px';
+  fc.innerHTML=`
+    <div class="chips" style="margin-top:0;padding-bottom:2px" role="group" aria-label="같이 걷기 프로그램 조건">
+      ${PROG_FLTS.map(([v,l])=>`<button type="button" class="fchip" data-pflt="${v}" aria-pressed="${PROG.flt===v}">${l}</button>`).join('')}
+    </div>`;
+  root.appendChild(fc);
+  fc.querySelectorAll('.fchip').forEach(b=>b.addEventListener('click',()=>{
+    PROG.flt=b.dataset.pflt;
+    fc.querySelectorAll('.fchip').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.pflt===PROG.flt)));
+    renderProgList();
+  }));
+
+  const cnt=el('div','count',''); cnt.id='pcount';
+  root.appendChild(cnt);
+  const plist=el('div',''); plist.id='plist';
+  root.appendChild(plist);
+  renderProgList();
+
+  const foot=el('div','card');
+  foot.innerHTML=`
+    <div class="pnotice" style="margin-top:0">📅 기준일(2026.12) 안내이며 최신 모집·일정·비용은 두루누비 공식 페이지에서 확인하세요.</div>
+    <a class="btn pgo" href="https://www.durunubi.kr/walk-program.do" target="_blank" rel="noopener">두루누비에서 같이 걷기 프로그램 전체 보기 ↗</a>`;
+  root.appendChild(foot);
+  wireExternal(root);
+}
+function renderProgList(){
+  const host=$('#plist'); if(!host) return;
+  const list=programsMatching();
+  const cnt=$('#pcount');
+  if(cnt) cnt.textContent=`${list.length}개 프로그램`;
+  host.innerHTML='';
+  if(!list.length){
+    const box=el('div','empty');
+    box.innerHTML='이 조건의 같이 걷기 프로그램이 없습니다.<br>다른 조건을 눌러 보세요.';
+    const b=el('button','btn primary','조건을 지우고 전체 보기'); b.type='button';
+    b.style.cssText='height:52px;margin-top:12px;width:100%';
+    b.addEventListener('click',()=>{ PROG.flt='all'; renderPrograms(); });
+    box.appendChild(b);
+    host.appendChild(box); return;
+  }
+  list.forEach(p=>host.appendChild(programCard(p)));
+}
+
+/* ---------- render all ---------- */
+function render(){
+  if(TAB==='home') renderHome();
+  else if(TAB==='courses') renderCourses();
+  else if(TAB==='plan') renderPlan();
+  else if(TAB==='map') renderMap();
+  else if(TAB==='programs') renderPrograms();
+  else renderBook();
+  renderHeader();
+  $('#foot').innerHTML = `<b>자료 출처</b><br>두루누비(한국관광공사) · 외씨버선길 · 제주올레<br>숲나들e(산림청) · 강릉바우길<br>인증센터 좌표: 각 길 공식 안내 지점 · 2026년 12월 확인<br><br>각 기관의 공식 앱이 아니며, 코스 정보는 공식 안내를 참고해 정리했습니다.<br>기록은 기기에만 저장 · v${APP_VERSION}`;
+}
+function refreshAll(){
+  updateMap();
+  if(TAB==='courses'){ renderCourseHeader(); renderList(); }
+  if(TAB==='home'){ renderHome(); }
+  if(TAB==='book'){ renderBook(); }
+  if(TAB==='plan'){ renderPlan(); }
+  if(TAB==='map'){ renderMap(); }
+  renderHeader();
+}
+
+/* ---------- boot ---------- */
+function syncTheme(){
+  const d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.toggleAttribute('data-dark', !!d);
+}
+syncTheme();
+/* 지도 조작 버튼 */
+(function(){
+  const bind=(id,fn)=>{ const b=document.getElementById(id); if(b) b.addEventListener('click',fn); };
+  bind('mzin',()=>MAPS.full&&MAPS.full.zoomIn());
+  bind('mzout',()=>MAPS.full&&MAPS.full.zoomOut());
+  bind('mzreset',()=>MAPS.full&&MAPS.full.setActive('all',true));
+  bind('mreset',()=>MAPS.full&&MAPS.full.setActive('all',true));
+  bind('mlocate',()=>{
+    if(!MAPS.full) return;
+    if(USER_POS){ MAPS.full.refresh(); MAPS.full.focusUser(true); toast('내 위치를 지도에 보여드려요'); return; }
+    toast('내 위치를 찾고 있어요');
+    locateUser(
+      ()=>{ MAPS.full.refresh(); MAPS.full.focusUser(true); toast('내 위치를 지도에 표시했어요'); },
+      why=>{ toast((why==='denied'||why==='unsupported') ? geoDeniedMsg() : '위치를 확인하지 못했어요. 잠시 후 다시 눌러 주세요.'); }
+    );
+  });
+})();
+try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncTheme); }catch(e){}
+loadState();
+go('home');
+</script>
+</body>
+</html>

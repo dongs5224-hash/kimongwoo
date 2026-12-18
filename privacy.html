@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ecdd">
+<title>개인정보처리방침 — 대한민국 걷기 여권</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root{
+    --paper:#f4ecdc; --paper2:#fbf6ea; --ink:#241f18; --ink2:#6d6153; --ink3:#93866f;
+    --line:#dccdb2; --seal:#b0362c; --navy:#22374c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#14110d; --paper2:#1e1a15; --ink:#f3ece0; --ink2:#b3a794; --ink3:#8b7f6c; --line:#392f24; --seal:#e27a6c; --navy:#9db6cc; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.75; -webkit-text-size-adjust:100%;
+    padding:calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+            calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  }
+  .doc{max-width:720px;margin:0 auto}
+  .back{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;padding:9px 14px;border-radius:11px;
+    border:1.5px solid var(--line);color:var(--ink2);text-decoration:none;font-size:13.5px;font-weight:800;background:var(--paper2)}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
+  .sub{font-size:13px;color:var(--ink3);margin-bottom:22px}
+  h2{font-size:16.5px;margin:26px 0 8px;letter-spacing:-.01em}
+  p,li{font-size:14.5px;color:var(--ink);margin:0 0 10px}
+  ul{padding-left:20px;margin:0 0 12px}
+  li{margin-bottom:6px}
+  .box{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+  .box p:last-child{margin-bottom:0}
+  a{color:var(--seal)}
+  .muted{font-size:13px;color:var(--ink2)}
+  hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+  .foot{font-size:12.5px;color:var(--ink3);text-align:center;margin-top:26px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <a class="back" href="index.html" onclick="if(history.length>1){history.back();return false;}">← 앱으로 돌아가기</a>
+
+  <h1>개인정보처리방침</h1>
+  <div class="sub">대한민국 걷기 여권 · 시행일 2026년 12월 18일</div>
+
+  <p>「대한민국 걷기 여권」(이하 "앱")은 이용자의 개인정보를 소중히 다룹니다. 이 방침은 앱이 어떤 정보를 다루고, 어디에 저장하며, 이용자가 무엇을 할 수 있는지 알려 드립니다.</p>
+
+  <div class="box">
+    <p><b>한 줄 요약</b> — 앱은 회원가입도, 서버도 없습니다. 스탬프·일정·메모는 <b>이용자 기기 안에만</b> 저장되고 개발자에게 전송되지 않습니다. 「내 주변 가까운 코스 찾기」를 누를 때만 위치 권한을 이용하며, 그 위치는 <b>기기 안에서 가까운 코스를 고르는 데만</b> 쓰고 어디에도 보내거나 저장하지 않습니다. 다만 무료로 제공되는 앱의 운영을 위해 <b>광고(Google AdMob)</b>가 표시되며, 그 과정에서 광고 제공에 필요한 정보가 Google에 의해 처리됩니다.</p>
+  </div>
+
+  <h2>1. 앱이 직접 수집하는 정보</h2>
+  <p>없습니다. 앱은 다음 정보를 요구하거나 수집하지 않습니다.</p>
+  <ul>
+    <li>이름, 전화번호, 이메일 주소 등 개인 식별 정보</li>
+    <li>계정 정보(회원가입·로그인 없음)</li>
+    <li>위치 정보 — 「내 주변 가까운 코스 찾기」 같은 위치 기능을 이용자가 직접 눌렀을 때만 기기 위치를 이용합니다(아래 2항). 누르지 않으면 위치 권한을 쓰지 않습니다</li>
+    <li>연락처, 사진, 카메라, 마이크, 건강 데이터</li>
+    <li>걷기 기록을 개발자 서버로 보내는 기능(그런 서버가 없습니다)</li>
+  </ul>
+
+  <h2>2. 위치 정보 (선택)</h2>
+  <p>앱의 <b>「내 주변 가까운 코스 찾기」</b> 기능과 <b>지도 내 위치 보기</b> 기능은 이용자가 버튼을 눌렀을 때에만 기기의 현재 위치를 확인합니다. 이 위치는 다음과 같이만 사용됩니다.</p>
+  <ul>
+    <li><b>사용 목적</b>: 현재 위치에서 가까운 걷기 코스 5개를 골라 보여 주고, 노선도에 내 위치를 표시하는 데만 사용합니다.</li>
+    <li><b>처리 장소</b>: 가까운 코스 계산은 <b>기기 안에서만</b> 이루어집니다. 위치 정보는 외부 서버로 전송·저장하지 않으며, 개발자도 볼 수 없습니다.</li>
+    <li><b>보관</b>: 위치는 앱 화면을 쓰는 동안에만 메모리에 머물고, 앱을 닫거나 기능을 닫으면 사라집니다. 기기 저장 공간이나 백업 파일에도 남지 않습니다.</li>
+    <li><b>권한 거부</b>: 위치 권한을 허용하지 않거나 위치 기능을 지원하지 않는 기기에서도 스탬프·일정·지도 등 다른 모든 기능을 그대로 사용할 수 있습니다.</li>
+    <li><b>권한 끄기</b>: iPhone은 설정 → 개인정보 보호 및 보안 → 위치 서비스, Android는 설정 → 앱 → 대한민국 걷기 여권 → 권한에서 언제든지 바꿀 수 있습니다.</li>
+  </ul>
+
+  <h2>3. 기기에 저장되는 정보</h2>
+  <p>이용자가 앱에서 만든 기록은 기기의 앱 전용 저장 공간(WebView 로컬 저장소, <code>walking_passport_v1:</code> 접두사)에만 저장됩니다.</p>
+  <ul>
+    <li>스탬프를 찍은 코스와 날짜</li>
+    <li>일정 계획(몇 일차에 어느 코스를 걸을지)</li>
+    <li>일차별 메모</li>
+    <li>진행 구간 표시 설정</li>
+  </ul>
+  <p>이 정보는 개발자나 제3자에게 전송되지 않습니다. 앱을 삭제하거나 앱 안의 <b>여권 관리 → 전체 초기화</b>를 실행하면 함께 삭제됩니다.</p>
+
+  <h2>4. 백업 파일</h2>
+  <p>이용자가 <b>여권 관리 → 백업 내보내기</b>를 실행하면 위 기록을 JSON 파일(또는 클립보드 텍스트)으로 만들 수 있습니다. 이 파일은 이용자가 직접 보관·이동하는 것이며, 어디에 두고 누구에게 보낼지는 전적으로 이용자가 정합니다. 개발자는 이 파일에 접근할 수 없습니다.</p>
+
+  <h2>5. 광고 (Google AdMob)</h2>
+  <p>앱은 무료로 제공되며, 운영 비용을 위해 Google AdMob 광고를 표시합니다. 광고가 표시되는 과정에서 Google 및 그 파트너는 다음과 같은 정보를 처리할 수 있습니다.</p>
+  <ul>
+    <li>광고 식별자(Android 광고 ID, iOS IDFA — 이용자가 허용한 경우)</li>
+    <li>기기 종류·운영체제·언어 등 기기 정보</li>
+    <li>IP 주소 및 이를 바탕으로 한 대략적인 지역</li>
+    <li>광고 노출·클릭 등 광고와 관련된 이용 기록</li>
+  </ul>
+  <p>이 정보는 Google의 정책에 따라 처리됩니다. 자세한 내용과 맞춤 광고 설정은 아래에서 확인하실 수 있습니다.</p>
+  <ul>
+    <li>Google 광고 기술 정책: <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a></li>
+    <li>Google 개인정보처리방침: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></li>
+    <li>맞춤 광고 끄기(Google 광고 설정): <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a></li>
+    <li>iOS: 설정 → 개인정보 보호 및 보안 → 추적 → 앱이 추적을 요청하도록 허용 (끄면 맞춤 광고가 제한됩니다)</li>
+    <li>Android: 설정 → Google → 광고 → 광고 ID 삭제 또는 맞춤 광고 사용 중지</li>
+  </ul>
+  <p>유럽 경제 지역 등 동의가 필요한 지역에서는 광고를 표시하기 전에 동의 여부를 확인하며, 동의하지 않으셔도 앱의 모든 기능(스탬프·일정·지도)은 그대로 사용하실 수 있습니다.</p>
+
+  <h2>6. 만 14세 미만 아동</h2>
+  <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다.</p>
+
+  <h2>7. 이용자의 권리</h2>
+  <ul>
+    <li>기록 삭제: 앱 안의 <b>여권 관리 → 전체 초기화</b>로 언제든지 모든 기록을 지울 수 있습니다.</li>
+    <li>앱 삭제: 앱을 삭제하면 기기에 저장된 기록도 함께 삭제됩니다.</li>
+    <li>광고: 위 5항의 방법으로 광고 식별자·맞춤 광고를 관리할 수 있습니다.</li>
+    <li>문의: 아래 연락처로 개인정보 관련 문의를 하실 수 있습니다.</li>
+  </ul>
+
+  <h2>8. 보관 및 파기</h2>
+  <p>앱이 직접 보관하는 개인정보가 없으므로 개발자가 파기할 정보도 없습니다. 기기에 저장된 기록은 이용자가 앱에서 초기화하거나 앱을 삭제할 때 즉시 사라집니다.</p>
+
+  <h2>9. 코스 정보의 출처 · 비공식 앱 안내 및 현장 안전 면책</h2>
+  <div class="box">
+    <p><b>비공식 앱 안내</b><br>본 앱은 한국관광공사(두루누비) 및 각 걷기 길 운영단체의 공식 앱이 아닌 개인 기록용 비공식 앱입니다. 코스 기본 정보는 두루누비 등 공개 자료를 참고했습니다.</p>
+    <p><b>현장 안전 면책</b><br>실제 탐방 가능 여부·통제 정보·기상 및 현장 안전은 출발 전 각 공식 안내를 반드시 확인해 주세요. 앱에 표시된 코스 정보는 참고용이며, 현장 상황은 각 기관의 공식 안내가 우선합니다.</p>
+  </div>
+  <p>앱에 담긴 걷기 코스 정보는 아래 기관의 공개 자료를 참고해 정리했습니다.</p>
+  <ul>
+    <li>두루누비 (한국관광공사) — 해파랑길·남파랑길·서해랑길·DMZ 평화의 길</li>
+    <li>외씨버선길 ((사)경북북부연구원)</li>
+    <li>제주올레 ((사)제주올레)</li>
+    <li>숲나들e (산림청) — 지리산둘레길</li>
+    <li>강릉바우길 ((사)강릉바우길)</li>
+  </ul>
+
+  <h2>10. 길찾기 (외부 지도 서비스 연결)</h2>
+  <p>코스 상세 화면의 <b>카카오맵</b> · <b>네이버지도</b> 길찾기 버튼을 누르면, 인증센터 이름과 좌표를 주소에 담아 해당 지도 서비스(카카오맵 또는 네이버 지도)를 외부 앱이나 웹 브라우저로 엽니다. 이때 지도 서비스 사업자가 그 서비스의 개인정보처리방침에 따라 정보를 처리할 수 있으며, 앱은 그 과정의 정보를 받거나 보관하지 않습니다.</p>
+  <ul>
+    <li>카카오맵 개인정보처리방침: <a href="https://www.kakao.com/policy/privacy" target="_blank" rel="noopener">kakao.com/policy/privacy</a></li>
+    <li>네이버 개인정보처리방침: <a href="https://policy.naver.com/policy/privacy.html" target="_blank" rel="noopener">policy.naver.com/policy/privacy.html</a></li>
+  </ul>
+
+  <h2>11. 방침의 변경</h2>
+  <p>앱 기능이 바뀌어 이 방침을 고칠 때에는 앱 업데이트와 함께 이 화면에서 알려 드립니다. 중요한 변경이 있으면 시행일을 갱신합니다.</p>
+
+  <h2>12. 문의처</h2>
+  <div class="box">
+    <p>개발자: 김동우<br>
+    이메일: <a href="mailto:dongs5224@gmail.com">dongs5224@gmail.com</a></p>
+  </div>
+
+  <hr>
+  <div class="foot">
+    대한민국 걷기 여권 · 개인정보처리방침 v1.2 · 2026년 12월 18일 시행
+  </div>
+</div>
+</body>
+</html>
