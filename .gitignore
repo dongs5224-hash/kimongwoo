@@ -1,0 +1,26 @@
+# 의존성
+node_modules/
+
+# 빌드 산출물
+/dist/
+/build/
+android/.gradle/
+android/app/build/
+android/build/
+*.apk
+*.aab
+*.ipa
+*.zip
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# 비밀값 (서명 키는 절대 커밋하지 않습니다)
+.env
+.env.*
+*.keystore
+*.jks

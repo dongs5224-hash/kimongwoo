@@ -1,0 +1,12 @@
+{
+  "appId": "com.dongu.walkingpassport",
+  "appName": "대한민국 걷기 여권",
+  "webDir": "www",
+  "backgroundColor": "#f4ecdd",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
