@@ -1,4 +1,4 @@
-/* 대한민국 걷기 여권 — 노선도 엔진
+/* 둘레길 길벗 — 노선도 엔진
    164개 시·군 경계(여행 지도와 같은 좌표계) 위에, 각 길의 실제 인증센터(시·종점)를 잇는 노선을 그린다.
    완료한 구간은 인주색 굵은 실선 + 밝은 외곽선, 다음 구간은 금색 대시 + 맥박 표식,
    아직 걷지 않은 구간은 연한 회색 점선으로 물러난다. */
@@ -32,7 +32,7 @@ const WMAP=(function(){
 
     const svg=mk('svg',{viewBox:`0 0 ${VBW} ${VBH}`,class:'wmap'+(mini?' mini':''),preserveAspectRatio:'xMidYMid meet'});
     svg.setAttribute('role','img');
-    svg.setAttribute('aria-label','대한민국 걷기 여권 노선도');
+    svg.setAttribute('aria-label','둘레길 길벗 노선도');
     host.appendChild(svg);
 
     const vp=mk('g',{class:'mvp'},svg);

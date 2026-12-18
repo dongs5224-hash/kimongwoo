@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4ecdd">
-<title>대한민국 걷기 여권</title>
+<title>둘레길 길벗</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
   :root{
@@ -832,7 +832,7 @@ function openModal(html){
 async function exportBackup(){
   const text=JSON.stringify(snapshot(),null,2);
   const d=new Date(), p=n=>String(n).padStart(2,'0');
-  const name='걷기여권_백업_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.json';
+  const name='둘레길_길벗_백업_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.json';
   if(isNativeApp()){
     const ok=await copyText(text);
     toast(ok? '백업을 복사했습니다. 메모·메일에 붙여넣어 보관하세요' : '백업 복사에 실패했습니다');
@@ -864,7 +864,7 @@ function importBackup(){
     if(!raw){ toast('백업 내용을 붙여넣어 주세요'); return; }
     let obj; try{ obj=JSON.parse(raw); }catch(e){ toast('JSON 형식이 아닙니다'); return; }
     const n=applyBackup(obj);
-    if(n<0){ toast('걷기 여권 백업 파일이 아닙니다'); return; }
+    if(n<0){ toast('둘레길 길벗 백업 파일이 아닙니다'); return; }
     close(); refreshAll();
     toast(n+'건의 기록을 가져왔습니다');
   });
@@ -1124,7 +1124,7 @@ function renderHeader(){
       </svg>
       <div>
         <div class="pp-kicker">Republic of Korea</div>
-        <div class="pp-title">걷기 여권</div>
+        <div class="pp-title">둘레길 길벗</div>
       </div>
       <div class="pp-no">No. 2026-WALK<br>${tot.done} / ${tot.total} STAMPS</div>
     </div>
@@ -2053,7 +2053,7 @@ function drawPassportImage(){
   /* 제목 */
   g.textAlign='left'; g.textBaseline='alphabetic';
   g.fillStyle='#cbb27d'; g.font='700 26px "JetBrains Mono", monospace'; g.fillText('REPUBLIC OF KOREA',192,116);
-  g.fillStyle='#f4e9d2'; g.font=F(84); g.fillText('대한민국 걷기 여권',190,198);
+  g.fillStyle='#f4e9d2'; g.font=F(84); g.fillText('둘레길 길벗',190,198);
   g.fillStyle='#ded0b2'; g.font=F(34); g.fillText(`걷기길 ${DATA.length}곳 · ${tot.total}개 코스`,68,270);
   g.strokeStyle='rgba(203,178,125,.5)'; g.lineWidth=2; g.setLineDash([10,10]);
   g.beginPath(); g.moveTo(68,302); g.lineTo(W-68,302); g.stroke(); g.setLineDash([]);
@@ -2123,13 +2123,13 @@ function drawPassportImage(){
   g.fillStyle='#cbb27d'; g.font=SF(24,600);
   g.fillText('한 걸음 한 걸음, 그 길이 여권에 쌓입니다.', W/2, 1252);
   g.fillStyle='#8fa0b0'; g.font='600 20px "JetBrains Mono", monospace';
-  g.fillText(todayISO().replace(/-/g,'.')+' · 대한민국 걷기 여권', W/2, 1280);
+  g.fillText(todayISO().replace(/-/g,'.')+' · 둘레길 길벗', W/2, 1280);
   return cv;
 }
 function openPassportImage(){
   let cv;
   try{ cv=drawPassportImage(); }catch(e){ toast('이미지를 만들지 못했어요'); return; }
-  const fileName='대한민국_걷기_여권.png';
+  const fileName='둘레길_길벗_여권.png';
   const {sheet,close}=openModal(`
     <h3>📸 내 여권 이미지</h3>
     <p>지금까지의 스탬프와 뱃지를 한 장의 그림으로 정리했어요. 저장하거나 가족·친구에게 자랑해 보세요.</p>
@@ -2179,9 +2179,9 @@ function openPassportImage(){
     try{
       const file=new File([blob],fileName,{type:'image/png'});
       if(navigator.canShare && navigator.canShare({files:[file]})){
-        await navigator.share({files:[file], title:'대한민국 걷기 여권', text:'내 대한민국 걷기 여권'});
+        await navigator.share({files:[file], title:'둘레길 길벗', text:'내 둘레길 길벗 여권'});
       }else if(navigator.share){
-        await navigator.share({title:'대한민국 걷기 여권', text:'내 대한민국 걷기 여권'});
+        await navigator.share({title:'둘레길 길벗', text:'내 둘레길 길벗 여권'});
       }
     }catch(e){ if(e && e.name==='AbortError') return; toast('공유하지 못했어요'); }
   });
